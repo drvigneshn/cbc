@@ -119,6 +119,9 @@
   .trophypop b{display:block; font-size:13px; margin-bottom:3px;}
   .trophypop .venue{color:var(--dim); font-size:11px; margin-top:4px;}
   header .credit{font-size:13px; color:var(--txt); font-weight:600; margin-top:1px;}
+  header .by{font-size:12px; font-weight:600; color:var(--dim); text-decoration:none; white-space:nowrap; padding:12px 4px; margin:-12px -4px;}
+  header .by:hover{text-decoration:underline; text-underline-offset:3px;}
+  header .by:focus-visible{outline:2px solid var(--blue); outline-offset:-2px; border-radius:4px;}
   header .subtl{font-size:11px; color:var(--dim);}
   header .subtl .ver{opacity:.6;}
   /* Voice-synced cue: a brief pop on the element the voice just named (helps in noisy rooms) */
@@ -699,8 +702,8 @@
     <div class="headtop">
       <div class="logo"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>
       <div class="htitle">
-        <h1>Code Blue Companion<sup class="tm">&trade;</sup></h1>
-        <p class="subtl">Paediatric resuscitation &middot; PALS-based &middot; <span class="ver">v5.8.7</span></p>
+        <h1>Code Blue Companion<sup class="tm">&trade;</sup> <a class="by" href="https://pediaos.com" target="_blank" rel="noopener">&ndash; a PediaOS tool</a></h1>
+        <p class="subtl">Paediatric resuscitation &middot; PALS-based &middot; <span class="ver">v5.8.8</span></p>
       </div>
       <div class="hdtopbtns">
         <button class="helpbtn hidden" id="bAdmin" title="Admin panel" aria-label="Admin panel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></button>
@@ -944,7 +947,7 @@
 <style>#useCount:not(:empty)+#visits:not([hidden])::before{content:" \00b7  "}</style>
 <p class="footcredit">Created by Dr Vignesh N &middot; PediaOS &middot; <a href="about.html" target="_blank" rel="noopener">About &amp; full details &rarr;</a><br>Contact &amp; feedback: <a href="mailto:contact@pediaos.com">contact@pediaos.com</a></p>
 <p class="pmarkrow"><a class="pmark" href="https://pediaos.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0e3b4f"/><path d="M50 78C24 60 16 47 16 36c0-10 8-17 17-17 8 0 13 5 17 11 4-6 9-11 17-11 9 0 17 7 17 17 0 11-8 24-34 42z" fill="#ff7a59"/><polyline points="22,46 38,46 44,34 52,60 58,42 62,46 78,46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A <b>PediaOS</b> product</span></a></p>
-<p class="disclaimer">Decision-support prototype, aligned with AHA PALS 2020/2025 &amp; APLS weight estimates &middot; v5.8.7 &middot; created by Dr Vignesh N, PediaOS. A trained clinician must verify every dose before administration &mdash; this tool assists recall and calculation, it does not replace clinical judgment, and the treating clinician remains responsible for all decisions. Not affiliated with, or endorsed by, the American Heart Association or ALSG.<br>Official guidelines: <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines" target="_blank" rel="noopener">AHA PALS (cpr.heart.org)</a> &middot; <a href="https://iapindia.org" target="_blank" rel="noopener">IAP India — BLS/PALS (iapindia.org)</a><br><span class="copyr">&copy; 2026 PediaOS (Dr Vignesh N). All rights reserved. &ldquo;Code Blue Companion&rdquo; &middot; Not for reuse or redistribution without written permission. &middot; <a href="about.html" target="_blank" rel="noopener">About</a> &middot; <a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></p>
+<p class="disclaimer">Decision-support prototype, aligned with AHA PALS 2020/2025 &amp; APLS weight estimates &middot; v5.8.8 &middot; created by Dr Vignesh N, PediaOS. A trained clinician must verify every dose before administration &mdash; this tool assists recall and calculation, it does not replace clinical judgment, and the treating clinician remains responsible for all decisions. Not affiliated with, or endorsed by, the American Heart Association or ALSG.<br>Official guidelines: <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines" target="_blank" rel="noopener">AHA PALS (cpr.heart.org)</a> &middot; <a href="https://iapindia.org" target="_blank" rel="noopener">IAP India — BLS/PALS (iapindia.org)</a><br><span class="copyr">&copy; 2026 PediaOS (Dr Vignesh N). All rights reserved. &ldquo;Code Blue Companion&rdquo; &middot; Not for reuse or redistribution without written permission. &middot; <a href="about.html" target="_blank" rel="noopener">About</a> &middot; <a href="terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></p>
 
 <div class="htoverlay hidden" id="voiceOverlay">
   <div class="htsheet">
@@ -992,7 +995,7 @@
 
 <div class="dgate" id="dGate">
   <div class="dgbox">
-    <div class="dghead"><div class="lg"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div><h2>Code Blue Companion&trade;</h2><span class="v">v5.8.7</span></div>
+    <div class="dghead"><div class="lg"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div><h2>Code Blue Companion&trade;</h2><span class="v">v5.8.8</span></div>
     <p class="dgsub">Paediatric resuscitation decision-support &middot; 1 month&ndash;18 yr &middot; PALS-based</p>
     <div class="dgcred">
       <div class="n">Created by Dr Vignesh N</div>
