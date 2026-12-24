@@ -33,6 +33,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.goto(U); await p.waitForSelector('#list .row');
     ok(await p.locator('#list .row').count() === T.temples.length, 'all temples listed');
     ok((await p.locator('#fest').innerText()).includes('Arudra'), 'festival strip');
+    const small = await p.$$eval('#list img.th', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => 0).catch(() => i.getAttribute('src')); })));
+    ok(small.length === T.temples.filter(t => t.img).length && !small.some(Boolean), 'list pictures ' + small.length + ' ' + small.filter(Boolean));
     const Q = { tanjore: 'thanjavur', tanjavur: 'thanjavur', 'big temple': 'thanjavur', kanchi: 'kamakshi', triplicane: 'parthasarathy', meenakshi: 'madurai', pazhani: 'palani', Palani: 'palani', 'சிதம்பரம்': 'chidambaram', chithambaram: 'chidambaram', natarajar: 'chidambaram', thillai: 'thillai-kali', saturn: 'thirunallar', sani: 'thirunallar', 'சனி': 'thirunallar', rahu: 'thirunageswaram', trichy: 'srirangam', rameshwaram: 'rameswaram', tiruchendur: 'tiruchendur', thiruchendur: 'tiruchendur', arunachala: 'tiruvannamalai', kovai: 'perur', nellai: 'nellaiappar', kalahasti: 'srikalahasti', coutralam: null, kutralam: 'courtallam', seerkazhi: 'sirkazhi', sirkali: 'sirkazhi', 'vaitheeswaran koil': 'vaitheeswaran', kumbakonam: 'kumbeswarar', murugan: 'palani', 'மதுரை': 'madurai' };
     for (const [q, id] of Object.entries(Q)) {
       await p.fill('#q', q); await p.waitForTimeout(260);
@@ -57,6 +59,16 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.reload(); await p.waitForSelector('#list .row');
     ok(await p.inputValue('#from') === 'Chidambaram', 'start town remembered');
     await p.selectOption('#from', '');
+    // festival month: the menu, the list and the map agree, and every row names a festival of that month
+    for (let m = 1; m <= 12; m++) {
+      await p.selectOption('#mon', String(m)); await p.waitForTimeout(60);
+      const want = T.temples.filter(t => (t.f || []).some(f => f.m?.includes(m)));
+      const g = await p.evaluate(() => ({ rows: Object.fromEntries([...document.querySelectorAll('#list .row')].map(e => [e.dataset.id, e.innerText])), opt: document.querySelector('#mon').selectedOptions[0].textContent }));
+      ok(Object.keys(g.rows).length === want.length && g.opt.includes(`(${want.length})`), `month ${m}: ${g.opt}, ${Object.keys(g.rows).length} rows, ${want.length} expected`);
+      ok(want.every(t => g.rows[t.id]?.includes(t.f.find(f => f.m?.includes(m)).n[0])), `month ${m}: a row does not name its festival`);
+    }
+    await p.click('#lang'); await p.waitForTimeout(150); ok(await p.inputValue('#mon') === '12' && await p.locator('#list .row').count() === T.temples.filter(t => (t.f || []).some(f => f.m?.includes(12))).length, 'language switch keeps the month');
+    await p.click('#lang'); await p.selectOption('#mon', '0'); await p.waitForTimeout(100); ok(await p.locator('#list .row').count() === T.temples.length, 'any month shows all temples');
     // map: tap on Rameswaram opens its card, Escape closes it
     const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#map .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; });
     await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(200);
@@ -88,9 +100,16 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       await p.waitForFunction(x => document.querySelector('#page h1')?.textContent === x, l === 'ta' ? t.n[1] : t.n[0], { timeout: 4000 }).catch(() => ok(false, t.id + ' did not open'));
       const o = await over(p); ok(!o.length, t.id + ' overflow ' + o);
       const q = await p.evaluate(() => ({ e: /undefined|null|NaN|\[object/.test(document.querySelector('#page').innerText), pins: document.querySelectorAll('#pmap .pin').length }));
-      ok(!q.e, t.id + ' has a blank value'); await p.waitForFunction(() => document.querySelectorAll('#pmap .pin').length > 3, null, { timeout: 1500 }).catch(() => ok(false, t.id + ' map'));
+      ok(!q.e, t.id + ' has a blank value');
+      if (t.img) { const g = await p.$eval('.pic.wide .shot', async f => { const i = f.querySelector('img'); await i.decode().catch(() => {}); return [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), f.querySelectorAll('.by a').length, f.querySelector('.by')?.textContent || '']; }); ok(g[0] > 0 && Math.abs(g[0] / g[1] - g[2] / g[3]) < .02, t.id + ' photo ' + g); ok(g[4] === (t.img.lic === 'Public domain' ? 1 : 2) && g[5].includes(t.img.by) && g[5].includes(t.img.lic), t.id + ' photo credit ' + g[5]); } await p.waitForFunction(() => document.querySelectorAll('#pmap .pin').length > 3, null, { timeout: 1500 }).catch(() => ok(false, t.id + ' map'));
     }
     await p.evaluate(() => { location.hash = 'home'; }); await p.waitForSelector('#list .row', { state: 'visible' }); const o = await over(p); ok(!o.length, 'home overflow ' + o);
+    // the narrowest phones: long Tamil names must wrap, not run off the side
+    await p.setViewportSize({ width: 320, height: 640 });
+    for (const h of ['home', 'chidambaram', ...T.temples.filter(t => !t.guide).sort((a, b) => Math.max(...b.n[1].split(' ').map(x => x.length)) - Math.max(...a.n[1].split(' ').map(x => x.length))).slice(0, 5).map(t => t.id)]) {
+      await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(350);
+      const x = await p.evaluate(() => document.querySelector('#main').scrollWidth - innerWidth); ok(x <= 0, `${h} is ${x} px too wide at 320`);
+    }
   }
 
   if (part.startsWith('guide')) {
@@ -113,8 +132,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), 'walk wraps');
       await p.click('#plan [data-b="tank"]'); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(s => s.b === 'tank').n[L]), 'tap the tank');
       for (const k of G.links) { await p.click(`#lc [data-l="${k.id}"]`); await p.waitForTimeout(60); const c = k.c ? T.circuits.find(c => c.id === k.c).st.length - 1 : k.p.length; ok(await p.locator('#ll .row').count() === c, 'connected ' + k.id); ok(await p.locator('#lmap .pin:not(.off)').count() >= c, 'connected pins ' + k.id); }
-      const imgs = await p.$$eval('#page img', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), i.alt.length]).catch(() => [0]); })));
-      imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4] > 5, 'image ' + j + ' ' + i));
+      const imgs = await p.$$eval('#page img', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), i.matches('.th') ? i.getAttribute('alt') === '' : i.alt.length > 9]).catch(() => [0]); }))); // a list picture stands beside its name, so its description is empty on purpose
+      imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4], 'image ' + j + ' ' + i));
       const hr = await p.$$eval('#page a[href]', e => e.map(a => a.getAttribute('href')));
       const ids = T.temples.map(t => t.id);
       for (const h of hr) if (h.startsWith('#')) ok(h === '#home' || ids.includes(h.slice(1)) || /^#chidambaram-[a-z]+$/.test(h) || /^#circuit-/.test(h), 'link ' + h); else ok(/^https:\/\//.test(h), 'link ' + h);

@@ -22,8 +22,9 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 
 ## Adding or changing a temple
 1. **Short entry**: one line in `temples.json`. `n` name, `m` name on the map, `s` one sentence, `d` deity, `a` area,
-   `ll` latitude and longitude, `stn` nearest main station and km, `wiki` exact article title, `rk` which name wins
-   when the map is crowded, `k` other spellings people type.
+   `ll` latitude and longitude, `stn` nearest main station and km, `f` the big festival and its months, `wiki` the exact
+   article titles `[English, Tamil]` (one string if there is only an English article), `img` a photo (see below), `rk`
+   which name wins when the map is crowded, `k` other spellings people type.
 2. **Full guide**: copy `data/chidambaram.json`, change `id`, and set `"guide": true` on its line in `temples.json`.
    Leave out any part the temple does not need (`acts`, `verse`, `rahas`, `walk`, `stories`, `links`, `trips`,
    `checks`, `plan`): that section then simply does not appear.
@@ -31,6 +32,16 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 4. Add new files to `FILES` in `sw.js`, and raise the number in `CACHE` there with **every** change to any file.
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Look at the page on a phone width in both languages.
+
+### Photos
+- `photos/<id>.webp`, 960 pixels on the longer side, for the temple's page. `photos/s/<id>.webp`, a 152 pixel square, for
+  the list. The small ones belong in `FILES`. A phone keeps the big ones after they are first seen.
+- The record: `"img": {"src", "w", "h", "alt": [en, ta], "cap": [en, ta] if it needs one, "by", "lic", "u", "crop": 1 if cut}`.
+  `by` is the photographer, `lic` the licence, `u` the photo's own page on Wikimedia Commons. The app shows all three.
+- A full guide can also have `view`, the photo beside the facts, and `img` on any item of `special`, `tips`, `stories` and
+  the stops of `walk`.
+- Only the owner's own photos, CC0, public domain, CC BY and CC BY-SA. Look at the photo and its page before using it.
+  A photo under CC BY-SA stays under that licence after it is cut or resized.
 
 Shapes used throughout: text is always `["English", "தமிழ்"]`; `r` lists source keys; `m` lists links to watch or read.
 A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `diff` accounts differ.
@@ -44,11 +55,12 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 - **Crisp**: one to three short sentences an item. Both languages must carry the same facts.
 - Quote a Tamil text only after checking it against a reliable edition.
 - Timings, trains and dates go stale. Update `checked`, and say in `srcnote` how the sources were read.
-- Photos: his own, public domain, or Creative Commons with name, licence and link. Follow the temple's own rules on
-  photography; the sanctum and the Rahasyam are never shown.
+- Follow the temple's own rules on photography. The sanctum and the Rahasyam are never shown, and no recognisable
+  person is the subject of a photo.
 
 ## Still to do for Chidambaram
-- The sources were read through web search summaries, not opened page by page. Open them and correct the guide.
+- The Wikipedia articles were opened and read in full on 24 December 2026. The other sources were read through web search
+  summaries. Open them and correct the guide.
 - The videos were chosen by title and channel, not watched.
 - The Tamil needs a native reader's proofreading.
 - Festival dates from 2027 on were worked out from the star and moon positions. Replace them with the temple's own
@@ -62,4 +74,5 @@ Tiruvannamalai, Madurai with Palani, Rameswaram and the far south, Coimbatore.
 - Map data © OpenStreetMap contributors and Overture Maps Foundation, under the Open Database License. The files made
   from it (`data/map.json`, `data/*-plan.json`) are offered under the same licence. Coastline: Natural Earth, public domain.
 - Fonts: Anek Tamil and Tiro Tamil, SIL Open Font License (`fonts/OFL.txt`).
+- Photos from Wikimedia Commons: photographer, licence and link are in each `img` record and shown under the photo.
 - `photos/nataraja.webp` (object 39328) and `photos/sambandar.jpg` (object 75960): The Metropolitan Museum of Art, public domain.

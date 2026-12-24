@@ -18,6 +18,12 @@ function pairs(v, at) {
   } else if (v && typeof v === 'object') for (const k in v) { if (TEXT.has(k) && Array.isArray(v[k]) && v[k].every(str)) pair(v[k], `${at}.${k}`); pairs(v[k], `${at}.${k}`); }
   else if (str(v)) ok(!/TODO|\?\?\?|lorem/i.test(v), `${at}: unfinished text`);
 }
+// Photos: only licences that allow reuse, with the photographer, a link and the licence. Public domain museum pictures may say it in the caption instead.
+const LIC = /^(CC0|Public domain|CC BY(-SA)? \d\.\d)$/;
+const pic = (q, at) => {
+  ok(existsSync(D + q.src), `${at}: ${q.src} is missing`); ok(q.w > 0 && q.h > 0, `${at}: photo needs w and h`); ok(q.alt, `${at}: photo needs alt`);
+  ok(q.by ? /^https:\/\//.test(q.u) && LIC.test(q.lic) : q.cap, `${at}: photo needs by, u and lic (CC0, Public domain, CC BY 4.0, CC BY-SA 4.0 and the like)`);
+};
 const day = (d, at) => ok(/^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d)), `${at}: bad date ${d}`);
 
 pairs(list, 'temples.json');
@@ -29,6 +35,8 @@ for (const t of list.temples) {
   ok(deity.has(t.d), `${at}: unknown deity ${t.d}`); ok(areas.has(t.a), `${at}: unknown area ${t.a}`);
   ok(t.ll[0] > 7.9 && t.ll[0] < 14.2 && t.ll[1] > 76 && t.ll[1] < 80.6, `${at}: ${t.ll} is outside the map`);
   ok(t.stn?.length === 4 && t.stn[3] >= 0, `${at}: station should be [English, Tamil, code, km]`);
+  (t.f || []).forEach((f, i) => { pair(f.n, `${at}.f${i}`); if (f.x) pair(f.x, `${at}.f${i}.x`); ok(!f.m || f.m.every(m => Number.isInteger(m) && m > 0 && m < 13), `${at}: festival months are numbers from 1 to 12`); ok(f.m || f.x, `${at}: a festival needs its months, or a note on when it comes`); });
+  if (t.img) { pic(t.img, at); pair(t.img.alt, at + '.img.alt'); ok(existsSync(D + `photos/s/${t.id}.webp`), `${at}: the small list picture photos/s/${t.id}.webp is missing`); }
   ok(![...ids].some(o => o !== t.id && o.startsWith(t.id + '-')), `${at}: another id starts with it, so its links would clash`);
 }
 for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [...c.st.map(s => s[0]), ...c.path, ...(c.star ? [c.star] : [])]) ok(ids.has(i), `circuit ${c.id}: no temple ${i}`); }
@@ -50,9 +58,10 @@ for (const t of list.temples.filter(t => t.guide)) {
   for (const l of g.links || []) { ok(l.c ? circ.has(l.c) : l.p?.length, `${f}: connected group ${l.id}`); (l.p || []).forEach(p => ok(ids.has(p[0]), `${f}: connected temple ${p[0]}`)); }
   for (const s of g.walk?.s || []) ok(g.walk.path[s.i] && plan && (plan.b[s.b] || s.b === 'tank'), `${f}: walk stop ${s.n[0]}`);
   for (const s of g.reach.rail.line) ok(!s[4] || ids.has(s[4]), `${f}: line stop ${s[0]}`);
-  (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { files.push(v[k].src); ok(existsSync(D + v[k].src), `${f}: ${v[k].src} is missing`); ok(v[k].alt && v[k].cap, `${f}: ${v[k].src} needs alt and cap`); } img(v[k]); } })(g);
+  (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { files.push(v[k].src); pic(v[k], f); } img(v[k]); } })(g);
 }
-list.temples.forEach(t => t.img && files.push(t.img.src));
+// the large photo of a short entry is kept once it has been seen; the small ones are kept from the start
+list.temples.forEach(t => t.img && files.push(`photos/s/${t.id}.webp`));
 readdirSync(D + 'fonts').filter(f => f.endsWith('.woff2')).forEach(f => files.push('fonts/' + f));
 for (const f of files) ok(sw.includes(`'${f}'`), `sw.js: add ${f} to FILES, or it will not open offline`);
 for (const [, f] of sw.match(/FILES = \[([^\]]*)\]/)[1].matchAll(/'([\w./-]+\.\w+)'/g)) ok(existsSync(D + f), `sw.js lists ${f}, which is not there`);
