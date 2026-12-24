@@ -22,9 +22,9 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 
 ## Adding or changing a temple
 1. **Short entry**: one line in `temples.json`. `n` name, `m` name on the map, `s` one sentence, `d` deity, `a` area,
-   `ll` latitude and longitude, `stn` nearest main station and km, `f` the big festival and its months, `wiki` the exact
-   article titles `[English, Tamil]` (one string if there is only an English article), `img` a photo (see below), `rk`
-   which name wins when the map is crowded, `k` other spellings people type.
+   `ll` latitude and longitude, `stn` nearest main station and km, `f` the big festivals (see below), `src` the sources
+   (see below), `wiki` the exact article titles `[English, Tamil]` (one string if there is only an English article),
+   `img` a photo (see below), `rk` which name wins when the map is crowded, `k` other spellings people type.
 2. **Full guide**: copy `data/chidambaram.json`, change `id`, and set `"guide": true` on its line in `temples.json`.
    Leave out any part the temple does not need (`acts`, `verse`, `rahas`, `walk`, `stories`, `links`, `trips`,
    `checks`, `plan`): that section then simply does not appear.
@@ -32,6 +32,17 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 4. Add new files to `FILES` in `sw.js`, and raise the number in `CACHE` there with **every** change to any file.
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Look at the page on a phone width in both languages.
+
+### Festivals and sources of a short entry
+- `f` is a list of one to three festivals: `{"n": [en, ta], "m": [3, 4], "x": [en, ta]}`. `m` holds the English months
+  (1 to 12) the festival can fall in, in order; December to January is `[12, 1]`. `x` is a short note, only if needed.
+  A festival without fixed months, such as Sani Peyarchi, has `x` and no `m`. The "Festival month" menu on the first
+  page is built from `m`, and so is the count beside each month.
+- `src` lists where the entry's facts come from, and the page shows it under "Sources": `"wiki"` stands for the English
+  article named in `wiki`; anything else is `[name, https address, type]`, with a type from `TYPE` in `index.html`
+  (`gov`, `news`, `press`, `ency`, `blog` ...). A short entry without `src` does not pass the checks.
+- A festival's months come from the Tamil month a source names, or from the dates it was held on in recent years.
+  They are a guide for planning. The exact date moves every year, so the temple's own calendar decides.
 
 ### Photos
 - `photos/<id>.webp`, 960 pixels on the longer side, for the temple's page. `photos/s/<id>.webp`, a 152 pixel square, for
@@ -58,9 +69,9 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 - Follow the temple's own rules on photography. The sanctum and the Rahasyam are never shown, and no recognisable
   person is the subject of a photo.
 
-## Still to do for Chidambaram
-- The Wikipedia articles were opened and read in full on 24 December 2026. The other sources were read through web search
-  summaries. Open them and correct the guide.
+## Still to do
+- The Wikipedia articles, for the guide and for every short entry, were opened and read in full on 24 December 2026.
+  The other sources were read through web search summaries. Open them and correct the texts.
 - The videos were chosen by title and channel, not watched.
 - The Tamil needs a native reader's proofreading.
 - Festival dates from 2027 on were worked out from the star and moon positions. Replace them with the temple's own

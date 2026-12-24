@@ -36,6 +36,8 @@ for (const t of list.temples) {
   ok(t.ll[0] > 7.9 && t.ll[0] < 14.2 && t.ll[1] > 76 && t.ll[1] < 80.6, `${at}: ${t.ll} is outside the map`);
   ok(t.stn?.length === 4 && t.stn[3] >= 0, `${at}: station should be [English, Tamil, code, km]`);
   (t.f || []).forEach((f, i) => { pair(f.n, `${at}.f${i}`); if (f.x) pair(f.x, `${at}.f${i}.x`); ok(!f.m || f.m.every(m => Number.isInteger(m) && m > 0 && m < 13), `${at}: festival months are numbers from 1 to 12`); ok(f.m || f.x, `${at}: a festival needs its months, or a note on when it comes`); });
+  if (!t.guide) { ok(t.src?.length, `${at}: every short entry needs at least one source in src`);
+    for (const q of t.src || []) if (q === 'wiki') ok(t.wiki, `${at}: src says wiki, but there is no article`); else ok(q?.length === 3 && /^https:\/\/\S+$/.test(q[1]) && type.has(q[2]), `${at}: a source is [name, https address, type]: ${JSON.stringify(q)}`); }
   if (t.img) { pic(t.img, at); pair(t.img.alt, at + '.img.alt'); ok(existsSync(D + `photos/s/${t.id}.webp`), `${at}: the small list picture photos/s/${t.id}.webp is missing`); }
   ok(![...ids].some(o => o !== t.id && o.startsWith(t.id + '-')), `${at}: another id starts with it, so its links would clash`);
 }

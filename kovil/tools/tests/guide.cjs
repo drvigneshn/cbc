@@ -101,6 +101,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       const o = await over(p); ok(!o.length, t.id + ' overflow ' + o);
       const q = await p.evaluate(() => ({ e: /undefined|null|NaN|\[object/.test(document.querySelector('#page').innerText), pins: document.querySelectorAll('#pmap .pin').length }));
       ok(!q.e, t.id + ' has a blank value');
+      const src = await p.$$eval('#page .refs a', A => A.map(a => a.href)); ok(src.length === t.src.length && src.every(u => u.startsWith('https://')) && t.src.every(q => src.includes(q === 'wiki' ? src.find(u => u.startsWith('https://en.wikipedia.org/wiki/')) : q[1])), t.id + ' sources ' + src);
       if (t.img) { const g = await p.$eval('.pic.wide .shot', async f => { const i = f.querySelector('img'); await i.decode().catch(() => {}); return [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), f.querySelectorAll('.by a').length, f.querySelector('.by')?.textContent || '']; }); ok(g[0] > 0 && Math.abs(g[0] / g[1] - g[2] / g[3]) < .02, t.id + ' photo ' + g); ok(g[4] === (t.img.lic === 'Public domain' ? 1 : 2) && g[5].includes(t.img.by) && g[5].includes(t.img.lic), t.id + ' photo credit ' + g[5]); } await p.waitForFunction(() => document.querySelectorAll('#pmap .pin').length > 3, null, { timeout: 1500 }).catch(() => ok(false, t.id + ' map'));
     }
     await p.evaluate(() => { location.hash = 'home'; }); await p.waitForSelector('#list .row', { state: 'visible' }); const o = await over(p); ok(!o.length, 'home overflow ' + o);
