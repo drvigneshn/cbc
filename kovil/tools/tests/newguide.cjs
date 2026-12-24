@@ -35,8 +35,8 @@ const T2 = JSON.parse(JSON.stringify(T)); T2.temples.find(t => t.id === 'sirkazh
       const day = await p.$eval('.day', d => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll('.op')].every(e => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }); ok(day, 'a 4:30 opening and an 11:30 pm closing stay inside the day bar');
       const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 0, w + ' overflow ' + over);
       await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(await p.locator('.refs li').count() === Object.keys(G.refs).length && await p.locator('#town svg').count() === 1, 'and back to the full Chidambaram guide');
-      await go(p, 'palani'); await p.waitForSelector('#tie h3'); ok((await p.locator('#tie').innerText()).includes('Its link with Sirkazhi'), 'a short entry shows a story from the second guide');
-      await go(p, 'govindaraja'); await p.waitForSelector('#tie h3'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('In the same court as Nataraja.'), 'link reads right from the other side: ' + t);
+      await go(p, 'palani'); await p.waitForSelector('#tie h2'); ok((await p.locator('#tie').innerText()).includes('Its link with Sirkazhi'), 'a short entry shows a story from the second guide');
+      await go(p, 'govindaraja'); await p.waitForSelector('#tie h2'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('In the same court as Nataraja.'), 'link reads right from the other side: ' + t);
       await p.context().close();
     }
   })(), (async () => {

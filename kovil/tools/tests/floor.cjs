@@ -1,0 +1,60 @@
+// What must hold on every page: nothing jumps while loading, text can be doubled, the focus is never lost, and every state has a way on. Run by tools/test.cjs
+const { chromium } = require('playwright');
+const fs = require('fs');
+const U = process.env.KOVIL, part = process.argv[2], T = JSON.parse(fs.readFileSync(__dirname + '/../../data/temples.json', 'utf8')), G = JSON.parse(fs.readFileSync(__dirname + '/../../data/chidambaram.json', 'utf8'));
+let bad = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
+(async () => {
+  const b = await chromium.launch();
+  const mk = async (o = {}) => {
+    const c = await b.newContext({ viewport: { width: o.w || 390, height: o.h || 844 }, reducedMotion: 'reduce', hasTouch: !!o.touch });
+    await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    if (o.slow) await c.route(/\/(data|fonts|photos)\//, async r => { await new Promise(f => setTimeout(f, o.slow)); r.continue().catch(() => {}); });
+    const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => ok(false, 'page error ' + e.message));
+    await p.addInitScript(l => localStorage.setItem('kt-lang', l), o.l || 'en'); if (o.init) await p.addInitScript(o.init); return p;
+  };
+  const PAGES = ['', '#thirunallar', '#kudumiyanmalai', '#chidambaram'], ready = u => u ? '#page h1' : '#list .row';
+
+  if (part === 'shift') await Promise.all([[390, 844, 'en'], [390, 844, 'ta'], [820, 1180, 'en'], [1440, 900, 'en']].map(async ([w, h, l]) => { for (const u of PAGES) {
+    const p = await mk({ w, h, l, slow: 400, init: () => { window.SHIFT = 0; new PerformanceObserver(L => L.getEntries().forEach(e => { if (!e.hadRecentInput) window.SHIFT += e.value; })).observe({ type: 'layout-shift', buffered: true }); } });
+    await p.goto(U + u); await p.waitForSelector(ready(u)); await p.waitForTimeout(900); const s = await p.evaluate(() => window.SHIFT); ok(s <= .1, `${u || 'home'} ${w} ${l}: things jump while it loads, ${s.toFixed(3)}`); await p.context().close(); } }));
+
+  if (part === 'text') await Promise.all([[320, 'ta'], [390, 'en'], [390, 'ta'], [820, 'ta']].map(async ([w, l]) => { for (const u of [...PAGES, '#vaitheeswaran']) {
+    const p = await mk({ w, l }); await p.goto(U + u); await p.waitForSelector(ready(u)); const z = () => p.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), a = await z();
+    const lv = await p.evaluate(() => [...document.querySelectorAll('h1,h2,h3')].filter(e => e.getClientRects().length).map(e => +e.tagName[1])); ok(lv.filter(x => x === 1).length === 1 && lv.every((x, i) => !i || x <= lv[i - 1] + 1), `${u || 'home'} headings skip a level: ${lv.slice(0, 12)}`);
+    await p.addStyleTag({ content: ':root,html[lang=ta]{font-size:200%!important}' }); await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.fonts.ready; }); await p.waitForTimeout(200);
+    const wide = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('main *')].filter(e => !e.closest('svg,.scroll,[hidden]') && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map(e => (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 20))]);
+    ok(await z() > a * 1.9, `${u || 'home'} text does not grow with the reader's size`); ok(wide[0] <= 0 && !wide[1].length, `${u || 'home'} ${w} ${l}: too wide with double text: ${wide}`);
+    await p.context().close(); } }));
+
+  if (part === 'focus') {
+    const on = (p, s) => p.evaluate(s => !!document.activeElement.closest(s), s);
+    let p = await mk({ w: 1280, h: 900 }); await p.goto(U + '#chidambaram'); await p.waitForSelector('#page h1');
+    const r = p.locator('#s-glance .ref').nth(1); await r.focus(); await p.keyboard.press('Enter');
+    ok(await p.getAttribute('#src', 'role') === 'dialog' && await on(p, '#src'), 'a source note takes the focus'); await p.keyboard.press('Escape'); ok(await p.isHidden('#src') && await r.evaluate(e => e === document.activeElement), 'Escape gives the focus back to the number');
+    await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); ok(await on(p, '#src .x'), 'Tab goes from the link to the close button'); await p.keyboard.press('Tab'); ok(await p.isHidden('#src') && await r.evaluate(e => e === document.activeElement), 'Tab past the end goes back to the number');
+    await r.click(); await p.click('#s-glance h2'); ok(await p.isHidden('#src'), 'a click elsewhere closes the note');
+    ok(await p.getAttribute('#wp', 'aria-disabled') === 'true', 'no Back at the first stop'); await p.click('#wp', { force: true }); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[0]), 'Back at the first stop stays there');
+    await p.click(`#stops [data-i="${G.walk.s.length - 1}"]`); ok(await p.locator('#wn').innerText() === 'Start again', 'the last stop offers to start again'); ok(await p.getAttribute('#wp', 'aria-disabled') === 'false', 'Back works after the first stop');
+    // every control shows where the focus is
+    for (const u of ['', '#thirunallar']) { await p.goto(U + u); await p.waitForSelector(ready(u)); for (let i = 0; i < 18; i++) { await p.keyboard.press('Tab'); const q = await p.evaluate(() => { const e = document.activeElement, c = getComputedStyle(e), r = e.getBoundingClientRect(); return [e === document.body || c.outlineStyle !== 'none', r.bottom > 0 && r.top < innerHeight, e.className || e.id || e.tagName]; }); ok(q[0] && q[1], `${u || 'home'} tab ${i + 1}: no visible focus on ${q[2]}`); } }
+    await p.context().close();
+    p = await mk({ touch: true }); await p.goto(U); await p.waitForSelector('#list .row'); await p.locator('#map').scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+    const q = await p.evaluate(() => { const t = [...document.querySelectorAll('#map .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; }); await p.touchscreen.tap(q[0], q[1]); await p.waitForSelector('.peek');
+    ok(await on(p, '.peek') && await p.getAttribute('.peek', 'aria-label'), 'the card on the map takes the focus and has a name'); await p.tap('.peek .x'); ok(await p.evaluate(() => document.activeElement.id) === 'map', 'closing the card leaves the focus on the map');
+    await p.click('#list .row[data-id="palani"]'); await p.waitForSelector('#page h1'); ok(await p.evaluate(() => document.activeElement.tagName) === 'H1', 'a new page puts the focus on its heading'); await p.goBack(); await p.waitForSelector('#list .row'); await p.waitForTimeout(250); ok(await p.evaluate(() => document.activeElement.dataset.id) === 'palani', 'back in the list, the focus is on the row that was opened');
+    // links inside a line of text are at least 24 px tall
+    for (const u of ['', '#thirunallar', '#chidambaram']) { await p.goto(U + u); await p.waitForSelector(ready(u)); const low = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return [...document.querySelectorAll('a')].filter(a => a.getClientRects().length && a.getClientRects()[0].height < 24).map(a => a.textContent); }); ok(!low.length, `${u || 'home'} links under 24 px: ${low.slice(0, 4)}`); }
+    await p.context().close();
+  }
+
+  if (part === 'states') {
+    let p = await mk({ slow: 1200 }); await p.goto(U, { waitUntil: 'commit' }); await p.waitForSelector('#list .skr'); ok(await p.locator('.skr').count() > 2 && await p.locator('#hT').innerText() === 'Temples of Tamil Nadu' && (await p.locator('#home [role=status]').innerText()).includes('Loading'), 'home while loading'); await p.context().close();
+    p = await mk({ slow: 1200 }); await p.goto(U + '#chidambaram', { waitUntil: 'commit' }); await p.waitForSelector('#page .skr'); ok(await p.locator('#page .skr').count() > 2 && await p.isHidden('#home'), 'a temple page while loading'); await p.context().close();
+    p = await mk(); await p.context().route('**/data/temples.json', r => r.abort()); await p.goto(U); await p.waitForSelector('#list .err'); ok(await p.isHidden('#map') && (await p.locator('.err').boundingBox()).y < 400, 'the message is in view'); await p.context().unroute('**/data/temples.json'); await p.click('[data-do=again]'); await p.waitForSelector('#list .row'); ok(await p.locator('#list .row').count() === T.temples.length && await p.isVisible('#map') && await p.isVisible('#fest'), 'Try again brings the home page');
+    await p.context().route('**/data/chidambaram.json', r => r.abort()); await p.evaluate(() => { location.hash = 'chidambaram'; }); await p.waitForSelector('#page .err'); await p.context().unroute('**/data/chidambaram.json'); await p.click('[data-do=again]'); await p.waitForSelector('#plan svg'); ok(true, 'Try again brings the guide');
+    await p.evaluate(() => { location.hash = 'home'; }); await p.waitForSelector('#list .row', { state: 'visible' }); await p.fill('#q', 'zzzz'); await p.waitForSelector('[data-do=clear]'); await p.selectOption('#mon', '3'); await p.click('[data-do=clear]'); await p.waitForTimeout(100); ok(await p.locator('#list .row').count() === T.temples.length && await p.inputValue('#q') === '' && await p.inputValue('#mon') === '0' && await p.evaluate(() => document.activeElement.id) === 'q', 'Clear search shows every temple and waits for a new word');
+    await p.context().close();
+  }
+  console.log('floor ' + part, n - bad, 'passed', bad, 'failed'); await b.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('CRASH floor', part, e.message.slice(0, 500)); process.exit(1); });
