@@ -1,0 +1,116 @@
+# How Kovil Thunai should look and behave
+
+Read this before changing anything a person sees. The rules came out of a walk through every page on 24 December 2026,
+at phone, tablet and desktop widths, in both languages. Each one names the page that showed the need for it.
+
+## What it is
+- **For whom, and when:** a family planning a drive the night before, or someone at a gopuram in the sun with one hand
+  free, asking "where shall we go, is it open, what am I looking at?"
+- **What it is:** a field guide with a few tools in it. Reverent, sure of its ground, local. Not a directory, not a
+  travel site.
+- **At its best:** the small, well-made book sold at the temple's own stall, except that it knows the time and the way.
+
+## Rules
+| Rule | The page that showed it |
+|---|---|
+| **Threshold, then calm.** The temple-wall stripe stands at the way in (title bar) and at the end (footer). Never between sections. | Short pages carried three stripes |
+| **Two equal scripts.** Tamil is not a translation squeezed into English boxes. Check it first: it is longer and taller. | `#vaitheeswaran` broke its own name in the middle of a word |
+| **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
+| **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
+| **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
+
+## Colour
+Tokens at the top of `index.html`; dark values beside them. Use the token, not the value.
+
+| Token | Means |
+|---|---|
+| `--wall` red, `--white` | the temple wall: title bar, the main button, the chosen chip, the big festival dates |
+| `--gold` with `--ongold` | turmeric: the full guide, a festival, a puja, a stop with a temple, the place you are looking at on a map |
+| `--link` teal | anything that takes you somewhere |
+| `--leaf` green | open. Nothing else is green |
+| `--sea`, `--water` | water on maps and plans, the temple tank |
+| `--soft` | a quiet ground: every other section, a chip, a list picture that is missing |
+
+Never by colour alone. Open is a full dot, closed a ring, uncertain a half dot. The chosen chip also says so to a screen
+reader.
+
+## Type
+Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) is the text.
+
+| Step | Use |
+|---|---|
+| `--t1` 13.6 px | photo credits, tags, the kind of a source |
+| `--t2` 15 px | the second line of a list row, notes, labels |
+| `--t3` 17 px | text, names in a list |
+| `--t4` 19 px | the first sentence of a page |
+| `--t5` 24 px | open or closed, headings inside a section |
+| `--t6` 28 to 40 px | section headings |
+| `--t7` 32 to 52 px | the name of the page |
+
+- Anek Tamil for both scripts. Tiro Tamil only for verse.
+- Tamil is set at 97% with taller lines (`html[lang=ta]`), so that both languages look the same size.
+- A temple's name never breaks inside a word. `nameOf()` measures its longest word and the heading fits it.
+- Names drawn on maps and plans stay in px. They belong to the drawing.
+
+## Space, corners, depth
+- Space: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 18 (the page's side margin), `--s5` 28, `--s6` 48 px (between sections).
+- Corners: `--r` 8 px, `--rs` 4 px for small things, round for dots and the ends of the day bar. Nothing else.
+- A shadow only on what floats: the map's buttons and card, the source note. A thing has a border, or a ground, or a
+  shadow. Never two of them.
+
+## Parts
+One of each. Before adding a look, use one of these.
+
+| Part | Use |
+|---|---|
+| `.btn` | what to do next. One filled button on a screen, the others `.line` |
+| `.chip` | a circuit or a group of temples to choose |
+| `.acts button` | one of the five acts |
+| `.go a` | a jump to another temple or circuit |
+| `.all summary` | opens the list of all sources |
+| `.tag`, `.pill` | a few words that are not a button |
+| `.more` | a link out, with its icon |
+| `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
+| `.facts` | name above value, side by side |
+| `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
+| `.shot` | a photo with its credit |
+| `.ref` | the number of a source |
+
+## Pages
+**740 px** is where the first page and the short pages get their second column, **860 px** where the full guide does.
+(360, 390, 480, 699 and 1100 px only tune small things.)
+
+**First page.** The next festival, the map, the circuits, the heading with how many are open, search, where from and which
+month, then the list. From 900 px: circuits across the top, words and list on the left, the map on the right.
+
+**Short page.** The turmeric top of a full guide with the photo or the map in it, then the facts, what it belongs to and
+its sources, then the temples nearby.
+
+**Full guide.** The turmeric top with the bronze, then a bar of sections that stays. White and tint take turns.
+
+## States
+Every page has all of these, and `tools/tests/floor.cjs` looks at them.
+- **Loading:** the words that need no data at once, then grey rows of the size of the real ones. Nothing jumps
+  (layout shift under 0.1).
+- **Could not load:** what happened, and "Try again".
+- **Nothing found:** what to try, and "Clear search".
+- **No photo saved, no signal:** the photo is left out, credit and all.
+- **Cannot be used now:** "Back" at the first stop is dimmed and says so; it is not hidden.
+- **A long row:** the edge that has more fades.
+
+## Reach
+- Touch targets are 44 px; links inside a line of text at least 24 px.
+- Text at twice the size: nothing cut off, nothing wider than the screen.
+- The focus is always seen, and never lost: a new page puts it on the name, "back" on the row that was opened, a closed
+  note on the number that opened it.
+- Motion only where it shows something: the path of a circuit, the curtain, the flight of the map. Off when the phone
+  asks for less.
+
+## Undoing a larger change
+Four changes made on the day this was written moved whole parts of a page: one chip, the first page, the short page, and
+the tablet columns. Each is one commit, marked `(L2)`, that `git revert` undoes by itself, with its lines in this file.
+Raise `CACHE` in `sw.js` afterwards.
+
+## Checks
+`node tools/check.mjs` also reads the styles: a type size, a corner or a breakpoint that is not on the lists above is an
+error. `node tools/test.cjs` runs the rest in under a minute. Then look at the page yourself, in Tamil, on a phone.

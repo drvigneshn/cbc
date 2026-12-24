@@ -1,4 +1,4 @@
-// Checks the data files. Run after every change:  node tools/check.mjs
+// Checks the data files and the styles. Run after every change:  node tools/check.mjs
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const D = new URL('..', import.meta.url).pathname, read = f => JSON.parse(readFileSync(D + f, 'utf8'));
 const bad = [], ok = (c, m) => c || bad.push(m);
@@ -64,6 +64,18 @@ for (const t of list.temples) {
 for (const k in list.hours.by) ok(usedBy.has(k), `hours.by.${k} is never used`);
 for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [...c.st.map(s => s[0]), ...c.path, ...(c.star ? [c.star] : [])]) ok(ids.has(i), `circuit ${c.id}: no temple ${i}`); }
 list.events.forEach((e, i) => { day(e.d, e.n[0]); if (e.d2) day(e.d2, e.n[0]); ok(!i || e.d >= list.events[i - 1].d, `events must be in date order: ${e.n[0]}`); ok(list.temples.find(t => t.id === e.t)?.guide, `event ${e.n[0]}: ${e.t} has no full guide to link to`); });
+
+// The look (DESIGN.md): type sizes, corners and breakpoints come from short lists, so that they do not drift apart again
+const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')), SIZES = ['97%', '16px', '24px', 'min(1.375rem,7.4vw - 8px)', 'max(13px,.8125rem)'], CORNERS = ['var(--r)', 'var(--rs)', '50%', '99px', '0'];
+// widths: 740 px is where one column becomes two; the others only tune small things
+const WIDTHS = `740 739.98 900
+  1100 1099
+  480 389.98 359 860 699`.split(/\s+/);
+const each = (re, good, why) => { for (const [, v] of css.matchAll(re)) ok(good(v.trim()), `index.html: ${v.trim()} ${why}`); };
+each(/font-size:([^;}]+)/g, v => /var\(--t[1-7]\)/.test(v) || SIZES.includes(v), 'is not one of the seven type sizes, --t1 to --t7');
+each(/border-radius:([^;}]+)/g, v => CORNERS.includes(v), 'is not one of the corners, --r, --rs or round');
+each(/@media[^{]*?width:([\d.]+)px/g, v => WIDTHS.includes(v), 'px is a new breakpoint: use 740 px, where one column becomes two');
+ok(!/style="[^"]*(font-size|border-radius|margin|padding|color)\s*:/.test(html), 'index.html: a size, a space or a colour is written into the page instead of the styles');
 
 const files = ['data/temples.json', 'data/map.json'];
 for (const t of list.temples.filter(t => t.guide)) {
