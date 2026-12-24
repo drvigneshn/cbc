@@ -69,6 +69,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     }
     await p.click('#lang'); await p.waitForTimeout(150); ok(await p.inputValue('#mon') === '12' && await p.locator('#list .row').count() === T.temples.filter(t => (t.f || []).some(f => f.m?.includes(12))).length, 'language switch keeps the month');
     await p.click('#lang'); await p.selectOption('#mon', '0'); await p.waitForTimeout(100); ok(await p.locator('#list .row').count() === T.temples.length, 'any month shows all temples');
+    { const q = await mk({}); await q.goto(U + '#home'); await q.waitForSelector('#list .row'); await q.waitForTimeout(300); ok(await q.evaluate(() => scrollY) === 0, 'opened at #home, the title bar is in full view'); await q.close(); }
     // map: tap on Rameswaram opens its card, Escape closes it
     const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#map .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; });
     await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(200);

@@ -1,24 +1,28 @@
 // Offline copy of the guide. Change the number whenever any file changes, so installed phones pick up the update.
-const CACHE = 'kovil-v1.2.0';
+const CACHE = 'kovil-v1.3.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
   'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/chidambaram-plan.json',
   'fonts/anek-tamil-la.woff2', 'fonts/anek-tamil-ta.woff2', 'fonts/tiro-tamil-la.woff2', 'fonts/tiro-tamil-ta.woff2',
-  'photos/nataraja.webp', 'photos/g-tank.webp', 'photos/g-night.webp', 'photos/chidambaram.webp',
-  'photos/g-dancers.webp', 'photos/g-mangrove.webp', 'photos/g-north.webp', 'photos/g-morning.webp',
-  'photos/g-elephant.webp', 'photos/sambandar.jpg',
+  'photos/nataraja.webp', 'photos/g-tank.webp', 'photos/g-night.webp', 'photos/g-roof.webp', 'photos/g-dancers.webp',
+  'photos/g-mangrove.webp', 'photos/g-north.webp', 'photos/g-morning.webp', 'photos/g-elephant.webp',
+  'photos/sambandar.jpg',
   'photos/s/chidambaram.webp', 'photos/s/thillai-kali.webp', 'photos/s/thirunaraiyur.webp',
   'photos/s/melakadambur.webp', 'photos/s/srimushnam.webp', 'photos/s/vadalur.webp', 'photos/s/sirkazhi.webp',
   'photos/s/vaitheeswaran.webp', 'photos/s/thiruppunkur.webp', 'photos/s/thiruvenkadu.webp',
   'photos/s/keezhaperumpallam.webp', 'photos/s/thirukkadaiyur.webp', 'photos/s/thirunallar.webp',
   'photos/s/gangaikonda.webp', 'photos/s/suriyanar.webp', 'photos/s/kanjanur.webp', 'photos/s/thirunageswaram.webp',
-  'photos/s/kumbeswarar.webp', 'photos/s/darasuram.webp', 'photos/s/swamimalai.webp', 'photos/s/alangudi.webp',
-  'photos/s/thanjavur.webp', 'photos/s/thiruvarur.webp', 'photos/s/srirangam.webp', 'photos/s/ekambareswarar.webp',
-  'photos/s/mahabalipuram.webp', 'photos/s/kapaleeshwarar.webp', 'photos/s/tiruttani.webp',
-  'photos/s/srikalahasti.webp', 'photos/s/tiruvannamalai.webp', 'photos/s/madurai.webp', 'photos/s/palani.webp',
+  'photos/s/kumbeswarar.webp', 'photos/s/sarangapani.webp', 'photos/s/darasuram.webp', 'photos/s/swamimalai.webp',
+  'photos/s/alangudi.webp', 'photos/s/thingalur.webp', 'photos/s/thanjavur.webp', 'photos/s/thiruvarur.webp',
+  'photos/s/srirangam.webp', 'photos/s/thiruvanaikaval.webp', 'photos/s/samayapuram.webp',
+  'photos/s/ekambareswarar.webp', 'photos/s/kamakshi.webp', 'photos/s/varadharaja.webp', 'photos/s/mahabalipuram.webp',
+  'photos/s/kapaleeshwarar.webp', 'photos/s/parthasarathy.webp', 'photos/s/tiruttani.webp',
+  'photos/s/srikalahasti.webp', 'photos/s/tiruvannamalai.webp', 'photos/s/madurai.webp',
+  'photos/s/thiruparankundram.webp', 'photos/s/azhagar.webp', 'photos/s/pazhamudircholai.webp', 'photos/s/palani.webp',
   'photos/s/pillaiyarpatti.webp', 'photos/s/srivilliputhur.webp', 'photos/s/avudaiyarkoil.webp',
   'photos/s/rameswaram.webp', 'photos/s/uthirakosamangai.webp', 'photos/s/nellaiappar.webp',
-  'photos/s/tiruchendur.webp', 'photos/s/perur.webp'];
+  'photos/s/courtallam.webp', 'photos/s/tiruchendur.webp', 'photos/s/suchindram.webp', 'photos/s/kanyakumari.webp',
+  'photos/s/perur.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
