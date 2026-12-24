@@ -6,10 +6,10 @@ const T = JSON.parse(fs.readFileSync(D + 'temples.json', 'utf8')), G = JSON.pars
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 // the smallest guide allowed: no bronze, curtain, walk, plan, verse, stories, trips or checks
-const mini = { id: 'sirkazhi', checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], open: [['04:30', '12:00'], ['16:00', '23:30']], openr: ['b'], opennote: ['Note', 'குறிப்பு'], puja: ['05:00'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
+const mini = { id: 'sirkazhi', checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], puja: ['05:00'], pujar: ['b'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
   reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: G.reach.rail.line }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
   stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', 'palani'] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
-const T2 = JSON.parse(JSON.stringify(T)); T2.temples.find(t => t.id === 'sirkazhi').guide = 1;
+const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.id === 'sirkazhi'), { guide: 1, o: { h: [['dm', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
 (async () => {
   const b = await chromium.launch();
   const mk = async (o = {}) => {
@@ -32,7 +32,7 @@ const T2 = JSON.parse(JSON.stringify(T)); T2.temples.find(t => t.id === 'sirkazh
       ok(await p.locator('.refs li').count() === 2, 'its own sources');
       ok(await p.locator('.rail .me').innerText() === 'Sirkazhi' && await p.locator('.rail a[href="#chidambaram"]').count() === 1, 'its own stop on the line');
       ok(!/undefined|null|NaN|\[object/.test(await p.locator('#page').innerText()), 'blank value');
-      const day = await p.$eval('.day', d => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll('.op')].every(e => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }); ok(day, 'a 4:30 opening and an 11:30 pm closing stay inside the day bar');
+      const day = await p.$eval('.day', d => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll('.op')].every(e => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }); ok(day, 'a 3:30 opening and an 11:30 pm closing stay inside the day bar');
       const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 0, w + ' overflow ' + over);
       await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(await p.locator('.refs li').count() === Object.keys(G.refs).length && await p.locator('#town svg').count() === 1, 'and back to the full Chidambaram guide');
       await go(p, 'palani'); await p.waitForSelector('#tie h2'); ok((await p.locator('#tie').innerText()).includes('Its link with Sirkazhi'), 'a short entry shows a story from the second guide');

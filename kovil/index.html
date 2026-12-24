@@ -19,9 +19,9 @@
 @font-face{font-family:"Tiro Tamil";font-display:swap;src:url(fonts/tiro-tamil-la.woff2) format("woff2"),url(https://fonts.gstatic.com/s/tirotamil/v11/m8JXjfVIf7OT22n3M-S_YLNlaw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2212}
 
 /* Colours: temple-wall red and white lead, turmeric is the accent, teal is water and links. What each one means is in DESIGN.md. */
-:root{color-scheme:light;--bg:#fff;--ink:#21130e;--mute:#6a564d;--line:#e8ddd8;--soft:#fbf0ec;--red:#b02a18;--wall:#b02a18;--white:#fff;--gold:#f6b912;--ongold:#2a1905;--link:#0a5d62;--sea:#8fd3d5;--water:#2f949b;--land:#fff;--out:#ebe5e1;--floor:#fff;--build:#eab9aa}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17100d;--ink:#f8ede7;--mute:#c6b1a6;--line:#3d2b24;--soft:#241814;--red:#ff917a;--wall:#a32716;--white:#f4e6df;--link:#83d9d9;--sea:#11484d;--water:#55bac0;--land:#2c1f1a;--out:#1c1411;--floor:#33241e;--build:#7a3a2b}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#17100d;--ink:#f8ede7;--mute:#c6b1a6;--line:#3d2b24;--soft:#241814;--red:#ff917a;--wall:#a32716;--white:#f4e6df;--link:#83d9d9;--sea:#11484d;--water:#55bac0;--land:#2c1f1a;--out:#1c1411;--floor:#33241e;--build:#7a3a2b}
+:root{color-scheme:light;--bg:#fff;--ink:#21130e;--mute:#6a564d;--line:#e8ddd8;--soft:#fbf0ec;--red:#b02a18;--wall:#b02a18;--white:#fff;--gold:#f6b912;--ongold:#2a1905;--link:#0a5d62;--sea:#8fd3d5;--water:#2f949b;--land:#fff;--out:#ebe5e1;--floor:#fff;--build:#eab9aa;--leaf:#1f7a37}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17100d;--ink:#f8ede7;--mute:#c6b1a6;--line:#3d2b24;--soft:#241814;--red:#ff917a;--wall:#a32716;--white:#f4e6df;--link:#83d9d9;--sea:#11484d;--water:#55bac0;--land:#2c1f1a;--out:#1c1411;--floor:#33241e;--build:#7a3a2b;--leaf:#6fcf86}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17100d;--ink:#f8ede7;--mute:#c6b1a6;--line:#3d2b24;--soft:#241814;--red:#ff917a;--wall:#a32716;--white:#f4e6df;--link:#83d9d9;--sea:#11484d;--water:#55bac0;--land:#2c1f1a;--out:#1c1411;--floor:#33241e;--build:#7a3a2b;--leaf:#6fcf86}
 
 /* Seven type sizes in rem, so the reader's own text size counts. Names on maps and plans stay in px: they belong to the drawing. */
 :root{--t1:.85rem;--t2:.9375rem;--t3:1.0625rem;--t4:1.2rem;--t5:min(1.5rem,8vw);--t6:min(clamp(1.75rem,1.3rem + 1.9vw,2.5rem),10vw);--t7:min(clamp(2rem,1.35rem + 2.9vw,3.25rem),10.5vw);--lh:1.5;--lhh:1.1}
@@ -81,8 +81,6 @@ main{min-height:100vh}
 .go svg{width:15px;height:19px;flex:none}
 .all summary{display:inline-flex;align-items:center;min-height:48px;padding:4px 16px;border-radius:var(--r);background:var(--soft);font-weight:700;list-style:none}
 .all summary::-webkit-details-marker{display:none}
-.pj{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:6px 0 var(--s4);padding:0}
-.pj li{background:var(--soft);border-radius:var(--r);padding:7px 12px;font-weight:700;line-height:1.3}
 .tag,.pill{display:inline-block;padding:2px 8px;border-radius:var(--rs);background:var(--gold);color:var(--ongold);font-size:var(--t1);font-weight:700;line-height:1.3;vertical-align:2px}
 .pill{margin-inline-start:2px}
 .more,.btn,.go a,.all summary{max-width:100%;overflow-wrap:anywhere}
@@ -138,6 +136,10 @@ main{min-height:100vh}
 .row .s{grid-column:2/4;font-size:var(--t2);line-height:1.45}
 .row .km{font-weight:700;white-space:nowrap}
 .row .step{font-weight:800;color:var(--red)}
+.row .m{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px}
+.row .st{font-weight:700}
+.st:not(.open,.soon){color:var(--mute)}
+.state.st{color:inherit}
 .row:active{background:var(--soft)}
 @media(hover:hover){.row:hover .n{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:359px){.row{grid-template-columns:56px minmax(0,1fr) auto;gap:2px 12px}.row .th{width:56px;height:56px}}
@@ -195,6 +197,9 @@ main{min-height:100vh}
 .find>:first-child{grid-column:1/-1}
 .find label{display:block;margin-bottom:var(--s1);font-size:var(--t2);font-weight:600}
 .find input,.find select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--mute);border-radius:var(--r);background:var(--bg)}
+.cnt{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;gap:var(--s1) var(--s3);margin:var(--s2) 0 0}
+.cnt .chip::before{content:"";width:.65em;height:.65em;margin-inline-end:.5em;border-radius:50%;background:var(--leaf)}
+.cnt .chip[aria-pressed=true]::before{background:#fff}
 .grp{margin:var(--s5) 0 var(--s1);font-size:var(--t5)}
 @media(min-width:900px){
  .home{grid-template:"chips chips" auto "head map" auto "rest map" 1fr/minmax(380px,460px) minmax(0,1fr)}
@@ -214,9 +219,6 @@ main{min-height:100vh}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .alt{margin:0 0 var(--s3);font-size:var(--t4);font-weight:600;line-height:1.35}
 .lead{font-size:var(--t4);line-height:calc(var(--lh) - .05)}
-.now{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin:var(--s1) 0 0;font-weight:700}
-.now span::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:8px;border-radius:50%;background:#1f7a37}
-.now span.shut::before{background:var(--wall)}
 .pic{position:relative;width:min(100%,480px);margin:6px auto 0}
 .pic img{display:block;width:100%;height:auto}
 .hero .map{height:300px;margin-top:var(--s2);border-radius:var(--r)}
@@ -258,14 +260,39 @@ main{min-height:100vh}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:var(--s5) var(--s6);align-items:start}
 .cols2 h3{margin-bottom:var(--s2);font-size:var(--t5)}
 
-/* the day, and the festival dates */
-.day{position:relative;height:40px;margin:38px 0 40px;background:var(--soft);border-radius:var(--r)}
-.day .op{position:absolute;top:0;bottom:0;background:var(--wall);border-radius:var(--r)}
-.day .pd{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold)}
-/* --p is the place along the day. A label slides by the same share of its own width, so it never leaves the bar. */
-.day .tk{position:absolute;top:44px;left:var(--p);transform:translateX(calc(var(--p)*-1));font-size:var(--t2);font-weight:700;white-space:nowrap}
-.day .nw{position:absolute;top:-6px;bottom:-6px;left:var(--p);width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 1.500px var(--bg)}
-.day .nw b{position:absolute;bottom:100%;left:50%;transform:translateX(calc(var(--p)*-1));font-size:var(--t1);font-style:normal;line-height:1.5;white-space:nowrap}
+/* opening hours. A full dot is open, a ring is closed, a half dot is not certain. */
+.st::before{content:"";display:inline-block;width:.7em;height:.7em;margin-inline-end:.4em;border:.14em solid currentColor;border-radius:50%}
+.st.open::before,.st.soon::before{background:var(--leaf);border-color:var(--leaf)}
+.st.may::before{background:linear-gradient(90deg,currentColor 50%,#0000 50%)}
+.state{margin:0;font-size:var(--t5);font-weight:800;line-height:calc(var(--lhh) + .1);text-wrap:balance}
+.inw{margin:var(--s1) 0 0;font-weight:600}
+.hrs{margin:var(--s4) 0}
+.hrs .note{margin:0 0 var(--s2);font-size:var(--t2)}
+/* the day from 4 am. --p is the place along it: a label slides by the same share of its own width, so it never leaves the bar. */
+.day{position:relative;height:14px;margin:34px 0 calc(var(--s3) + 1.3rem);border-radius:7px;background:var(--soft)}
+.tint .day{background:var(--bg)}
+.day i{position:absolute}
+.day .op{top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));border-radius:7px;background:var(--leaf)}
+.day .op.some{opacity:.3}
+.day .pd{top:50%;left:var(--p);width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold)}
+.day .tk{position:absolute;top:calc(100% + 4px);left:var(--p);transform:translateX(calc(var(--p)*-1));font-size:var(--t1);line-height:1.3;color:var(--mute);white-space:nowrap}
+.day .nw{top:-6px;bottom:-6px;left:var(--p);width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.day .nw b{position:absolute;bottom:100%;left:50%;transform:translateX(calc(var(--p)*-1));font-size:var(--t1);font-style:normal;line-height:1.4;white-space:nowrap}
+/* where the hours come from */
+.why summary{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--t2);color:var(--link);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"";flex:none;width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg);transition:transform .2s}
+.why[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+.why ul{list-style:none;margin:0 0 var(--s3);padding:0;font-size:var(--t2)}
+.why li{padding:var(--s2) 0;border-top:1px solid var(--line);line-height:1.45}
+.why li b,.why li span{display:block}
+.why li span{color:var(--mute);font-size:var(--t1)}
+.why a{padding-block:4px}
+.hero :is(.h,.a){--leaf:#14532a;--mute:var(--ongold);--link:var(--ongold);--line:#2a190540;--ink:var(--ongold);--bg:var(--gold)}
+.hero .day{background:#fff6}
+.times{font-weight:600}
+
+/* the festival dates */
 .cal{list-style:none;margin:var(--s3) 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:0 var(--s6)}
 .cal li{display:flex;flex-wrap:wrap;gap:0 14px;padding:var(--s3) 0;border-top:1px solid var(--line);align-content:start}
 .cal li>div{flex:1 1 11rem}
@@ -407,6 +434,7 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
     <h1 id="hT"></h1>
     <p id="hS"></p>
     <div id="hM"></div>
+    <div class="cnt" id="cnt" aria-live="polite"></div>
     <div class="find">
      <div><label for="q" id="lQ"></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
      <div><label for="from" id="lF"></label><select id="from"></select></div>
@@ -441,11 +469,18 @@ const W={
  from:['Starting town','புறப்படும் ஊர்'],any:['Choose','தேர்க'],mon:['Festival month','திருவிழா மாதம்'],anym:['Any','எல்லாம்'],me:['My location','என் இருப்பிடம்'],
  straight:['Distances are straight lines. Roads are longer.','தூரம் நேர்கோட்டில். சாலை வழி இன்னும் கூடும்.'],
  all:['All','அனைத்தும்'],none:['No temple matches. Try the town name or a shorter word.','பொருந்தும் கோயில் இல்லை. ஊர் பெயரையோ சிறு சொல்லையோ தேடிப் பாருங்கள்.'],nonem:['No temple matches. Choose another month, or any month.','பொருந்தும் கோயில் இல்லை. வேறு மாதத்தைத் தேர்ந்தெடுங்கள்.'],
- found:['{n} found','{n} கிடைத்தன'],full:['Full guide','முழு வழிகாட்டி'],open:['Open','திற'],dir:['Directions','வழி'],
+ full:['Full guide','முழு வழிகாட்டி'],open:['Open','திற'],dir:['Directions','வழி'],
  car:['By car','காரில்'],transit:['By train or bus','ரயில், பேருந்தில்'],foot:['On foot','நடந்து'],
  back:['All temples','எல்லாக் கோயில்களும்'],today:['Today','இன்று'],next:['Next','அடுத்து'],days:['in {n} days','{n} நாட்களில்'],tomorrow:['tomorrow','நாளை'],
  see:['See dates','தேதிகள்'],
- opn:['Open now, until {t}','இப்போது திறந்துள்ளது, {t} வரை'],shut:['Closed now, opens at {t}','இப்போது மூடியுள்ளது, {t} திறக்கும்'],now:['Now','இப்போது'],
+ opnl:['Open now, until {t}','இப்போது திறந்துள்ளது, {t} மணி வரை'],soonl:['Closes soon, at {t}','விரைவில் மூடும், {t} மணிக்கு'],shutl:['Closed now, opens at {t}','இப்போது மூடியுள்ளது, {t} மணிக்குத் திறக்கும்'],farl:['Closed now, opens tomorrow at {t}','இப்போது மூடியுள்ளது, நாளை {t} மணிக்குத் திறக்கும்'],
+ opn:['Open until {t}','{t} மணி வரை திறந்திருக்கும்'],soon:['Closes at {t}','{t} மணிக்கு மூடும்'],shut:['Opens at {t}','{t} மணிக்குத் திறக்கும்'],may:['May be closed now','இப்போது மூடியிருக்கலாம்'],ask:['Hours change daily now','இப்போது நேரம் தினமும் மாறும்'],
+ now:['Now','இப்போது'],hrs:['Opening hours','திறக்கும் நேரம்'],daily:['Every day','தினமும்'],fromt:['from {t}','{t} முதல்'],
+ onow:['{n} open now','இப்போது {n} திறந்துள்ளன'],onone:['none open now','இப்போது எதுவும் திறந்திருக்கவில்லை'],noneo:['None of these is open at this hour.','இவற்றில் எதுவும் இந்த நேரத்தில் திறந்திருக்கவில்லை.'],
+ one:['From one source, not an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது அல்ல'],same2:['Both sources agree','இரு ஆதாரங்களும் ஒத்துப்போகின்றன'],same:['All {n} sources agree','{n} ஆதாரங்களும் ஒத்துப்போகின்றன'],all2:['The hours both sources give','இரு ஆதாரங்களும் தரும் நேரம்'],alln:['The hours all {n} sources give','{n} ஆதாரங்களும் தரும் நேரம்'],
+ off:['{n} official','{n} அதிகாரப்பூர்வம்'],offall:['all official','அனைத்தும் அதிகாரப்பூர்வம்'],offno:['none official','அதிகாரப்பூர்வம் எதுவும் இல்லை'],
+ checked:['Checked on {d}.','{d} அன்று சரிபார்த்தது.'],nooff:['No official page was found, so call before a long trip.','அதிகாரப்பூர்வப் பக்கம் கிடைக்கவில்லை; தொலைவிலிருந்து வருவதற்கு முன் அழைத்துக் கேளுங்கள்.'],
+ marg:['In Margazhi, until mid-January, several temples open and close earlier.','மார்கழியில், ஜனவரி நடு வரை, சில கோயில்கள் முன்னதாகவே திறந்து முன்னதாகவே மூடும்.'],call:['Call {n}','அழைக்க: {n}'],
  deity:['Deity','தெய்வம்'],bigf:['Big festival','பெரிய திருவிழா'],district:['District','மாவட்டம்'],station:['Nearest main station','அருகிலுள்ள முக்கிய நிலையம்'],line:['km in a straight line','கி.மீ. நேர்கோட்டில்'],
  part:['Part of','இடம்பெறும் வரிசை'],nearby:['Nearby temples','அருகிலுள்ள கோயில்கள்'],
  link:['Its link with {n}','{n}: தொடர்பு'],wiki:['Read on Wikipedia','விக்கிப்பீடியாவில்'],yt:['Search YouTube','யூடியூபில் தேடுங்கள்'],
@@ -456,7 +491,7 @@ const W={
  train:['By train','ரயிலில்'],bus:['By bus','பேருந்தில்'],bycar:['By car','காரில்'],air:['By air','விமானத்தில்'],
  stn:['Station','ரயில் நிலையம்'],bst:['Bus stand','பேருந்து நிலையம்'],
  route:['Open route in Google Maps','கூகுள் மேப்ஸில் வழி'],total:['{n} km in all','மொத்தம் {n} கி.மீ.'],km:['{n} km','{n} கி.மீ.'],inside:['inside','உள்ளே'],
- more:['More to watch and read','மேலும் பார்க்க, படிக்க'],allsrc:['Show all {n} sources','{n} ஆதாரங்களையும் காட்டு'],festday:['Festival today, so hours may differ','இன்று திருவிழா; நேரம் மாறலாம்'],gm:['Open directions in Google Maps','கூகுள் மேப்ஸில் வழி'],
+ more:['More to watch and read','மேலும் பார்க்க, படிக்க'],allsrc:['Show all {n} sources','{n} ஆதாரங்களையும் காட்டு'],festday:['Festival today, so the hours may differ.','இன்று திருவிழா; நேரம் மாறலாம்.'],gm:['Open directions in Google Maps','கூகுள் மேப்ஸில் வழி'],
  opensrc:['Open source','ஆதாரத்தைத் திற'],close:['Close','மூடு'],source:['Source','ஆதாரம்'],
  zin:['Zoom in','பெரிதாக்கு'],zout:['Zoom out','சிறிதாக்கு'],zall:['Show the whole state','முழு மாநிலம்'],mapl:['Map of Tamil Nadu with temples marked. The same temples are in the list.','கோயில்கள் குறித்த தமிழ்நாடு வரைபடம். அதே கோயில்கள் பட்டியலிலும் உள்ளன.'],
  skip:['Skip to content','உள்ளடக்கத்துக்குச் செல்'],load:['This could not load. Check your connection.','ஏற்ற முடியவில்லை. இணைப்பைச் சரிபாருங்கள்.'],retry:['Try again','மீண்டும் முயலுங்கள்'],loading:['Loading','ஏற்றப்படுகிறது'],clear:['Clear search','தேடலை அழி'],
@@ -481,11 +516,50 @@ const utc=d=>{const[a,b,c]=d.split('-').map(Number);return Date.UTC(a,b-1,c)};
 const gap=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
 const fmt=(d,o)=>new Intl.DateTimeFormat(L?'ta-IN':'en-IN',{timeZone:'UTC',...o}).format(utc(d));
 const mins=t=>{const[a,b]=t.split(':');return a*60+ +b};
-const clock=t=>{const m=mins(t),h=Math.floor(m/60),q=String(m%60).padStart(2,'0'),n=h%12||12;
+const clock=t=>{const m=typeof t==='number'?t:mins(t),h=Math.floor(m/60),q=String(m%60).padStart(2,'0'),n=h%12||12;
  if(m===720)return L?'நண்பகல்\u00a012':'12\u00a0noon';
  if(L)return(h<4?'நள்ளிரவு\u00a0':h<12?'காலை\u00a0':h<16?'பிற்பகல்\u00a0':h<19?'மாலை\u00a0':'இரவு\u00a0')+n+(q==='00'?'':':'+q);
  return n+(q==='00'?'':':'+q)+(h<12?'\u00a0am':'\u00a0pm')};
 const away=(d,d2)=>{const n=gap(ist().d,d);return n<=0&&gap(ist().d,d2||d)>=0?w('today'):n===1?w('tomorrow'):w('days',n)};
+
+/* ---------- opening hours ----------
+   DATA.hours.by names the sources. A temple's o.h has one record for each: [source, address, hours, {d: hours on other weekdays, s: hours in a season}].
+   A temple is called open only in the hours that all its sources give. */
+const within=(d,a,b)=>a<=b?d>=a&&d<=b:d>=a||d<=b;
+// "06:00-12:30 16:00-" as [[360,750],[960,1440,1]]: the 1 says that no closing time was given
+const spans=h=>h.split(' ').map((p,i,A)=>{const[a,b]=p.split('-');return b?[mins(a),mins(b)]:[mins(a),A[i+1]?mins(A[i+1].slice(0,5)):1440,1]});
+const both=(A,B)=>A.flatMap(p=>B.map(q=>[Math.max(p[0],q[0]),Math.min(p[1],q[1])])).filter(p=>p[1]>p[0]);
+const said=([,,h,v={}],d)=>v.s&&within(d.slice(5),v.s[0],v.s[1])?v.s[2]:Object.entries(v.d||{}).find(([k])=>k.includes(new Date(utc(d)).getUTCDay()))?.[1]||h;
+const hours=(t,d)=>{const H=t.o.h.map(q=>spans(said(q,d)));return{sure:H.reduce(both),some:H.flat().filter(s=>!s[2]),same:H.every(h=>h.join()===H[0].join())}};
+// k: open, soon (closes within 45 minutes), shut, may (only some sources say open), ask (the temple changes its hours from day to day)
+const state=t=>{const{d,m}=ist();if(t.o.vary&&within(d,...t.o.vary))return{k:'ask'};
+ const{sure,some}=hours(t,d),on=s=>m>=s[0]&&m<s[1],o=sure.find(on),nx=sure.find(s=>s[0]>m);
+ return o?{k:o[1]-m<=45?'soon':'open',t:o[1]}:some.some(on)?{k:'may'}:{k:'shut',t:(nx||hours(t,new Date(utc(d)+864e5).toISOString().slice(0,10)).sure[0])[0],far:!nx}};
+const isOpen=t=>/open|soon/.test(state(t).k);
+// long on the temple's own page, short in a list
+const say=(t,long)=>{const s=state(t),k=s.k==='open'?'opn':long&&s.far?'far':s.k;return{k:s.k,x:esc(s.t==null?w(k):w(long?k+'l':k,clock(s.t)))}};
+const mark=t=>{const s=say(t);return`<span class="st ${s.k}" data-now="${t.id}">${s.x}</span>`};
+const stateLine=t=>{const s=say(t,1);return`<p class="state st ${s.k}" data-now="${t.id}" data-long="1">${s.x}</p>`};
+const range=A=>A.map(s=>s[2]?w('fromt',clock(s[0])):clock(s[0])+'\u00a0–\u00a0'+clock(s[1])).join(', ');
+const inWords=t=>`<p class="inw">${w(t.o.h.some(q=>q[3])?'today':'daily')} ${esc(range(hours(t,ist().d).sure))}</p>`;
+const share=(m,[a,b])=>((m-a)/(b-a)*100).toFixed(2)+'%';
+const dayBar=(t,puja=[])=>{const{sure,some}=hours(t,ist().d),D=[Math.min(240,...some.map(s=>s[0])),Math.max(1350,...some.map(s=>s[1]))],at=m=>share(m,D),op=c=>s=>`<i class="op ${c}" style="--a:${at(s[0])};--b:${at(s[1])}"></i>`;let last=-999;
+ return`<div class="day" data-day="${D}" aria-hidden="true">${some.map(op('some')).join('')}${sure.map(op('')).join('')}${puja.map(p=>`<i class="pd" style="--p:${at(mins(p))}"></i>`).join('')}<i class="nw"><b>${w('now')}</b></i>
+  ${sure.flat().filter(m=>m-last>=130&&(last=m)).map(m=>`<span class="tk" style="--p:${at(m)}">${Math.floor(m/60)%12||12}${m%60?':'+String(m%60).padStart(2,0):''}</span>`).join('')}</div>`};
+const allSaid=([,,h,v={}])=>[range(spans(h)),...Object.entries(v.d||{}).map(([k,h])=>[...k].map(n=>new Intl.DateTimeFormat(L?'ta-IN':'en-IN',{weekday:L?'long':'short',timeZone:'UTC'}).format(Date.UTC(2026,1,1+ +n))).join(', ')+': '+range(spans(h))),...(v.s?[v.s.slice(0,2).map(d=>fmt('2026-'+d,{day:'numeric',month:'short'})).join(' – ')+': '+range(spans(v.s[2]))]:[])];
+// where the hours come from, and how far to trust them: the more sources and the more official, the better
+const sureOf=t=>{const B=DATA.hours.by,H=t.o.h,n=H.length,m=H.filter(q=>q[0]==='own'||B[q[0]][1]==='gov').length,same=hours(t,ist().d).same;
+ return`<details class="why"><summary>${n===1?w('one'):w(same?n===2?'same2':'same':n===2?'all2':'alln',n)+(L?' (':', ')+(m===n?w('offall'):m?w('off',m):w('offno'))+(L?')':'')}</summary>
+  <ul>${H.map(q=>`<li><a href="${esc(q[1])}"${OUT}>${X(B[q[0]][0])}</a><span>${X(TYPE[B[q[0]][1]])}</span>${allSaid(q).map(h=>`<b>${esc(h)}</b>`).join('')}</li>`).join('')}</ul>
+  <p class="note mute">${w('checked',esc(fmt(DATA.hours.checked,{day:'numeric',month:'long',year:'numeric'})))}${m?'':' '+w('nooff')}</p></details>`};
+const festNow=t=>{const d=ist().d;return DATA.events.some(e=>e.t===t.id&&e.big&&d>=e.d&&d<=(e.d2||e.d))&&`<p class="note"><b>${w('festday')}</b></p>`};
+const hourNotes=t=>{const d=ist().d;return[t.o.x&&X(t.o.x),within(d.slice(5),'12-16','01-14')&&!t.o.vary&&!t.o.h.some(q=>q[3]?.s)&&w('marg')].filter(Boolean).map(n=>`<p class="note">${n}</p>`).join('')};
+const phone=t=>t.o.tel?`<a class="btn line" href="tel:+91${t.o.tel.replace(/^0|\s/g,'')}">${w('call',t.o.tel)}</a>`:'';
+// every minute, and when the phone is taken out again
+function tick(){const{d,m}=ist();$$('[data-now]').forEach(e=>{const s=say(T[e.dataset.now],e.dataset.long);if(e.innerHTML!==s.x){e.innerHTML=s.x;e.className=e.className.replace(/(open|soon|shut|may|ask)$/,s.k)}});
+ $$('.day').forEach(e=>{const D=e.dataset.day.split(',').map(Number),k=$('.nw',e);k.hidden=m<D[0]||m>D[1];k.style.setProperty('--p',share(m,D))});
+ if(tick.d&&tick.d!==d)cur==='home'?apply(false):route('lang');else if(cur==='home'&&DATA&&openCount()!==tick.n)count();tick.d=d}
+setInterval(()=>DATA&&tick(),2e4);document.addEventListener('visibilitychange',()=>document.hidden||DATA&&tick());
 
 /* ---------- geography ---------- */
 const kmBetween=(a,b)=>{const p=Math.PI/180,h=Math.sin((b[0]-a[0])*p/2)**2+Math.cos(a[0]*p)*Math.cos(b[0]*p)*Math.sin((b[1]-a[1])*p/2)**2;return 12742*Math.asin(Math.sqrt(h))};
@@ -566,34 +640,38 @@ function stateMap(box,{pick,ids}={}){
   show(o){pins=o.pins||pins;hot=o.hot?new Set(o.hot):null;path=o.path||[];star=o.star||null;steps=o.steps||{};ln.classList.remove('go');draw();if(path.length||star){void svg.getBoundingClientRect();ln.classList.add('go');clearTimeout(ln.t);ln.t=setTimeout(()=>ln.classList.remove('go'),2800)}fit(o.fit,o.anim!==false)}}}
 
 /* ---------- home ---------- */
-const S={circ:'',from:store.get('kt-from')||'',mon:0,me:null,sel:null};
+const S={circ:'',open:false,now:[],from:store.get('kt-from')||'',mon:0,me:null,sel:null};
 let M,homeY=0,cur='home';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/zh/g,'l').replace(/([tdkbpgs])h/g,'$1').replace(/d/g,'t').replace(/w/g,'v').replace(/ee|y/g,'i').replace(/oo/g,'u').replace(/c(?=[kh])/g,'').replace(/(.)\1+/g,'$1').replace(/[^a-z0-9\u0b80-\u0bff]+/g,' ').trim();
 const origin=()=>S.from==='me'?S.me:(DATA.start.find(s=>s.n[0]===S.from)||{}).ll;
 // a big festival: n name, m the months it falls in, x one more thing about it
 const fes=f=>`<b>${X(f.n)}</b>${f.m?`, ${MON[L][f.m[0]-1]}${f.m[1]?'–'+MON[L][f.m.at(-1)-1]:''}`:''}${f.x?` (${X(f.x)})`:''}`;
-function row(t,{st,km,why}={}){const f=S.mon&&(t.f||[]).filter(f=>f.m?.includes(S.mon)).map(fes).join('<br>'),a=f||`<span class="mute">${[X(DEITY[t.d]),esc(x(t.dist))].join(' · ')}</span>`;
- return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="n">${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span><span class="km">${km||''}</span><span class="o">${other(t.n)}</span><span class="s">${why||X(t.s)}${why?'':`<br>${a}`}</span></a></li>`}
+function row(t,{st,km,why}={}){const f=S.mon&&(t.f||[]).filter(f=>f.m?.includes(S.mon)).map(fes).join('<br>'),a=f?`<br>${f}`:'';
+ return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="n">${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span><span class="km">${km||''}</span><span class="o">${other(t.n)}</span><span class="s">${why||X(t.s)}${why?'':a}<span class="m">${mark(t)}<span class="mute">${X(DEITY[t.d])} · ${X(t.dist)}</span></span></span></a></li>`}
 function list(){
  const q=norm($('#q').value),o=origin(),c=DATA.circuits.find(c=>c.id===S.circ);let A=DATA.temples;
  if(c)A=c.st.map(s=>T[s[0]]);
  if(q)A=A.filter(t=>q.split(' ').every(p=>t.key.includes(p)));
  if(S.mon)A=A.filter(t=>t.f?.some(f=>f.m?.includes(S.mon)));
+ S.now=A;if(S.open)A=A.filter(isOpen);
  const km=t=>o?kms(kmBetween(o,t.ll)):'',by=B=>o?B.slice().sort((a,b)=>kmBetween(o,a.ll)-kmBetween(o,b.ll)):B;let h='';
- if(!A.length)h=`<div class="none"><p>${w(S.mon?'nonem':'none')}</p><button class="btn line" type="button" data-do="clear">${w('clear')}</button></div>`;
+ if(!A.length)h=`<div class="none"><p>${w(S.open&&S.now.length?'noneo':S.mon?'nonem':'none')}</p><button class="btn line" type="button" data-do="clear">${w('clear')}</button></div>`;
  else if(c||q||o)h=`<ul class="list">${(c&&!o?A:by(A)).map(t=>{const s=c&&c.st.find(s=>s[0]===t.id);return row(t,{st:s&&s[1]?x([s[1],s[2]])+':':'',km:km(t)})}).join('')}</ul>`;
  else h=DATA.areas.map(a=>{const B=A.filter(t=>t.a===a.id);return B.length?`<h2 class="grp">${X(a.n)}</h2><ul class="list">${B.map(t=>row(t)).join('')}</ul>`:''}).join('');
  $('#list').innerHTML=h;
- $('#hT').textContent=c?x(c.n):w('title');$('#hS').textContent=c?x(c.x):w('count',DATA.temples.length);
+ $('#hT').textContent=c?x(c.n):w('title');$('#hS').textContent=c?x(c.x):'';$('#hS').hidden=!c;count();
  $('#hM').innerHTML=c?(c.path.length>1?`<a class="more" href="${esc(gmap(T[c.path.at(-1)].ll,'driving',c.path.slice(1,-1).map(i=>T[i].ll),T[c.path[0]].ll.join(',')))}"${OUT}>${I.go}${w('route')}</a>`:'')+(c.wiki||c.url?`<a class="more" href="${esc(c.url||wp(c.wiki))}"${OUT}>${I.read}${c.url?'UNESCO':w('wiki')}</a>`:''):'';
- $('#note').textContent=[(q||S.mon)&&A.length?w('found',A.length):'',o?w('straight'):''].filter(Boolean).join('. ');
+ $('#note').textContent=o?w('straight'):'';
  return A.map(t=>t.id)}
+// how many are shown, and a button for those open at this minute
+const openCount=()=>S.now.filter(isOpen).length;
+function count(){const n=tick.n=openCount();$('#cnt').innerHTML=`<span>${w('count',S.now.length)}</span>${n||S.open?`<button class="chip" type="button" data-do="open" aria-pressed="${!!S.open}">${w('onow',n)}</button>`:`<span class="mute">${w('onone')}</span>`}`}
 const wp=t=>`https://${L&&Array.isArray(t)?'ta':'en'}.wikipedia.org/wiki/`+encodeURIComponent(x(t).replace(/ /g,'_')).replace(/%2C/g,',').replace(/%28/g,'(').replace(/%29/g,')');
-function apply(anim=true){const A=list(),c=DATA.circuits.find(c=>c.id===S.circ),q=$('#q').value.trim()||S.mon;peek(null);
+function apply(anim=true){const A=list(),c=DATA.circuits.find(c=>c.id===S.circ),q=$('#q').value.trim()||S.mon||S.open;peek(null);
  $$('#chips .chip').forEach(b=>{const on=b.dataset.c===S.circ;b.setAttribute('aria-pressed',on);if(on)centre($('#chips'),b,anim)});
  M.show({pins:DATA.temples.map(t=>t.id),hot:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,path:c&&!q?c.path:[],star:c&&!q?c.star:null,steps:c?Object.fromEntries(c.st.filter(s=>s[1]).map(s=>[s[0],[s[1],s[2]]])):{},fit:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,anim})}
 function peek(i,focus){const old=$('.peek');S.sel=i;if(old){const f=old.contains(document.activeElement);old.remove();f&&!i&&$('#map').focus({preventScroll:true})}M.select(i,focus);if(!i)return;const t=T[i],o=origin(),d=document.createElement('div');d.className='peek';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(t.n));
- d.innerHTML=`<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>${t.img?thumb(t):''}<h3>${X(t.n)}</h3><p>${X(t.s)}${o?` <b>${kms(kmBetween(o,t.ll))}</b>`:''}</p><div class="btns"><a class="btn" href="#${t.id}">${t.guide?w('full'):w('open')}</a><a class="btn line" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a></div>`;
+ d.innerHTML=`<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>${t.img?thumb(t):''}<h3>${X(t.n)}</h3><p>${X(t.s)}${o?` <b>${kms(kmBetween(o,t.ll))}</b>`:''}</p><p>${mark(t)}</p><div class="btns"><a class="btn" href="#${t.id}">${t.guide?w('full'):w('open')}</a><a class="btn line" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a></div>`;
  $('#map').append(d);focus&&d.focus({preventScroll:true})}
 function festival(){const n=ist().d,e=DATA.events.find(e=>gap(n,e.d2||e.d)>=0);const f=$('#fest');if(!e){f.hidden=true;return}
  const td=gap(n,e.d)<=0;f.hidden=false;f.href='#'+e.t+'-when';f.innerHTML=`<div class="wrap"><b>${td?w('today'):w('next')}: ${X(e.n)}</b><span>${X(T[e.t].m)}, ${esc(fmt(e.d,{weekday:'short',day:'numeric',month:'long'}))}${td?'':', '+away(e.d,e.d2)}</span><u>${w('see')}</u></div>`}
@@ -641,7 +719,8 @@ function shortPage(t){
    <h1 tabindex="-1">${X(t.n)}</h1>
    <p class="alt">${other(t.n)}</p>
    <p class="lead">${X(t.s)}</p>
-   <div class="btns"><a class="btn" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a><a class="btn line" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${w('transit')}</a></div>
+   <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${dayBar(t)}${festNow(t)||''}${hourNotes(t)}${sureOf(t)}</div>
+   <div class="btns"><a class="btn" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a><a class="btn line" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${w('transit')}</a>${phone(t)}</div>
   </div>
   ${t.img?`<div class="pic wide">${shot(t.img,1)}</div>`:'<div class="map" id="pmap"></div>'}
  </div></div>
@@ -657,21 +736,15 @@ function shortPage(t){
   <h2>${w('nearby')}</h2><p class="mute small">${w('straight')}</p>
   ${t.img?`<div class="con"><ul class="list">${rows}</ul><div class="map" id="pmap"></div></div>`:`<ul class="list cols">${rows}</ul>`}
  </div></section>`;
- const m=stateMap($('#pmap'),{pick:i=>i&&i!==t.id&&(location.hash=i)});m.show({hot:[t.id,...near.map(n=>n.o.id)],fit:[t.id,...near.map(n=>n.o.id)],anim:false});m.select(t.id);
+ const m=stateMap($('#pmap'),{pick:i=>i&&i!==t.id&&(location.hash=i)});m.show({hot:[t.id,...near.map(n=>n.o.id)],fit:[t.id,...near.map(n=>n.o.id)],anim:false});m.select(t.id);tick();
  // full guides that mention this temple
  Promise.allSettled(DATA.temples.filter(q=>q.guide).map(q=>load(q.id))).then(R=>{const b=$('#tie');if(cur!==t.id||!b)return;
   b.innerHTML=R.flatMap(r=>r.value?[linkWith(t,r.value[0])]:[]).join('')})}
 
 /* ---------- the full guide ---------- */
 const SEC=['glance','when','special','secret','walk','stories','linked','trips','reach','checks','sources'];
-const share=(m,[a,b])=>((m-a)/(b-a)*100).toFixed(2)+'%';
 const section=(id,h,b,c='')=>`<section class="sec ${c}" id="s-${id}"><div class="wrap"><h2>${h}</h2>${b}</div></section>`;
 const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${media(f.m)}</div>`).join('')}</div>`;
-const day=G=>{const D=span(G),at=t=>share(mins(t),D);return`<div class="day" aria-hidden="true">
-  ${G.open.map(o=>`<div class="op" style="left:${at(o[0])};width:calc(${at(o[1])} - ${at(o[0])})"></div>`).join('')}
-  ${G.open.flat().map(o=>`<span class="tk" style="--p:${at(o)}">${esc(clock(o))}</span>`).join('')}
-  ${G.puja.map(p=>`<i class="pd" style="left:clamp(14px,${at(p)},calc(100% - 14px))"></i>`).join('')}
-  <i class="nw" id="nw"><b>${w('now')}</b></i></div>`};
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}"><time datetime="${e.d}"><b>${+e.d.slice(8)}${e.d2?'/'+ +e.d2.slice(8):''}</b>${MON[L][+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</time>
   <div><h3>${X(e.n)} <span class="pill">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
 const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span>${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
@@ -685,9 +758,8 @@ const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos
 const PART={
  glance:(t,G)=>section('glance',w('glance'),`<div${G.view?' class="gl"':''}>${shot(G.view)}
   <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}</dl></div>`),
- when:(t,G,E)=>section('when',w('when'),`${day(G)}
-  <p><b>${G.open.map(o=>esc(clock(o[0]))+' – '+esc(clock(o[1]))).join(', ')}</b>${refs(G.openr)} <span class="mute">${X(G.opennote)}</span></p>
-  <h3>${w('pujas')}${refs(G.openr)}</h3><ul class="pj">${G.puja.map(p=>`<li>${esc(clock(p))}</li>`).join('')}</ul>
+ when:(t,G,E)=>section('when',w('when'),`<div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
+  <h3>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
   ${blocks(G.tips)}
   <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${dates(E)}<p class="mute small">${X(G.festnote)}</p>`),
  special:(t,G)=>section('special',w('special'),blocks(G.special),'tint'),
@@ -726,7 +798,7 @@ const fiveActs=G=>G.acts?`<h2 class="t5">${X(G.acts.t)}</h2><p>${cite(G.acts.x,G
 function fullPage(t){
  const G=GUIDE,has={secret:G.rahas,walk:G.walk,stories:G.stories,linked:G.links,trips:G.trips,checks:G.checks},secs=SEC.filter(s=>!(s in has)||has[s]),E=DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);NUM={};
  // the numbers follow the order in which the sources first appear on the page
- [G.photo.r,G.acts?.r,...G.facts.map(f=>f.r),G.openr,...G.tips.map(f=>f.r),G.festr,...E.map(e=>e.r),...G.special.map(f=>f.r),G.rahas?.r,...(G.walk?.s||[]).map(s=>s.r),...(G.stories||[]).map(s=>s.r),...(G.links||[]).map(l=>l.r),...(G.trips||[]).map(l=>l.r),G.reach.rail.r,G.reach.rail.tr,G.reach.bus.r,G.reach.car.r,G.reach.air.r,...(G.checks||[]).map(c=>c.r)].forEach(number);
+ [G.photo.r,G.acts?.r,...G.facts.map(f=>f.r),G.pujar,...G.tips.map(f=>f.r),G.festr,...E.map(e=>e.r),...G.special.map(f=>f.r),G.rahas?.r,...(G.walk?.s||[]).map(s=>s.r),...(G.stories||[]).map(s=>s.r),...(G.links||[]).map(l=>l.r),...(G.trips||[]).map(l=>l.r),G.reach.rail.r,G.reach.rail.tr,G.reach.bus.r,G.reach.car.r,G.reach.air.r,...(G.checks||[]).map(c=>c.r)].forEach(number);
  document.title=x(t.n)+' | Kovil Thunai';
  $('#page').innerHTML=`<div class="hero"><div class="wrap">
   <div class="h">
@@ -734,7 +806,7 @@ function fullPage(t){
    <h1 tabindex="-1">${X(t.n)}</h1>
    <p class="alt">${other(t.n)}</p>
    <p class="lead">${X(G.lead)}</p>
-   <p class="now" id="now"></p>
+   <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
    <div class="btns"><a class="btn" href="${esc(gmap(G.gate))}"${OUT}>${w('dir')}</a><a class="btn line" href="#${t.id}-reach">${w('reach')}</a></div>
   </div>
   ${bronze(G)}
@@ -742,13 +814,9 @@ function fullPage(t){
  </div></div>
  <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="scroll">${secs.map(s=>`<a href="#${t.id}-${s}" data-s="${s}">${NAV[s]?X(NAV[s]):w(s)}</a>`).join('')}</div></nav>
  ${secs.map(s=>(s==='stories'?verse(G.verse):'')+PART[s](t,G,E)).join('')}`;
- G.acts&&acts();opening();G.rahas&&theCurtain();G.walk&&PLAN&&theWalk();G.links&&theLinks(t);PLAN?.town&&theTown(t);spy(t);edges($('#page'))}
+ G.acts&&acts();tick();G.rahas&&theCurtain();G.walk&&PLAN&&theWalk();G.links&&theLinks(t);PLAN?.town&&theTown(t);spy(t);edges($('#page'))}
 
 function acts(){const P=GUIDE.acts.p,set=i=>{$$('#page [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===i));$('#act').innerHTML=`<h3>${X(P[i].a)}: ${X(P[i].n)}</h3><p>${X(P[i].x)}</p>`};$('#page .hero').addEventListener('click',e=>{const b=e.target.closest('[data-a]');b&&set(+b.dataset.a)});set(0)}
-const span=G=>[Math.min(300,mins(G.open[0][0])),Math.max(1380,mins(G.open.at(-1)[1]))];
-function opening(){const D=span(GUIDE),f=()=>{const n=$('#now');if(!n)return;const m=ist().m,o=GUIDE.open.find(o=>m>=mins(o[0])&&m<mins(o[1]));const nx=GUIDE.open.find(o=>m<mins(o[0]))||GUIDE.open[0];
-  n.innerHTML=(o?`<span>${w('opn',esc(clock(o[1])))}</span>`:`<span class="shut">${w('shut',esc(clock(nx[0])))}</span>`)+(DATA.events.some(e=>e.t===GUIDE.id&&e.big&&gap(e.d,ist().d)>=0&&gap(ist().d,e.d2||e.d)>=0)?` ${w('festday')}.`:'');
-  const k=$('#nw');k.hidden=m<D[0]||m>D[1];k.style.setProperty('--p',share(m,D))};f();clearInterval(opening.t);opening.t=setInterval(f,3e4)}
 function curtain(){const leaf=(a,b,r)=>`<g transform="translate(${a} ${b}) rotate(${r}) scale(.62)"><ellipse rx="3.800" ry="9" cy="9"/><ellipse rx="3.400" ry="8" transform="rotate(62) translate(0 8)"/><ellipse rx="3.400" ry="8" transform="rotate(-62) translate(0 8)"/></g>`;let v='';
  for(let i=0;i<8;i++){const a=109+i*26,n=12-Math.abs(i-3.500)*1.200|0;v+=`<path d="M${a} 60V${64+n*14}" stroke="#d99a08" stroke-width="1.200"/>`;for(let j=0;j<n;j++)v+=leaf(a,64+j*14,(j%2?1:-1)*24)}
  const fold=(s,c,d)=>Array.from({length:7},(_,i)=>`<rect x="${s+i*15.500}" y="56" width="16" height="206" fill="${i%2?c:d}"/>`).join('');
@@ -783,7 +851,7 @@ function spy(t){const nav=$('.secnav .scroll'),io=new IntersectionObserver(es=>e
 function split(h){const id=Object.keys(T).filter(i=>h===i||h.startsWith(i+'-')).sort((a,b)=>b.length-a.length)[0];return id?{id,sec:h.slice(id.length+1)}:{}}
 async function route(first){
  const h=decodeURIComponent(location.hash.slice(1)),{id,sec}=split(h);source(null);
- if(!id){const c=h.startsWith('circuit-')?h.slice(8):null,was=cur;cur='home';clearInterval(opening.t);$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Kovil Thunai';if(c!==null&&DATA.circuits.some(q=>q.id===c)){S.circ=c;$('#q').value='';apply(!first);scrollTo(0,0)}else if(was!=='home')requestAnimationFrame(()=>{scrollTo(0,homeY);$(`#list [data-id="${was}"]`)?.focus({preventScroll:true})});return}
+ if(!id){const c=h.startsWith('circuit-')?h.slice(8):null,was=cur;cur='home';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Kovil Thunai';if(c!==null&&DATA.circuits.some(q=>q.id===c)){S.circ=c;$('#q').value='';apply(!first);scrollTo(0,0)}else if(was!=='home')requestAnimationFrame(()=>{scrollTo(0,homeY);$(`#list [data-id="${was}"]`)?.focus({preventScroll:true})});return}
  if(cur==='home')homeY=scrollY;
  if(cur!==id||first==='lang'){const y=scrollY;cur=id;$('#home').hidden=true;$('#page').hidden=false;
   if(T[id].guide){let a;$('#page').innerHTML=wait(4);try{a=await load(id)}catch{}if(cur!==id)return;if(!a){$('#page').innerHTML=oops();return}[GUIDE,PLAN]=a}
@@ -803,7 +871,7 @@ $('#map').addEventListener('click',e=>{if(e.target.closest('.peek .x'))peek(null
 $('#list').addEventListener('pointerover',e=>{const a=e.target.closest('.row');if(a&&e.pointerType==='mouse'&&!$('.peek'))M.select(a.dataset.id)});
 $('#list').addEventListener('pointerleave',()=>$('.peek')||M?.select(null));
 document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(r)return source(r.dataset.r,r);if(!e.target.closest('#src')||e.target.closest('#src .x'))source(null);
- const d=e.target.closest('[data-do]')?.dataset.do;if(d==='clear'){$('#q').value='';S.mon=0;$('#mon').value=0;apply();$('#q').focus()}if(d==='again'){if(DATA){cur='';route()}else start(S)}});
+ const d=e.target.closest('[data-do]')?.dataset.do;if(d==='open'){S.open=!S.open;apply();$('#cnt .chip')?.focus()}if(d==='clear'){$('#q').value='';S.mon=0;S.open=false;$('#mon').value=0;apply();$('#q').focus()}if(d==='again'){if(DATA){cur='';route()}else start(S)}});
 // Tab past either end of the source note goes back to the number that opened it
 $('#src').addEventListener('keydown',e=>{if(e.key==='Tab'&&e.target===(e.shiftKey?$('a',$('#src')):$('.x',$('#src')))){e.preventDefault();source(null)}});
 // a photo not saved on this phone yet is left out when there is no signal
@@ -813,8 +881,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){source(null);if(cur
 chrome();
 const deep=()=>/^#(?!home|circuit-)./.test(location.hash);
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('#q').value,from:S.from==='me'?'':S.from,circ:S.circ,mon:S.mon}));
-function start(o){const p=deep();$('#home').hidden=p;$('#page').hidden=!p;$('#fest').hidden=false;$('#home').classList.remove('failed');$(p?'#page':'#list').innerHTML=wait(5);if(o?.from)S.from=o.from;if(o?.circ)S.circ=o.circ;if(o?.mon)S.mon=o.mon;if(o?.q)$('#q').value=o.q;
+hot?.snapshot?.(()=>({q:$('#q').value,from:S.from==='me'?'':S.from,circ:S.circ,mon:S.mon,open:S.open}));
+function start(o){const p=deep();$('#home').hidden=p;$('#page').hidden=!p;$('#fest').hidden=false;$('#home').classList.remove('failed');$(p?'#page':'#list').innerHTML=wait(5);if(o?.from)S.from=o.from;if(o?.circ)S.circ=o.circ;if(o?.mon)S.mon=o.mon;if(o?.open)S.open=true;if(o?.q)$('#q').value=o.q;
 Promise.all([get('data/temples.json'),get('data/map.json')]).then(([d,m])=>{DATA=d;GEO=m;d.temples.forEach(t=>{T[t.id]=t;const c=d.circuits.filter(c=>c.st.some(s=>s[0]===t.id));t.key=[...t.n,...t.m,...t.dist,...(t.f||[]).flatMap(f=>f.n),...DEITY[t.d],...c.flatMap(c=>[...c.n,...c.st.filter(s=>s[0]===t.id).flatMap(s=>[s[1],s[2]])]),t.k||'',t.id].map(norm).join(' ')});home();route(true)}).catch(e=>{console.error(e);$('#fest').hidden=true;$('#home').classList.add('failed');$(p?'#page':'#list').innerHTML=oops()});}
 hot?.ready?hot.ready(start):start(hot?.data);
 if(!framed&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

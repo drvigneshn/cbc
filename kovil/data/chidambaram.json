@@ -17,13 +17,8 @@
 {"k": ["Run by", "நிர்வாகம்"], "v": ["The Podhu Dikshitars, its hereditary priests", "பரம்பரை அர்ச்சகர்களான பொது தீட்சிதர்கள்"], "r": ["sc14", "sc26"]},
 {"k": ["Size", "பரப்பு"], "v": ["8 hectares (20 acres) inside the high walls", "உயர் மதிலுக்குள் 8 ஹெக்டேர் (20 ஏக்கர்)"], "r": ["osm"]}
 ],
-"open":[
-["06:00", "12:00"],
-["17:00", "22:00"]
-],
-"openr":["mun"],
-"opennote":["The municipality page gives 6:00 to 12:30 and 4:30 to 10:00 in another place. These are the shorter hours. Festival days differ.", "நகராட்சிப் பக்கத்தில் வேறோர் இடத்தில் 6:00–12:30, 4:30–10:00 என்றும் உள்ளது. இங்கே குறைந்த நேரத்தைக் காட்டியுள்ளோம். திருவிழா நாட்களில் மாறும்."],
 "puja":["06:00", "07:00", "07:45", "10:00", "11:30", "17:15", "19:00", "21:00"],
+"pujar":["mun"],
 "tips":[
 {"t": ["Best hour", "சிறந்த நேரம்"], "x": ["Come for the 7 pm puja and stay for the last one. Tradition says the grace of every Shiva temple gathers here for it. Afterwards Nataraja’s sandals are carried to the bed chamber.", "இரவு 7 மணி பூசைக்கு வந்து அர்த்தசாம பூசை வரை இருங்கள். எல்லாச் சிவன் கோயில்களின் அருளும் அப்போது இங்கே கூடும் என்பது மரபு. பின்னர் நடராஜரின் பாதுகைகள் பள்ளியறைக்கு எழுந்தருளும்."], "r": ["puja"], "img": {"src": "photos/g-night.webp", "w": 960, "h": 433, "alt": ["The tank at night, its row of lit pillars mirrored in the water", "இரவில் குளம்; ஒளிரும் தூண்கள் நீரில் பிரதிபலிக்கின்றன"], "by": "GOPIKUPPURAJ", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pond_is_beautiful.jpg"}},
 {"t": ["The ruby Nataraja", "மாணிக்க நடராஜர்"], "x": ["Ratnasabhapati, a small ruby Nataraja, has one puja a day, at about 10:30 am. Ask at the temple for that day’s time.", "ரத்தினசபாபதி என்னும் சிறிய மாணிக்க நடராஜருக்கு நாள்தோறும் ஒரே ஒரு பூசை, காலை சுமார் 10:30 மணிக்கு. அன்றைய நேரத்தைக் கோயிலில் கேளுங்கள்."], "r": ["wiki"]},

@@ -143,8 +143,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       // language switch keeps the page and the place
       const y0 = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = false; }); scrollTo(0, 3000); return scrollY; }); await p.click('#lang', { force: true }).catch(() => {}); await p.waitForTimeout(300); ok(await p.getAttribute('html', 'lang') === (L ? 'en' : 'ta') && await p.locator('#page h1').isVisible(), 'language switch stays on the guide');
       await p.context().close();
-      for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'நண்பகல்' : 'Open now, until 12'], ['2026-12-28T08:00:00Z', L ? 'மாலை' : 'opens at 5'], ['2026-12-28T12:00:00Z', L ? 'இரவு' : 'until 10'], ['2026-12-28T17:00:00Z', L ? 'காலை' : 'opens at 6'], ['2026-12-27T23:00:00Z', L ? 'காலை' : 'opens at 6'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
-        const q = await mk({ l, at }); await q.goto(U + '#chidambaram'); await q.waitForSelector('#now span'); const t = (await q.locator('#now').innerText()).replace(/\u00a0/g, ' '); ok(t.includes(want), `${at} -> ${t}`); await q.context().close();
+      for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'இப்போது திறந்துள்ளது, நண்பகல் 12 மணி வரை' : 'Open now, until 12 noon'], ['2026-12-28T08:00:00Z', L ? 'இப்போது மூடியுள்ளது, மாலை 5 மணிக்குத் திறக்கும்' : 'Closed now, opens at 5 pm'], ['2026-12-28T12:00:00Z', L ? 'இரவு 10 மணி வரை' : 'Open now, until 10 pm'], ['2026-12-28T17:00:00Z', L ? 'நாளை காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens tomorrow at 6 am'], ['2026-12-27T23:00:00Z', L ? 'இப்போது மூடியுள்ளது, காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens at 6 am'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
+        const q = await mk({ l, at }); await q.goto(U + '#chidambaram'); await q.waitForSelector('.hero .state'); const t = (await q.locator('.hero .hrs').innerText()).replace(/\u00a0/g, ' '); ok(t.includes(want), `${at} -> ${t}`); await q.context().close();
       }
     }
   }

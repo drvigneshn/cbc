@@ -10,7 +10,7 @@ const deity = keysOf('DEITY'), type = keysOf('TYPE');
 
 const pair = (v, at) => ok(Array.isArray(v) && v.length === 2 && v.every(s => str(s) && s.trim()) && isTa(v[1]) && !isTa(v[0]), `${at}: needs [English, Tamil]`);
 // Every [English, Tamil] pair must have both, the right way round
-const TEXT = new Set('t x n a b c v k by cap alt lead opennote festlead festnote srcnote'.split(' '));
+const TEXT = new Set('t x n a b c v k by cap alt lead festlead festnote srcnote'.split(' '));
 function pairs(v, at) {
   if (Array.isArray(v)) {
     if (v.length === 2 && v.every(str) && (isTa(v[0]) || isTa(v[1]))) { ok(v[0].trim() && !isTa(v[0]), `${at}: the first text should be English: ${v[0]}`); ok(isTa(v[1]), `${at}: the second text should be Tamil: ${v[1]}`); }
@@ -70,9 +70,9 @@ for (const t of list.temples.filter(t => t.guide)) {
   const f = `data/${t.id}.json`; if (!existsSync(D + f)) { bad.push(`${f} is missing`); continue; }
   const g = read(f), used = new Set(); files.push(f); pairs(g, t.id); ok(g.id === t.id, `${f}: id is ${g.id}`); day(g.checked, `${f}.checked`);
   let plan; if (g.plan) { files.push(`data/${t.id}-plan.json`); plan = read(`data/${t.id}-plan.json`); pairs(plan, t.id + '-plan'); }
-  for (const k of ['gate', 'lead', 'photo', 'facts', 'open', 'openr', 'puja', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
+  for (const k of ['gate', 'lead', 'photo', 'facts', 'puja', 'pujar', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
   // sources: each number on the page has one, and none is listed without being used
-  const src = (v, at) => { for (const k in v || {}) { const x = v[k]; if (['r', 'openr', 'festr', 'tr'].includes(k) && Array.isArray(x) && x.every(str)) x.forEach(r => { used.add(r); ok(g.refs[r], `${at}: no source called ${r}`); }); else if (x && typeof x === 'object' && k !== 'refs') src(x, at); } };
+  const src = (v, at) => { for (const k in v || {}) { const x = v[k]; if (['r', 'pujar', 'festr', 'tr'].includes(k) && Array.isArray(x) && x.every(str)) x.forEach(r => { used.add(r); ok(g.refs[r], `${at}: no source called ${r}`); }); else if (x && typeof x === 'object' && k !== 'refs') src(x, at); } };
   src(g, f); list.events.filter(e => e.t === t.id).forEach(e => src(e, `event ${e.n[0]}`));
   for (const r in g.refs) { const [n, u, k] = g.refs[r]; ok(used.has(r), `${f}: source ${r} is never used`); ok(/^https:\/\//.test(u), `${f}: source ${r} needs an https link`); ok(n && type.has(k), `${f}: source ${r} has unknown type ${k}`); }
   const need = (v, at) => v.forEach((s, i) => ok(s.r?.length, `${f}: ${at} ${i + 1} has no source`));
