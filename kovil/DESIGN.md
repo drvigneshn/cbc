@@ -1,7 +1,7 @@
 # How Kovil Thunai should look and behave
 
 Read this before changing anything a person sees. The rules came out of a walk through every page on 24 December 2026,
-at phone, tablet and desktop widths, in both languages. Each one names the page that showed the need for it.
+at phone, tablet and desktop widths, in both languages. Each one names the page that showed the need for it, as it was then.
 
 ## What it is
 - **For whom, and when:** a family planning a drive the night before, or someone at a gopuram in the sun with one hand
@@ -22,6 +22,8 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
 | **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
+| **One place, one question.** Today says what to do now, the map says where, the list says which. On a phone each has the whole screen. | The first page on a phone held all three: the first temple of the list began at 852 px, below the screen |
+| **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app. | The way from the map to the list was a long scroll, and back again |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
@@ -75,6 +77,7 @@ One of each. Before adding a look, use one of these.
 | `.chip` | a choice (`aria-pressed`) or a jump. Its ground comes from `--chip`, so it sits right on white, tint or turmeric |
 | `.tag` | a few words that are not a button |
 | `.more` | a link out, with its icon |
+| `.bar`, `.nav` | the places of the app: on a phone in the bar at the bottom, from 740 px in the title bar. The same words, the same order |
 | `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
 | `.facts` | name and value, one to a line |
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
@@ -86,10 +89,16 @@ One of each. Before adding a look, use one of these.
 One breakpoint, **740 px**: below it one column, from it two, so that the smallest tablet held upright gets two.
 (360, 390, 480 and 1100 px only tune small things.)
 
-**First page.** Phone: the next festival, how many are open, search, where from and which month, the circuits with the
-map they draw on, then the list. While something is typed the map steps aside. From 740 px: words and list on the left,
-circuits and map on the right, and the map stays. A circuit's own words sit with its list, below the map: nothing above
-the finger moves when it is chosen.
+**Places.** Today is where the app opens. Every place keeps its own scroll position; pressed again, it goes to its top.
+"Back" on a temple's page names the place it goes to.
+- **Today:** the next festival on turmeric, the date with the day's planet and its temple, where from, five temples (the
+  open ones within 50 km first), the four festivals after the next, a story that changes every day.
+- **Map:** on a phone it fills the screen between the title and the bar, and one finger moves it. A circuit brings a card
+  with its name, its list and its route. A temple that is tapped brings its own card in the same spot.
+- **List:** how many are open, search, where from and which month, the circuits, then the list. While something is typed
+  the circuits step aside. A circuit's own words sit above its list: nothing above the finger moves when it is chosen.
+- From 740 px map and list are one place, "Temples": words and list on the left, circuits and map on the right, and the
+  map stays. There one finger scrolls the page, until the reader zooms in. A search or a circuit holds in both.
 
 **Short page.** Phone: photo, name, open or not, the way there, the day, one sentence, facts, what it belongs to, sources,
 nearby. From 740 px the photo and the facts take the right half. No photo: the map stands in its place.
@@ -119,6 +128,9 @@ Every page has all of these, and `tools/tests/floor.cjs` looks at them.
   asks for less.
 
 ## Undoing a larger change
+The places, the bar at the bottom, the three parts of a guide and the diary came a day later, each as one commit marked
+`(L3)`. They build on each other: undo the newest first.
+
 Five changes made on the day this was written moved whole parts of a page: one chip, the first page, the short page, the
 tablet columns, and the answer on the first screen. Each is one commit, marked `(L2)`, that `git revert` undoes by itself,
 with its lines in this file. The last one builds on the short page: to undo the short page, undo that one first.

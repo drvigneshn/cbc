@@ -24,8 +24,8 @@ const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.i
   const go = (p, h) => p.evaluate(h => { location.hash = h; }, h);
   await Promise.all([(async () => {
     for (const w of [360, 1280]) {
-      const p = await mk({ two: 1, w }); await p.goto(U); await p.waitForSelector('#list .row');
-      ok((await p.$$eval('#list .row:has(.tag)', e => e.map(x => x.dataset.id))).join() === 'chidambaram,sirkazhi', 'the list marks both full guides');
+      const p = await mk({ two: 1, w }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row');
+      ok((await p.$$eval('#rows .row:has(.tag)', e => e.map(x => x.dataset.id))).join() === 'chidambaram,sirkazhi', 'the list marks both full guides');
       await go(p, 'sirkazhi'); await p.waitForSelector('.secnav'); ok((await p.locator('.why summary').innerText()).trim() === 'From one source, an official one', 'one source, and an official one');
       const secs = await p.$$eval('.secnav a', e => e.map(a => a.dataset.s)); ok(secs.join() === 'glance,when,special,stories,reach,sources', 'only the sections it has: ' + secs);
       ok(await p.locator('#s-secret,#s-walk,.verse,#s-linked,#s-trips,#s-checks,#town,.dot,#act').count() === 0, 'nothing of Chidambaram is drawn');
@@ -41,22 +41,22 @@ const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.i
     }
   })(), (async () => {
     // leaving before a slow guide has arrived
-    const p = await mk({ two: 1, slow: 900 }); await p.goto(U); await p.waitForSelector('#list .row');
-    await go(p, 'sirkazhi'); await p.waitForTimeout(80); await go(p, 'home'); await p.waitForTimeout(1300);
-    ok(await p.locator('#home').isVisible() && await p.locator('#page').isHidden() && await p.title() === 'Kovil Thunai', 'home stays when the guide arrives late');
+    const p = await mk({ two: 1, slow: 900 }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row');
+    await go(p, 'sirkazhi'); await p.waitForTimeout(80); await go(p, 'today'); await p.waitForTimeout(1300);
+    ok(await p.locator('#places').isVisible() && await p.locator('#page').isHidden() && await p.title() === 'Kovil Thunai', 'home stays when the guide arrives late');
     await go(p, 'palani'); await p.waitForSelector('#page h1'); ok((await p.locator('#page h1').innerText()).includes('Dhandayuthapani') || (await p.title()).length > 14, 'next page is its own'); await p.context().close();
   })(), (async () => {
     // a guide that cannot be fetched says so, and works on the next try
-    const p = await mk({ fail: 1 }); await p.goto(U); await p.waitForSelector('#list .row'); await p.context().route('**/data/chidambaram.json', r => r.abort());
+    const p = await mk({ fail: 1 }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.context().route('**/data/chidambaram.json', r => r.abort());
     await go(p, 'chidambaram'); await p.waitForSelector('.err'); ok((await p.locator('.err').innerText()).includes('could not load'), 'message when it cannot load');
-    await go(p, 'home'); await p.context().unroute('**/data/chidambaram.json'); await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(true, 'second try'); await p.context().close();
+    await go(p, 'list'); await p.context().unroute('**/data/chidambaram.json'); await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(true, 'second try'); await p.context().close();
   })(), (async () => {
     // claude.hot: what was typed comes back after a new version
     const init = d => { window.claude = { hot: { data: d, snapshot: f => { window.SNAP = f; }, ready: f => setTimeout(() => f(d), 30) } }; };
-    const p = await mk({ init, arg: null }); await p.goto(U); await p.waitForSelector('#list .row'); await p.click('#chips [data-c="bhoota"]'); await p.fill('#q', 'siva'); await p.selectOption('#from', 'Madurai'); await p.waitForTimeout(260);
+    const p = await mk({ init, arg: null }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.click('#chips [data-c="bhoota"]'); await p.fill('#q', 'siva'); await p.selectOption('#from', 'Madurai'); await p.waitForTimeout(260);
     const s = await p.evaluate(() => window.SNAP()); ok(s.q === 'siva' && s.from === 'Madurai' && s.circ === 'bhoota' && JSON.stringify(s) === JSON.stringify(JSON.parse(JSON.stringify(s))), 'state is kept ' + JSON.stringify(s)); await p.context().close();
-    const q = await mk({ init, arg: { q: 'murugan', from: 'Salem', circ: '' } }); await q.goto(U); await q.waitForSelector('#list .row'); ok(await q.inputValue('#q') === 'murugan' && await q.inputValue('#from') === 'Salem' && await q.locator('#list .row').count() < T.temples.length, 'state is put back'); await q.context().close();
-    const r = await mk({ init, arg: { circ: 'bhoota' } }); await r.goto(U); await r.waitForSelector('#list .row'); ok(await r.locator('#list .row').count() === T.circuits.find(c => c.id === 'bhoota').st.length, 'circuit is put back'); await r.context().close();
+    const q = await mk({ init, arg: { q: 'murugan', from: 'Salem', circ: '' } }); await q.goto(U + '#list'); await q.waitForSelector('#rows .row'); ok(await q.inputValue('#q') === 'murugan' && await q.inputValue('#from') === 'Salem' && await q.locator('#rows .row').count() < T.temples.length, 'state is put back'); await q.context().close();
+    const r = await mk({ init, arg: { circ: 'bhoota' } }); await r.goto(U + '#list'); await r.waitForSelector('#rows .row'); ok(await r.locator('#rows .row').count() === T.circuits.find(c => c.id === 'bhoota').st.length, 'circuit is put back'); await r.context().close();
   })()]);
   console.log('second guide', n - bad, 'passed', bad, 'failed'); await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('CRASH', e.message.slice(0, 500)); process.exit(1); });

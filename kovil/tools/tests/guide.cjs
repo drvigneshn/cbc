@@ -29,73 +29,71 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   });
 
   if (part === 'home') {
-    const p = await mk();
-    await p.goto(U); await p.waitForSelector('#list .row');
-    ok(await p.locator('#list .row').count() === T.temples.length, 'all temples listed');
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()), next = T.events.find(e => (e.d2 || e.d) >= day);
-    ok(next ? (await p.locator('#fest').innerText()).includes(next.n[0]) : await p.isHidden('#fest'), 'festival strip');
-    const small = await p.$$eval('#list img.th', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => 0).catch(() => i.getAttribute('src')); })));
+    const p = await mk({ w: 1280 });
+    await p.goto(U + '#list'); await p.waitForSelector('#rows .row');
+    ok(await p.locator('#rows .row').count() === T.temples.length, 'all temples listed');
+    const small = await p.$$eval('#rows img.th', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => 0).catch(() => i.getAttribute('src')); })));
     ok(small.length === T.temples.filter(t => t.img).length && !small.some(Boolean), 'list pictures ' + small.length + ' ' + small.filter(Boolean));
     const Q = { tanjore: 'thanjavur', tanjavur: 'thanjavur', 'big temple': 'thanjavur', kanchi: 'kamakshi', triplicane: 'parthasarathy', meenakshi: 'madurai', pazhani: 'palani', Palani: 'palani', 'சிதம்பரம்': 'chidambaram', chithambaram: 'chidambaram', natarajar: 'chidambaram', thillai: 'thillai-kali', saturn: 'thirunallar', sani: 'thirunallar', 'சனி': 'thirunallar', rahu: 'thirunageswaram', trichy: 'srirangam', rameshwaram: 'rameswaram', tiruchendur: 'tiruchendur', thiruchendur: 'tiruchendur', arunachala: 'tiruvannamalai', kovai: 'perur', nellai: 'nellaiappar', kalahasti: 'srikalahasti', coutralam: null, kutralam: 'courtallam', seerkazhi: 'sirkazhi', sirkali: 'sirkazhi', 'vaitheeswaran koil': 'vaitheeswaran', kumbakonam: 'kumbeswarar', murugan: 'palani', 'மதுரை': 'madurai' };
     for (const [q, id] of Object.entries(Q)) {
       await p.fill('#q', q); await p.waitForTimeout(260);
-      const ids = await p.$$eval('#list .row', e => e.map(x => x.dataset.id));
+      const ids = await p.$$eval('#rows .row', e => e.map(x => x.dataset.id));
       if (id) ok(ids.includes(id), `search "${q}" finds ${id}; got ${ids.slice(0, 4)}`);
     }
     await p.fill('#q', 'zzzz'); await p.waitForTimeout(260);
-    ok((await p.locator('#list').innerText()).includes('No temple matches'), 'empty result message');
+    ok((await p.locator('#rows').innerText()).includes('No temple matches'), 'empty result message');
     await p.fill('#q', ''); await p.waitForTimeout(260);
     for (const c of T.circuits) {
       await p.click(`#chips [data-c="${c.id}"]`); await p.waitForTimeout(80);
-      ok(await p.locator('#list .row').count() === c.st.length, 'circuit ' + c.id + ' count');
+      ok(await p.locator('#rows .row').count() === c.st.length, 'circuit ' + c.id + ' count');
       ok(await p.locator('#circ h2').innerText() === c.n[0], 'circuit heading ' + c.id);
-      ok(await p.locator('#map .ln path').count() === (c.star ? c.st.length : c.path.length > 1 ? 1 : 0), 'circuit lines ' + c.id);
+      ok(await p.locator('#smap .ln path').count() === (c.star ? c.st.length : c.path.length > 1 ? 1 : 0), 'circuit lines ' + c.id);
       const v = await p.evaluate(() => { const a = document.querySelector('#chips [aria-pressed=true]').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth; });
       ok(v, 'chosen button in view ' + c.id);
     }
     await p.click('#chips [data-c=""]');
     await p.selectOption('#from', 'Chidambaram'); await p.waitForTimeout(80);
-    const kmv = await p.$$eval('#list .row .km', e => e.map(x => parseFloat(x.textContent)));
+    const kmv = await p.$$eval('#rows .row .km', e => e.map(x => parseFloat(x.textContent)));
     ok(kmv.length === T.temples.length && kmv.every((v, i) => !i || v >= kmv[i - 1] - .5), 'sorted by distance ' + kmv.slice(0, 6));
-    await p.reload(); await p.waitForSelector('#list .row');
+    await p.reload(); await p.waitForSelector('#rows .row');
     ok(await p.inputValue('#from') === 'Chidambaram', 'start town remembered');
     await p.selectOption('#from', '');
     // festival month: the menu, the list and the map agree, and every row names a festival of that month
     for (let m = 1; m <= 12; m++) {
       await p.selectOption('#mon', String(m)); await p.waitForTimeout(60);
       const want = T.temples.filter(t => (t.f || []).some(f => f.m?.includes(m)));
-      const g = await p.evaluate(() => ({ rows: Object.fromEntries([...document.querySelectorAll('#list .row')].map(e => [e.dataset.id, e.innerText])), opt: document.querySelector('#mon').selectedOptions[0].textContent }));
+      const g = await p.evaluate(() => ({ rows: Object.fromEntries([...document.querySelectorAll('#rows .row')].map(e => [e.dataset.id, e.innerText])), opt: document.querySelector('#mon').selectedOptions[0].textContent }));
       ok(Object.keys(g.rows).length === want.length && g.opt.includes(`(${want.length})`), `month ${m}: ${g.opt}, ${Object.keys(g.rows).length} rows, ${want.length} expected`);
       ok(want.every(t => g.rows[t.id]?.includes(t.f.find(f => f.m?.includes(m)).n[0])), `month ${m}: a row does not name its festival`);
     }
-    await p.click('#lang'); await p.waitForTimeout(150); ok(await p.inputValue('#mon') === '12' && await p.locator('#list .row').count() === T.temples.filter(t => (t.f || []).some(f => f.m?.includes(12))).length, 'language switch keeps the month');
-    await p.click('#lang'); await p.selectOption('#mon', '0'); await p.waitForTimeout(100); ok(await p.locator('#list .row').count() === T.temples.length, 'any month shows all temples');
-    { const q = await mk({}); await q.goto(U + '#home'); await q.waitForSelector('#list .row'); await q.waitForTimeout(300); ok(await q.evaluate(() => scrollY) === 0, 'opened at #home, the title bar is in full view'); await q.close(); }
+    await p.click('#lang'); await p.waitForTimeout(150); ok(await p.inputValue('#mon') === '12' && await p.locator('#rows .row').count() === T.temples.filter(t => (t.f || []).some(f => f.m?.includes(12))).length, 'language switch keeps the month');
+    await p.click('#lang'); await p.selectOption('#mon', '0'); await p.waitForTimeout(100); ok(await p.locator('#rows .row').count() === T.temples.length, 'any month shows all temples');
+    for (const u of ['#home', '#today', '#map', '#list']) { const q = await mk({}); await q.goto(U + u); await q.waitForSelector('#bar [aria-current]'); await q.waitForTimeout(300); ok(await q.evaluate(() => scrollY) === 0, `opened at ${u}, the title bar is in full view`); await q.close(); }
     // map: tap on Rameswaram opens its card, Escape closes it
-    const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#map .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; });
+    const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#smap .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; });
     await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(200);
     ok(await p.locator('.peek').count() === 1 && (await p.locator('.peek h3').innerText()).includes('Rameswaram'), 'tap a pin opens its card');
     await p.keyboard.press('Escape'); ok(await p.locator('.peek').count() === 0, 'Escape closes the card');
-    const k = () => p.evaluate(() => +document.querySelector('#map .g').getAttribute('transform').match(/scale\(([\d.]+)/)[1]);
-    const k0 = await k(); await p.click('#map [data-z="1.700"]'); await p.waitForTimeout(100); ok(await k() > k0 * 1.5, 'zoom in'); await p.click('#map [data-z="0"]'); await p.waitForTimeout(100); ok(Math.abs(await k() - k0) < .01, 'whole state');
+    const k = () => p.evaluate(() => +document.querySelector('#smap .g').getAttribute('transform').match(/scale\(([\d.]+)/)[1]);
+    const k0 = await k(); await p.click('#smap [data-z="1.700"]'); await p.waitForTimeout(100); ok(await k() > k0 * 1.5, 'zoom in'); await p.click('#smap [data-z="0"]'); await p.waitForTimeout(100); ok(Math.abs(await k() - k0) < .01, 'whole state');
     // language switch keeps the search
     await p.fill('#q', 'madurai'); await p.waitForTimeout(260); await p.click('#lang'); await p.waitForTimeout(200);
     ok(await p.inputValue('#q') === 'madurai' && await p.getAttribute('html', 'lang') === 'ta', 'language switch keeps the search');
-    ok(await p.locator('#list .row').count() < 12, 'search still applied after switch');
+    ok(await p.locator('#rows .row').count() < 12, 'search still applied after switch');
     // back returns to the same place in the list
     await p.click('#lang'); await p.fill('#q', ''); await p.waitForTimeout(260);
-    await p.locator('#list .row[data-id="palani"]').scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
-    await p.click('#list .row[data-id="palani"]'); await p.waitForSelector('#page h1'); ok(await p.evaluate(() => scrollY) === 0, 'temple page opens at the top');
-    await p.goBack(); await p.waitForSelector('#list .row'); await p.waitForTimeout(250); ok(Math.abs(await p.evaluate(() => scrollY) - y) < 5, 'back returns to the same place');
+    await p.locator('#rows .row[data-id="palani"]').scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
+    await p.click('#rows .row[data-id="palani"]'); await p.waitForSelector('#page h1'); ok(await p.evaluate(() => scrollY) === 0, 'temple page opens at the top');
+    await p.goBack(); await p.waitForSelector('#rows .row', { state: 'visible' }); await p.waitForTimeout(250); ok(Math.abs(await p.evaluate(() => scrollY) - y) < 5, 'back returns to the same place');
     for (const [at, txt] of [['2026-12-25T05:00:00Z', 'Next: Masi'], ['2027-03-05T03:00:00Z', 'Maha Shivaratri'], ['2027-03-05T20:00:00Z', 'Today: Maha Shivaratri'], ['2027-04-29T05:00:00Z', 'Today: Chithirai']]) {
-      const q = await mk({ at }); await q.goto(U); await q.waitForSelector('#list .row'); const f = await q.locator('#fest').innerText(); ok(f.includes(txt), `${at}: ${f}`); await q.context().close();
+      const q = await mk({ at }); await q.goto(U); await q.waitForSelector('#near .row'); const f = await q.locator('#fest').innerText(); ok(f.includes(txt), `${at}: ${f}`); await q.context().close();
     }
   }
 
   if (part.startsWith('pages')) {
     const l = part.slice(-2);
     const p = await mk({ w: 360, h: 740, l });
-    await p.goto(U); await p.waitForSelector('#list .row');
+    await p.goto(U + '#list'); await p.waitForSelector('#rows .row');
     for (const t of T.temples) {
       if (t.guide) continue;
       await p.evaluate(h => { location.hash = h; }, t.id);
@@ -106,10 +104,10 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       const src = await p.$$eval('#page .refs a', A => A.map(a => a.href)); ok(src.length === t.src.length && src.every(u => u.startsWith('https://')) && t.src.every(q => src.includes(q === 'wiki' ? src.find(u => u.startsWith('https://en.wikipedia.org/wiki/')) : q[1])), t.id + ' sources ' + src);
       if (t.img) { const g = await p.$eval('.view .shot', async f => { const i = f.querySelector('img'); await i.decode().catch(() => {}); return [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), f.querySelectorAll('.by a').length, f.querySelector('.by')?.textContent || '']; }); ok(g[0] > 0 && Math.abs(g[0] / g[1] - g[2] / g[3]) < .02, t.id + ' photo ' + g); ok(g[4] === (t.img.lic === 'Public domain' ? 1 : 2) && g[5].includes(t.img.by) && g[5].includes(t.img.lic), t.id + ' photo credit ' + g[5]); } await p.waitForFunction(() => document.querySelectorAll('#pmap .pin').length > 3, null, { timeout: 1500 }).catch(() => ok(false, t.id + ' map'));
     }
-    await p.evaluate(() => { location.hash = 'home'; }); await p.waitForSelector('#list .row', { state: 'visible' }); const o = await over(p); ok(!o.length, 'home overflow ' + o);
+    for (const u of ['today', 'map', 'list']) { await p.evaluate(u => { location.hash = u; }, u); await p.waitForTimeout(350); const o = await over(p); ok(!o.length, u + ' overflow ' + o); }
     // the narrowest phones: long Tamil names must wrap, not run off the side
     await p.setViewportSize({ width: 320, height: 640 });
-    for (const h of ['home', 'chidambaram', ...T.temples.filter(t => !t.guide).sort((a, b) => Math.max(...b.n[1].split(' ').map(x => x.length)) - Math.max(...a.n[1].split(' ').map(x => x.length))).slice(0, 5).map(t => t.id)]) {
+    for (const h of ['today', 'map', 'list', 'chidambaram', ...T.temples.filter(t => !t.guide).sort((a, b) => Math.max(...b.n[1].split(' ').map(x => x.length)) - Math.max(...a.n[1].split(' ').map(x => x.length))).slice(0, 5).map(t => t.id)]) {
       await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(350);
       const x = await p.evaluate(() => document.querySelector('#main').scrollWidth - innerWidth); ok(x <= 0, `${h} is ${x} px too wide at 320`);
     }
@@ -139,7 +137,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4], 'image ' + j + ' ' + i));
       const hr = await p.$$eval('#page a[href]', e => e.map(a => a.getAttribute('href')));
       const ids = T.temples.map(t => t.id);
-      for (const h of hr) if (h.startsWith('#')) ok(h === '#home' || ids.includes(h.slice(1)) || /^#chidambaram-[a-z]+$/.test(h) || /^#circuit-/.test(h), 'link ' + h); else ok(/^https:\/\//.test(h), 'link ' + h);
+      for (const h of hr) if (h.startsWith('#')) ok(h === '#list' || ids.includes(h.slice(1)) || /^#chidambaram-[a-z]+$/.test(h) || /^#circuit-/.test(h), 'link ' + h); else ok(/^https:\/\//.test(h), 'link ' + h);
       for (const s of ['glance', 'when', 'special', 'secret', 'walk', 'stories', 'linked', 'trips', 'reach', 'checks', 'sources']) { await p.evaluate(h => { location.hash = h; }, 'chidambaram-' + s); await p.waitForTimeout(60); const y = await p.evaluate(s => document.querySelector('#s-' + s).getBoundingClientRect().top, s); ok((y > -2 && y < 70) || s === 'sources', 'jump to ' + s + ' ' + y); }
       // language switch keeps the page and the place
       const y0 = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = false; }); scrollTo(0, 3000); return scrollY; }); await p.click('#lang', { force: true }).catch(() => {}); await p.waitForTimeout(300); ok(await p.getAttribute('html', 'lang') === (L ? 'en' : 'ta') && await p.locator('#page h1').isVisible(), 'language switch stays on the guide');
@@ -151,8 +149,9 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   }
 
   if (part === 'a11y') {
-    await Promise.all([0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#chidambaram', '#sirkazhi'].map(async u => {
-      const p = await mk({ dark, l, w: 390 }); await p.goto(U + u); await p.waitForSelector(u ? '#page h1' : '#list .row'); await p.waitForTimeout(300);
+    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#chidambaram', '#sirkazhi'].map(u => [dark, l, u])));
+    await Promise.all([0, 1, 2, 3, 4].map(async () => { while (J.length) {
+      const [dark, l, u] = J.shift(), p = await mk({ dark, l, w: 390 }); await p.goto(U + u); await p.waitForSelector({ '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin' }[u] || '#page h1'); await p.waitForTimeout(300);
       const r = await p.evaluate(() => {
         const out = { small: [], tiny: [], con: [], noname: [] };
         document.querySelectorAll('details').forEach(d => { d.open = true; });
@@ -162,7 +161,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
         const seen = new Set();
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (w.nextNode()) {
-          const t = w.currentNode, e = t.parentElement; if (!t.textContent.trim() || e.closest('svg,script,style,[hidden],option,.skip,.nw')) continue;
+          const t = w.currentNode, e = t.parentElement; if (!t.textContent.trim() || e.closest('svg,script,style,[hidden],option,.skip,.nw') || !e.getClientRects().length) continue;
           const s = getComputedStyle(e), z = parseFloat(s.fontSize); if (z < 13) out.tiny.push(e.className + ' ' + z);
           const f = rgb(s.color), b = bg(e), a = lum(f), c = lum(b), q = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); const need = z >= 24 || (z >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5;
           const k = (e.className || e.tagName) + s.color + b; if (q < need && !seen.has(k)) { seen.add(k); out.con.push((e.className || e.tagName) + ' ' + q.toFixed(2) + ' "' + t.textContent.trim().slice(0, 24) + '"'); }
@@ -174,10 +173,10 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
         }
         out.h1 = document.querySelectorAll('h1').length; const ids = [...document.querySelectorAll('[id]')].map(e => e.id); out.dup = ids.filter((x, i) => ids.indexOf(x) !== i); return out;
       });
-      const tag = `${dark ? 'dark' : 'light'} ${l} ${u || 'home'}`;
+      const tag = `${dark ? 'dark' : 'light'} ${l} ${u || 'today'}`;
       ok(!r.tiny.length, tag + ' text under 13px: ' + [...new Set(r.tiny)].slice(0, 5)); ok(!r.con.length, tag + ' contrast: ' + r.con.slice(0, 8).join(' | ')); ok(!r.small.length, tag + ' small targets: ' + [...new Set(r.small)].slice(0, 6)); ok(!r.noname.length, tag + ' unnamed: ' + r.noname); ok(!r.dup.length, tag + ' duplicate ids ' + r.dup);
       await p.context().close();
-    }))));
+    } }));
   }
   console.log(part, n - bad, 'passed', bad, 'failed');
   await b.close(); process.exit(bad ? 1 : 0);

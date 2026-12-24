@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 ## What is where
 | File | Holds |
 |---|---|
-| `index.html` | The app. No temple is written into it. |
+| `index.html` | The app. No temple is written into it. Its addresses: `#today`, `#map`, `#list`, `#circuit-<id>`, `#<temple>`, `#<temple>-<section>`. No element may have one of these as its `id`: the browser would scroll to it |
 | `DESIGN.md` | How it should look and behave, and why |
 | `data/temples.json` | Every temple's short entry with its opening hours, the areas, circuits, start towns and festival dates |
 | `data/<id>.json` | One full guide |
@@ -58,8 +58,8 @@ Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, m
 ### Festivals and sources of a short entry
 - `f` is a list of one to three festivals: `{"n": [en, ta], "m": [3, 4], "x": [en, ta]}`. `m` holds the English months
   (1 to 12) the festival can fall in, in order; December to January is `[12, 1]`. `x` is a short note, only if needed.
-  A festival without fixed months, such as Sani Peyarchi, has `x` and no `m`. The "Festival month" menu on the first
-  page is built from `m`, and so is the count beside each month.
+  A festival without fixed months, such as Sani Peyarchi, has `x` and no `m`. The "Festival in" menu over the
+  list is built from `m`, and so is the count beside each month.
 - `src` lists where the entry's facts come from, and the page shows it under "Sources": `"wiki"` stands for the English
   article named in `wiki`; anything else is `[name, https address, type]`, with a type from `TYPE` in `index.html`
   (`gov`, `news`, `press`, `ency`, `blog` ...). A short entry without `src` does not pass the checks.
