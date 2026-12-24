@@ -47,7 +47,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     for (const c of T.circuits) {
       await p.click(`#chips [data-c="${c.id}"]`); await p.waitForTimeout(80);
       ok(await p.locator('#list .row').count() === c.st.length, 'circuit ' + c.id + ' count');
-      ok(await p.locator('#hT').innerText() === c.n[0], 'circuit heading ' + c.id);
+      ok(await p.locator('#circ h2').innerText() === c.n[0], 'circuit heading ' + c.id);
       ok(await p.locator('#map .ln path').count() === (c.star ? c.st.length : c.path.length > 1 ? 1 : 0), 'circuit lines ' + c.id);
       const v = await p.evaluate(() => { const a = document.querySelector('#chips [aria-pressed=true]').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth; });
       ok(v, 'chosen button in view ' + c.id);

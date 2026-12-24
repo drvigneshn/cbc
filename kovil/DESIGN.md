@@ -15,6 +15,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 |---|---|
 | **Threshold, then calm.** The temple-wall stripe stands at the way in (title bar) and at the end (footer). Never between sections. | Short pages carried three stripes |
 | **Two equal scripts.** Tamil is not a translation squeezed into English boxes. Check it first: it is longer and taller. | `#vaitheeswaran` broke its own name in the middle of a word |
+| **Answer first.** What was asked for stands before what we have to tell. | First page on a phone: a map and seven circuits stood above the search box |
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
 | **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
@@ -78,8 +79,10 @@ One of each. Before adding a look, use one of these.
 **740 px** is where the first page and the short pages get their second column, **860 px** where the full guide does.
 (360, 390, 480, 699 and 1100 px only tune small things.)
 
-**First page.** The next festival, the map, the circuits, the heading with how many are open, search, where from and which
-month, then the list. From 900 px: circuits across the top, words and list on the left, the map on the right.
+**First page.** Phone: the next festival, how many are open, search, where from and which month, the circuits with the
+map they draw on, then the list. While something is typed the map steps aside. From 740 px: words and list on the left,
+circuits and map on the right, and the map stays. A circuit's own words sit with its list, below the map: nothing above
+the finger moves when it is chosen.
 
 **Short page.** The turmeric top of a full guide with the photo or the map in it, then the facts, what it belongs to and
 its sources, then the temples nearby.

@@ -68,7 +68,7 @@ list.events.forEach((e, i) => { day(e.d, e.n[0]); if (e.d2) day(e.d2, e.n[0]); o
 // The look (DESIGN.md): type sizes, corners and breakpoints come from short lists, so that they do not drift apart again
 const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')), SIZES = ['97%', '16px', '24px', 'min(1.375rem,7.4vw - 8px)', 'max(13px,.8125rem)'], CORNERS = ['var(--r)', 'var(--rs)', '50%', '99px', '0'];
 // widths: 740 px is where one column becomes two; the others only tune small things
-const WIDTHS = `740 739.98 900
+const WIDTHS = `740 739.98
   1100 1099
   480 389.98 359 860 699`.split(/\s+/);
 const each = (re, good, why) => { for (const [, v] of css.matchAll(re)) ok(good(v.trim()), `index.html: ${v.trim()} ${why}`); };

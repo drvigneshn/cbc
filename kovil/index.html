@@ -113,7 +113,7 @@ main{min-height:100vh}
 .none{padding:var(--s4) 0 var(--s6)}
 .err{padding:var(--s6) var(--s4)}
 #list .err{padding-inline:0}
-.failed :is(.map,.chips,.find,.cnt){display:none}
+.failed :is(.where,.find,.cnt){display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* photos and their credits */
@@ -191,27 +191,44 @@ main{min-height:100vh}
 .fest b{font-weight:800}
 .fest u{grid-column:2;grid-row:1/3;text-underline-offset:3px}
 @media(min-width:740px){.fest .wrap{display:flex;align-content:normal;min-height:calc(20px + 1.0625rem*var(--lh))}}
-/* The map, the circuits, the words, then the list. From 900 px the map stays on the right while the list moves. */
+/* The words, then the circuits with the map they draw on, then the list. From 740 px the map stays on the right while the list moves. */
 #home{scroll-margin-top:100vh}
-.home{display:grid;grid-template-columns:minmax(0,1fr)}
-.head{padding:var(--s2) var(--s4) 0}
+.head{padding:var(--s4) var(--s4) 0}
 .rest{padding:0 var(--s4) var(--s6)}
-.home .chips{margin:0;padding:var(--s3) var(--s4)}
-.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:var(--s3) 0}
-.find>:first-child{grid-column:1/-1}
-.find label{display:block;margin-bottom:var(--s1);font-size:var(--t2);font-weight:600}
-.find input,.find select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--mute);border-radius:var(--r);background:var(--bg)}
-.cnt{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;gap:var(--s1) var(--s3);margin:var(--s2) 0 0}
-.cnt .chip::before{content:"";width:.65em;height:.65em;margin-inline-end:.5em;border-radius:50%;background:var(--leaf)}
+.where .chips{margin:0;min-height:68px;padding:var(--s3) var(--s4)}
+.where .map{height:clamp(290px,42vh,440px)}
+.cnt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);min-height:44px;margin:var(--s1) 0 0}
+.cnt .chip::before{content:"";width:.65em;height:.65em;border-radius:50%;background:var(--leaf)}
 .cnt .chip[aria-pressed=true]::before{background:#fff}
-.grp{margin:var(--s5) 0 var(--s1);font-size:var(--t5)}
-@media(min-width:900px){
- .home{grid-template:"chips chips" auto "head map" auto "rest map" 1fr/minmax(380px,460px) minmax(0,1fr)}
- .home .map{grid-area:map;position:sticky;top:0;height:100vh}
- .head{grid-area:head;padding:var(--s5) var(--s5) 0}
- .rest{grid-area:rest;padding:0 var(--s5) 60px}
- .home .chips{grid-area:chips;flex-wrap:wrap;padding:10px var(--s4);border-bottom:1px solid var(--line)}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:var(--s2);margin:var(--s2) 0 0}
+.find :is(input,select){width:100%;border:1px solid var(--mute);border-radius:var(--r);background:var(--bg);text-overflow:ellipsis}
+.box{position:relative;grid-column:1/-1}
+.box input{min-height:50px;padding:8px 12px 8px 44px}
+.box input::placeholder{color:var(--mute);opacity:1}
+.box svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mute);pointer-events:none}
+/* a menu that carries its own label */
+.pick{position:relative}
+.pick label{position:absolute;left:13px;right:13px;top:6px;overflow:hidden;color:var(--mute);font-size:var(--t1);line-height:1.35;white-space:nowrap;text-overflow:ellipsis;pointer-events:none}
+.pick select{appearance:none;min-height:56px;padding:calc(6px + 1.2rem) 28px 6px 12px;font-weight:600;line-height:1.3}
+.pick::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pick .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+#circ{padding-top:var(--s4)}
+#circ h2{margin:0;font-size:var(--t5)}
+#circ p{margin:var(--s1) 0 0}
+#circ .btns{margin:var(--s3) 0 var(--s2)}
+/* on a phone, what was searched for comes straight under the search box */
+@media(max-width:739.98px){.home.q .where{display:none}}
+.grp{position:sticky;top:0;z-index:1;margin:var(--s4) 0 0;padding:var(--s2) 0;background:var(--bg);font-size:var(--t5)}
+@media(min-width:740px){
+ .home{display:grid;grid-template:"head where" auto "rest where" 1fr/clamp(370px,40vw,470px) minmax(0,1fr)}
+ .head,.rest{padding-inline:clamp(18px,2.2vw,28px)}
+ .head{grid-area:head;padding-top:var(--s5)}
+ .rest{grid-area:rest}
+ .where{grid-area:where;position:sticky;top:0;display:flex;flex-direction:column;height:100vh}
+ .where .map{flex:1;height:auto}
+ .where .peek{left:66px;top:10px;bottom:auto;max-width:400px}
 }
+@media(min-width:1100px){.where .chips{flex-wrap:wrap}}
 
 /* the top of a temple's page */
 .hero{position:relative;background:var(--gold);color:var(--ongold)}
@@ -442,20 +459,24 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
  <div id="home">
   <a class="fest" id="fest" href="#home"><div class="wrap"></div></a>
   <div class="home">
-   <div class="map" id="map" tabindex="-1"></div>
-   <div class="chips scroll" id="chips"></div>
    <div class="head">
     <h1 id="hT"></h1>
-    <p id="hS"></p>
-    <div id="hM"></div>
     <div class="cnt" id="cnt" aria-live="polite"></div>
-    <div class="find">
-     <div><label for="q" id="lQ"></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
-     <div><label for="from" id="lF"></label><select id="from"></select></div>
-     <div><label for="mon" id="lM"></label><select id="mon"></select></div>
+    <div class="find" role="search">
+     <div class="box"><label class="vh" for="q" id="lQ"></label><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13.500 13.500 5 5M15 8.500a6.500 6.500 0 1 1-13 0 6.500 6.500 0 0 1 13 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
+     <div class="pick"><label for="from" id="lF"></label><select id="from"></select></div>
+     <div class="pick"><label for="mon" id="lM"></label><select id="mon"></select></div>
     </div>
    </div>
-   <div class="rest"><p class="mute small" id="note" aria-live="polite"></p><div id="list"></div></div>
+   <div class="where">
+    <div class="chips scroll" id="chips"></div>
+    <div class="map" id="map" tabindex="-1"></div>
+   </div>
+   <div class="rest">
+    <div id="circ" tabindex="-1" hidden></div>
+    <p class="mute small" id="note" aria-live="polite"></p>
+    <div id="list"></div>
+   </div>
   </div>
  </div>
  <article id="page" hidden></article>
@@ -479,8 +500,8 @@ const OUT=framed?'':' target="_blank" rel="noopener"';
 const W={
  title:['Temples of Tamil Nadu','தமிழ்நாட்டுக் கோயில்கள்'],
  count:['{n} temples','{n} கோயில்கள்'],
- search:['Find a temple, town or deity','கோயில், ஊர் அல்லது தெய்வத்தைத் தேடுங்கள்'],
- from:['Starting town','புறப்படும் ஊர்'],any:['Choose','தேர்க'],mon:['Festival month','திருவிழா மாதம்'],anym:['Any','எல்லாம்'],me:['My location','என் இருப்பிடம்'],
+ search:['Temple, town or deity','கோயில், ஊர், தெய்வம்'],
+ from:['From','எங்கிருந்து'],any:['Choose a town','தேர்க'],mon:['Festival in','திருவிழா மாதம்'],anym:['Any month','எந்த மாதமும்'],me:['My location','என் இருப்பிடம்'],
  straight:['Distances are straight lines. Roads are longer.','தூரம் நேர்கோட்டில். சாலை வழி இன்னும் கூடும்.'],
  all:['All','அனைத்தும்'],none:['No temple matches. Try the town name or a shorter word.','பொருந்தும் கோயில் இல்லை. ஊர் பெயரையோ சிறு சொல்லையோ தேடிப் பாருங்கள்.'],nonem:['No temple matches. Choose another month, or any month.','பொருந்தும் கோயில் இல்லை. வேறு மாதத்தைத் தேர்ந்தெடுங்கள்.'],
  full:['Full guide','முழு வழிகாட்டி'],open:['Open','திற'],dir:['Directions','வழி'],
@@ -679,15 +700,14 @@ function list(){
  else if(c||q||o)h=`<ul class="list">${(c&&!o?A:by(A)).map(t=>{const s=c&&c.st.find(s=>s[0]===t.id);return row(t,{st:s&&s[1]?x([s[1],s[2]])+':':'',km:km(t)})}).join('')}</ul>`;
  else h=DATA.areas.map(a=>{const B=A.filter(t=>t.a===a.id);return B.length?`<h2 class="grp">${X(a.n)}</h2><ul class="list">${B.map(t=>row(t)).join('')}</ul>`:''}).join('');
  $('#list').innerHTML=h;
- $('#hT').textContent=c?x(c.n):w('title');$('#hS').textContent=c?x(c.x):'';$('#hS').hidden=!c;count();
- $('#hM').innerHTML=c?(c.path.length>1?`<a class="more" href="${esc(gmap(T[c.path.at(-1)].ll,'driving',c.path.slice(1,-1).map(i=>T[i].ll),T[c.path[0]].ll.join(',')))}"${OUT}>${I.go}${w('route')}</a>`:'')+(c.wiki||c.url?`<a class="more" href="${esc(c.url||wp(c.wiki))}"${OUT}>${I.read}${c.url?'UNESCO':w('wiki')}</a>`:''):'';
- $('#note').textContent=o?w('straight'):'';
+ const r=$('#circ');r.hidden=!c;r.innerHTML=c?`<h2>${X(c.n)}</h2><p>${X(c.x)}</p><div class="btns">${c.path.length>1?`<a class="btn line" href="${esc(gmap(T[c.path.at(-1)].ll,'driving',c.path.slice(1,-1).map(i=>T[i].ll),T[c.path[0]].ll.join(',')))}"${OUT}>${I.go}${w('route')}</a>`:''}${c.wiki||c.url?`<a class="more" href="${esc(c.url||wp(c.wiki))}"${OUT}>${I.read}${c.url?'UNESCO':w('wiki')}</a>`:''}</div>`:'';count();
+ $('#note').textContent=o?w('straight'):'';$('#from').classList.toggle('on',!!o);$('#mon').classList.toggle('on',!!S.mon);
  return A.map(t=>t.id)}
 // how many are shown, and a button for those open at this minute
 const openCount=()=>S.now.filter(isOpen).length;
 function count(){const n=tick.n=openCount();$('#cnt').innerHTML=`<span>${w('count',S.now.length)}</span>${n||S.open?`<button class="chip" type="button" data-do="open" aria-pressed="${!!S.open}">${w('onow',n)}</button>`:S.now.length?`<span class="mute">${w('onone')}</span>`:''}`}
 const wp=t=>`https://${L&&Array.isArray(t)?'ta':'en'}.wikipedia.org/wiki/`+encodeURIComponent(x(t).replace(/ /g,'_')).replace(/%2C/g,',').replace(/%28/g,'(').replace(/%29/g,')');
-function apply(anim=true){const A=list(),c=DATA.circuits.find(c=>c.id===S.circ),q=$('#q').value.trim()||S.mon||S.open;peek(null);
+function apply(anim=true){$('.home').classList.toggle('q',!!$('#q').value.trim());const A=list(),c=DATA.circuits.find(c=>c.id===S.circ),q=$('#q').value.trim()||S.mon||S.open;peek(null);
  $$('#chips .chip').forEach(b=>{const on=b.dataset.c===S.circ;b.setAttribute('aria-pressed',on);if(on)centre($('#chips'),b,anim)});
  M.show({pins:DATA.temples.map(t=>t.id),hot:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,path:c&&!q?c.path:[],star:c&&!q?c.star:null,steps:c?Object.fromEntries(c.st.filter(s=>s[1]).map(s=>[s[0],[s[1],s[2]]])):{},fit:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,anim})}
 function peek(i,focus){const old=$('.peek');S.sel=i;if(old){const f=old.contains(document.activeElement);old.remove();f&&!i&&$('#map').focus({preventScroll:true})}if(!i)return M.select(null);const t=T[i],o=origin(),d=document.createElement('div');d.className='peek';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(t.n));
@@ -867,17 +887,18 @@ function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,str=(a,q)=>[].concat
 function spy(t){const nav=$('.secnav .scroll'),io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id.slice(2);$$('a',nav).forEach(a=>{const on=a.dataset.s===id;a.toggleAttribute('aria-current',false);if(on){a.setAttribute('aria-current','true');centre(nav,a,true)}})}),{rootMargin:'-20% 0px -70% 0px'});$$('#page .sec').forEach(s=>io.observe(s));spy.io?.disconnect();spy.io=io}
 
 /* ---------- routing ---------- */
+const toTop=e=>scrollTo(0,scrollY+e.getBoundingClientRect().top);
 function split(h){const id=Object.keys(T).filter(i=>h===i||h.startsWith(i+'-')).sort((a,b)=>b.length-a.length)[0];return id?{id,sec:h.slice(id.length+1)}:{}}
 async function route(first){
  const h=decodeURIComponent(location.hash.slice(1)),{id,sec}=split(h);source(null);
- if(!id){const c=h.startsWith('circuit-')?h.slice(8):null,was=cur;cur='home';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Kovil Thunai';if(c!==null&&DATA.circuits.some(q=>q.id===c)){S.circ=c;$('#q').value='';apply(!first);scrollTo(0,0)}else if(was!=='home')requestAnimationFrame(()=>{scrollTo(0,homeY);$(`#list [data-id="${was}"]`)?.focus({preventScroll:true})});return}
+ if(!id){const c=h.startsWith('circuit-')?h.slice(8):null,was=cur;cur='home';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Kovil Thunai';if(c!==null&&DATA.circuits.some(q=>q.id===c)){S.circ=c;$('#q').value='';apply(!first);innerWidth<740?toTop($('.where')):scrollTo(0,0);first||$('#circ').focus({preventScroll:true})}else if(was!=='home')requestAnimationFrame(()=>{scrollTo(0,homeY);$(`#list [data-id="${was}"]`)?.focus({preventScroll:true})});return}
  if(cur==='home')homeY=scrollY;
  if(cur!==id||first==='lang'){const y=scrollY;cur=id;$('#home').hidden=true;$('#page').hidden=false;
   if(T[id].guide){let a;$('#page').innerHTML=wait(4);try{a=await load(id)}catch{}if(cur!==id)return;if(!a){$('#page').innerHTML=oops();return}[GUIDE,PLAN]=a}
   T[id].guide?fullPage(T[id]):shortPage(T[id]);if(first==='lang')return scrollTo(0,y);if(!sec){scrollTo(0,0);if(first!==true)$('h1',$('#page')).focus({preventScroll:true})}}
  if(sec){const s=$('#s-'+CSS.escape(sec));s&&s.scrollIntoView({behavior:still.matches||first===true?'auto':'smooth'})}else if(cur===id&&first!=='lang')scrollTo(0,0)}
 // everything that needs no data: shown at once, so that nothing jumps when the data arrives
-function chrome(){document.documentElement.lang=L?'ta':'en';$('#hT').textContent=w('title');$('#lQ').textContent=w('search');$('#lF').textContent=w('from');$('#lM').textContent=w('mon');if(!DATA){$('#from').innerHTML=`<option>${w('any')}</option>`;$('#mon').innerHTML=`<option>${w('anym')}</option>`}const b=$('#lang');b.textContent=L?'English':'தமிழ்';b.lang=L?'en':'ta';$('#skip').textContent=w('skip');$('#foot').innerHTML=`<p>${w('free')}</p><p class="small">${w('credit')} <a href="https://www.openstreetmap.org/copyright"${OUT}>openstreetmap.org/copyright</a></p>`}
+function chrome(){document.documentElement.lang=L?'ta':'en';$('#hT').textContent=w('title');$('#lQ').textContent=$('#q').placeholder=w('search');$('#lF').textContent=w('from');$('#lM').textContent=w('mon');if(!DATA){$('#from').innerHTML=`<option>${w('any')}</option>`;$('#mon').innerHTML=`<option>${w('anym')}</option>`}const b=$('#lang');b.textContent=L?'English':'தமிழ்';b.lang=L?'en':'ta';$('#skip').textContent=w('skip');$('#foot').innerHTML=`<p>${w('free')}</p><p class="small">${w('credit')} <a href="https://www.openstreetmap.org/copyright"${OUT}>openstreetmap.org/copyright</a></p>`}
 
 addEventListener('hashchange',()=>DATA&&route());
 $('#lang').onclick=()=>{L=1-L;store.set('kt-lang',L?'ta':'en');chrome();const q=$('#q').value;home();$('#q').value=q;q&&apply(false);cur!=='home'&&route('lang')};
@@ -885,7 +906,7 @@ $('#skip').onclick=()=>$('#main').focus();
 $('#q').oninput=()=>{clearTimeout(S.t);S.t=setTimeout(()=>apply(),160)};
 $('#from').onchange=e=>{const v=e.target.value;if(v==='me'){navigator.geolocation.getCurrentPosition(p=>{S.me=[p.coords.latitude,p.coords.longitude];S.from='me';list()},()=>{e.target.value=S.from='';list();$('#note').textContent=w('noloc')},{timeout:9000,maximumAge:3e5});return}S.from=v;store.set('kt-from',v);list()};
 $('#mon').onchange=e=>{S.mon=+e.target.value;apply()};
-$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.circ=S.circ===b.dataset.c?'':b.dataset.c;if(location.hash.startsWith('#circuit-'))history.replaceState(null,'','#home');apply()};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.circ=S.circ===b.dataset.c?'':b.dataset.c;if(location.hash.startsWith('#circuit-'))history.replaceState(null,'','#home');apply();const r=$('.rest');if(r.getBoundingClientRect().top<0)toTop(r)};
 $('#map').addEventListener('click',e=>{if(e.target.closest('.peek .x'))peek(null)});
 $('#list').addEventListener('pointerover',e=>{const a=e.target.closest('.row');if(a&&e.pointerType==='mouse'&&!$('.peek'))M.select(a.dataset.id)});
 $('#list').addEventListener('pointerleave',()=>$('.peek')||M?.select(null));
