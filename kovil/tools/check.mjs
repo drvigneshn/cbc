@@ -41,6 +41,27 @@ for (const t of list.temples) {
   if (t.img) { pic(t.img, at); pair(t.img.alt, at + '.img.alt'); ok(existsSync(D + `photos/s/${t.id}.webp`), `${at}: the small list picture photos/s/${t.id}.webp is missing`); }
   ok(![...ids].some(o => o !== t.id && o.startsWith(t.id + '-')), `${at}: another id starts with it, so its links would clash`);
 }
+// Opening hours: one record for each source, [who, address, hours, {d: hours on other weekdays, s: [from, to, hours] in a season}].
+// The app calls a temple open only in the hours that all its sources share, so there must be some, on every day of the week, in and out of Margazhi.
+const span = (h, at) => h.split(' ').map((p, i, A) => {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)-(?:([01]\d|2[0-3]):([0-5]\d))?$/.exec(p); if (!m) { bad.push(`${at}: hours should look like 06:00-12:30 16:00-21:00, not ${h}`); return [0, 1440]; }
+  const a = m[1] * 60 + +m[2], next = A[i + 1] ? A[i + 1].slice(0, 2) * 60 + +A[i + 1].slice(3, 5) : 1440, b = m[3] ? m[3] * 60 + +m[4] : next;
+  ok(a < b && b <= next, `${at}: hours out of order: ${h}`); return [a, b]; });
+const both = (A, B) => A.flatMap(p => B.map(q => [Math.max(p[0], q[0]), Math.min(p[1], q[1])])).filter(p => p[1] > p[0]);
+day(list.hours.checked, 'hours.checked'); for (const k in list.hours.by) { const [n, t] = list.hours.by[k]; pair(n, `hours.by.${k}`); ok(type.has(t), `hours.by.${k}: unknown type ${t}`); }
+const usedBy = new Set();
+for (const t of list.temples) {
+  const at = `temple ${t.id}: opening hours`, o = t.o; if (!o?.h?.length) { bad.push(`${at} are missing`); continue; }
+  for (const [k, u, h, v = {}] of o.h) {
+    usedBy.add(k); ok(list.hours.by[k], `${at}: no source called ${k} in hours.by`); ok(/^https:\/\/\S+$/.test(u), `${at}: ${k} needs an https address`); span(h, at);
+    for (const d in v.d || {}) { ok(/^[0-6]+$/.test(d), `${at}: weekdays are digits, Sunday is 0`); span(v.d[d], at); }
+    if (v.s) { ok(v.s.length === 3 && v.s.slice(0, 2).every(x => /^\d\d-\d\d$/.test(x)), `${at}: a season is [from, to, hours], as in ["12-16", "01-14", "05:00-12:30"]`); span(v.s[2], at); }
+  }
+  for (const season of [0, 1]) for (const d of '0123456') ok(o.h.map(([, , h, v = {}]) => span(season && v.s ? v.s[2] : Object.entries(v.d || {}).find(([k]) => k.includes(d))?.[1] || h, at)).reduce(both).length, `${at}: the sources share no hours on weekday ${d}`);
+  ok(!o.tel || /^0\d{2,4} \d{6,8}$/.test(o.tel), `${at}: tel should be the temple office's landline, as in 04144 222552`);
+  if (o.x) pair(o.x, at); if (o.vary) o.vary.forEach(d => day(d, at));
+}
+for (const k in list.hours.by) ok(usedBy.has(k), `hours.by.${k} is never used`);
 for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [...c.st.map(s => s[0]), ...c.path, ...(c.star ? [c.star] : [])]) ok(ids.has(i), `circuit ${c.id}: no temple ${i}`); }
 list.events.forEach((e, i) => { day(e.d, e.n[0]); if (e.d2) day(e.d2, e.n[0]); ok(!i || e.d >= list.events[i - 1].d, `events must be in date order: ${e.n[0]}`); ok(list.temples.find(t => t.id === e.t)?.guide, `event ${e.n[0]}: ${e.t} has no full guide to link to`); });
 
