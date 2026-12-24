@@ -260,9 +260,9 @@ main{min-height:100vh}
 .place .txt{padding-top:var(--s1)}
 .place .also{padding-bottom:var(--s6)}
 .view .shot{margin:0}
-.view img{max-height:max(38vh,230px);border-radius:0;object-fit:cover;object-position:50% 5%}
+.view img{max-height:38vh;max-height:max(168px,100svh - 29.5rem);border-radius:0;object-fit:cover;object-position:50% var(--y,5%)}
 .view figcaption{max-width:none;padding:0 var(--s4)}
-.view .map{height:max(36vh,250px)}
+.view .map{height:36vh;height:clamp(208px,100svh - 29.5rem,75vw)}
 @media(min-width:740px){
  .place{display:flow-root}
  .place>*{float:left;clear:left;width:50%}
@@ -620,7 +620,7 @@ const gop=(c='')=>`<svg viewBox="-8 -21 16 22" aria-hidden="true" class="${c}"><
 const I={watch:'<svg viewBox="0 0 22 22" aria-hidden="true"><rect y="3" width="22" height="16" rx="4" fill="var(--wall)"/><path d="M9 7.500v7l6-3.500z" fill="#fff"/></svg>',read:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4c4-1.500 7-.5 9 1.500C13 3.500 16 2.500 20 4v14c-4-1.500-7-.5-9 1.500C9 17.500 6 16.500 2 18z" fill="currentColor"/><path d="M11 6v12" stroke="var(--bg)" stroke-width="1.500"/></svg>',go:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5h7v2.500H9.300l7.700 7.700-1.800 1.800-7.700-7.700V12H5z" transform="rotate(90 11 11)" fill="currentColor"/></svg>'};
 const deed=l=>{const m=/^CC BY(-SA)? ([\d.]+)/.exec(l);return m?`https://creativecommons.org/licenses/by${m[1]?'-sa':''}/${m[2]}/`:l==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':''};
 const credit=q=>q.by?`<span class="by">${w('photo')}: <a href="${esc(q.u)}"${OUT}>${esc(q.by)}</a>, ${deed(q.lic)?`<a href="${deed(q.lic)}"${OUT}>${esc(q.lic)}</a>`:esc(q.lic)}${q.crop?', '+w('cropped'):''}</span>`:'';
-const shot=(q,now)=>q?`<figure class="shot${q.w<q.h?' tall':''}"><img src="${esc(q.src)}" width="${q.w}" height="${q.h}" alt="${X(q.alt)}"${now?'':' loading="lazy"'}><figcaption>${q.cap?X(q.cap)+' ':''}${credit(q)}</figcaption></figure>`:'';
+const shot=(q,now)=>q?`<figure class="shot${q.w<q.h?' tall':''}"><img src="${esc(q.src)}" width="${q.w}" height="${q.h}" alt="${X(q.alt)}"${q.y?` style="--y:${q.y}%"`:''}${now?'':' loading="lazy"'}><figcaption>${q.cap?X(q.cap)+' ':''}${credit(q)}</figcaption></figure>`:'';
 const pk=a=>a.some(f=>f.img)?' pk':'';
 const thumb=t=>t.img?`<img class="th" src="photos/s/${t.id}.webp" width="152" height="152" alt="" loading="lazy">`:`<span class="th">${gop()}</span>`;
 const media=m=>(m||[]).map(q=>`<a class="more" href="${esc(q.u)}"${OUT}>${I[q.k]||I.read}${X(q.t)}</a>`).join('');
@@ -777,9 +777,10 @@ function shortPage(t){
    <a class="back" href="#home">‹ ${w('back')}</a>
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
-   <p class="lead">${X(t.s)}</p>
-   <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${dayBar(t)}${festNow(t)||''}${hourNotes(t)}${sureOf(t)}</div>
+   <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
    <div class="btns"><a class="btn" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a><a class="btn line" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${w('transit')}</a>${phone(t)}</div>
+   <div class="hrs">${dayBar(t)}${hourNotes(t)}${sureOf(t)}</div>
+   <p class="lead">${X(t.s)}</p>
   </div>
   <div class="fx">${factList(t)}</div>
   <div class="also">${partOf(t)}<div id="tie"></div>${readOn(t)}${srcList(t)}</div>
@@ -857,9 +858,9 @@ function fullPage(t){
    <a class="back" href="#home">‹ ${w('back')}</a>
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
-   <p class="lead">${X(G.lead)}</p>
    <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
    <div class="btns"><a class="btn" href="${esc(gmap(G.gate))}"${OUT}>${w('dir')}</a><a class="btn line" href="#${t.id}-reach">${w('reach')}</a></div>
+   <p class="lead">${X(G.lead)}</p>
   </div>
   ${bronze(G)}
   <div class="a">${fiveActs(G)}<p class="cap">${cite(G.photo.cap,G.photo.r)}</p></div>

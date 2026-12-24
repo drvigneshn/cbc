@@ -24,6 +24,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
+| **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
 
 ## Colour
 Tokens at the top of `index.html`; dark values beside them. Use the token, not the value.
@@ -89,10 +90,11 @@ map they draw on, then the list. While something is typed the map steps aside. F
 circuits and map on the right, and the map stays. A circuit's own words sit with its list, below the map: nothing above
 the finger moves when it is chosen.
 
-**Short page.** Phone: photo, name, one sentence, open or not, the way there, facts, what it belongs to, sources, nearby.
-From 740 px the photo and the facts take the right half. No photo: the map stands in its place.
+**Short page.** Phone: photo, name, open or not, the way there, the day, one sentence, facts, what it belongs to, sources,
+nearby. From 740 px the photo and the facts take the right half. No photo: the map stands in its place.
 
-**Full guide.** The turmeric top with the bronze, then a bar of sections that stays. White and tint take turns.
+**Full guide.** The turmeric top with the bronze, in the same order: name, open or not, the way there, what it is. Then a
+bar of sections that stays. White and tint take turns.
 
 ## States
 Every page has all of these, and `tools/tests/floor.cjs` looks at them.
@@ -113,8 +115,9 @@ Every page has all of these, and `tools/tests/floor.cjs` looks at them.
   asks for less.
 
 ## Undoing a larger change
-Four changes made on the day this was written moved whole parts of a page: one chip, the first page, the short page, and
-the tablet columns. Each is one commit, marked `(L2)`, that `git revert` undoes by itself, with its lines in this file.
+Five changes made on the day this was written moved whole parts of a page: one chip, the first page, the short page, the
+tablet columns, and the answer on the first screen. Each is one commit, marked `(L2)`, that `git revert` undoes by itself,
+with its lines in this file. The last one builds on the short page: to undo the short page, undo that one first.
 Raise `CACHE` in `sw.js` afterwards.
 
 ## Checks

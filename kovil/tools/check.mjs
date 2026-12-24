@@ -21,7 +21,7 @@ function pairs(v, at) {
 // Photos: only licences that allow reuse, with the photographer, a link and the licence. Public domain museum pictures may say it in the caption instead.
 const LIC = /^(CC0|Public domain|CC BY(-SA)? \d\.\d)$/;
 const pic = (q, at) => {
-  ok(existsSync(D + q.src), `${at}: ${q.src} is missing`); ok(q.w > 0 && q.h > 0, `${at}: photo needs w and h`); ok(q.alt, `${at}: photo needs alt`);
+  ok(existsSync(D + q.src), `${at}: ${q.src} is missing`); ok(q.w > 0 && q.h > 0, `${at}: photo needs w and h`); ok(q.alt, `${at}: photo needs alt`); ok(q.y === undefined || (Number.isInteger(q.y) && q.y > 0 && q.y <= 100), `${at}: y is the height in the photo that must stay when it is cut, 1 (top) to 100 (bottom)`);
   ok(q.by ? /^https:\/\//.test(q.u) && LIC.test(q.lic) : q.cap, `${at}: photo needs by, u and lic (CC0, Public domain, CC BY 4.0, CC BY-SA 4.0 and the like)`);
 };
 const day = (d, at) => ok(/^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d)), `${at}: bad date ${d}`);

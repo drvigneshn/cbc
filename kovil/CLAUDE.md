@@ -36,7 +36,7 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 4. Add new files to `FILES` in `sw.js`, and raise the number in `CACHE` there with **every** change to any file.
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Words after the second run only some parts: `hours`, `floor`
-   (loading, double text, focus, broken names), `guide`, `phone`. Look at the page on a phone width in both languages.
+   (loading, double text, focus, names, first screen), `guide`, `phone`. Look at the page on a phone width in both languages.
 
 ### Opening hours
 Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, more], ...], "tel", "x", "vary"}`.
@@ -71,6 +71,8 @@ Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, m
   the list. The small ones belong in `FILES`. A phone keeps the big ones after they are first seen.
 - The record: `"img": {"src", "w", "h", "alt": [en, ta], "cap": [en, ta] if it needs one, "by", "lic", "u", "crop": 1 if cut}`.
   `by` is the photographer, `lic` the licence, `u` the photo's own page on Wikimedia Commons. The app shows all three.
+  A small phone cuts the photo to about half its height and keeps the top, which suits a tower. If something else must
+  stay, add `y`, how far down it is, from 1 (top) to 100 (bottom).
 - A full guide can also have `view`, the photo beside the facts, and `img` on any item of `special`, `tips`, `stories` and
   the stops of `walk`.
 - Only the owner's own photos, CC0, public domain, CC BY and CC BY-SA. Look at the photo and its page before using it.
