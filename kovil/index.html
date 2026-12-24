@@ -67,27 +67,32 @@ main{min-height:100vh}
 .brand span span{display:block;font-size:min(var(--t1),3.6vw);line-height:1.2}
 .lang{flex:none;min-height:44px;padding:0 var(--s4);border:0;border-radius:var(--r);background:none;box-shadow:inset 0 0 0 2px #fff;color:#fff;font-weight:700;white-space:nowrap}
 
-/* The places of the app. On a phone they stand in a bar under the thumb; from 740 px in the title bar, where map and list are one place. */
+/* The bar under the thumb of a phone: the places of the app, or on a temple's page what to do there. From 740 px the places stand in the title bar, where map and list are one place, and the actions under the temple's name. */
 .nav{display:none}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20}
 .bar{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
-.bar a{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:3px;min-height:63px;padding:8px 2px 6px;color:var(--mute);font-size:min(var(--t1),4.2vw);font-weight:600;line-height:1.2;text-decoration:none}
-.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:3px;min-height:63px;padding:8px 2px 6px;border:0;background:none;color:var(--mute);font-size:min(var(--t1),4.2vw);font-weight:600;line-height:1.2;text-decoration:none}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.do{align-items:center;gap:var(--s2);min-height:calc(64px + env(safe-area-inset-bottom));padding-inline:var(--s4) var(--s2)}
+.do .btn{flex:1;font-size:min(var(--t3),5.2vw)}
+.do .tab{flex:0 1 5.2rem;min-width:64px;color:var(--ink)}
 .bar [aria-current]{color:var(--red);font-weight:800;box-shadow:inset 0 3px var(--red)}
 .bar [aria-current] .f{fill:currentColor}
 .bar [aria-current] .in{stroke:var(--bg)}
-@media(max-width:739.98px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+@media(max-width:739.98px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.btns.wide,#page .back,#up:not([hidden])+.brand{display:none}}
 @media(min-width:740px){
  .bar{display:none}
  .nav{display:flex;gap:var(--s1)}
  .nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:var(--r);color:#fff;font-weight:600;text-decoration:none}
  .nav [aria-current]{background:#fff;color:#8f1f10}
+ #up{display:none}
 }
 
 /* buttons, chips, tags */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:6px var(--s4);border-radius:var(--r);border:0;background:var(--wall);color:#fff;font-weight:700;text-decoration:none;line-height:1.25}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn svg{flex:none;width:18px;height:18px}
+.btn .ic{width:22px;height:22px}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s4) 0}
 /* One chip for every choice and every jump. --chip is its ground: white on a tint, clear in the bar of sections. */
 :root{--chip:var(--soft)}.tint{--chip:var(--bg)}.hero{--chip:#fff8}.secnav{--chip:#0000}
@@ -275,6 +280,7 @@ main{min-height:100vh}
 .hero a:not(.btn){color:inherit}
 .hero h1{margin:var(--s1) 0}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#up{flex:1 1 0;min-height:48px;color:#fff;font-size:min(var(--t3),4.8vw);line-height:1.25;text-decoration:none}
 .alt{margin:0 0 var(--s3);font-size:var(--t4);font-weight:600;line-height:1.35}
 .lead{font-size:var(--t4);line-height:calc(var(--lh) - .05)}
 .pic{position:relative;width:min(100%,480px);margin:6px auto 0}
@@ -299,9 +305,9 @@ main{min-height:100vh}
 .place .txt{padding-top:var(--s1)}
 .place .also{padding-bottom:var(--s6)}
 .view .shot{margin:0}
-.view img{max-height:38vh;max-height:max(168px,100svh - 29.5rem);border-radius:0;object-fit:cover;object-position:50% var(--y,5%)}
+.view img{max-height:38vh;max-height:max(144px,100svh - 30.8rem);border-radius:0;object-fit:cover;object-position:50% var(--y,5%)}
 .view figcaption{max-width:none;padding:0 var(--s4)}
-.view .map{height:36vh;height:clamp(208px,100svh - 29.5rem,75vw)}
+.view .map{height:36vh;height:clamp(144px,100svh - 30.8rem,75vw)}
 @media(min-width:740px){
  .place{display:flow-root}
  .place>*{float:left;clear:left;width:50%}
@@ -323,6 +329,7 @@ main{min-height:100vh}
 .facts>div{display:flex;flex-wrap:wrap;gap:0 var(--s4);padding:9px 0 10px;border-top:1px solid var(--line)}
 .facts dt{flex:1 1 7.5rem;padding-top:.1em;font-size:var(--t2);line-height:calc(var(--lh) - .15);color:var(--mute)}
 .facts dd{flex:99 1 13rem;min-width:0;margin:0;font-weight:600;line-height:calc(var(--lh) - .1)}
+.facts dd a:not(.ref,.more){padding-block:4px}
 .fe{display:block;font-weight:400}
 .fe+.fe{margin-top:6px}
 .gl{display:grid;gap:var(--s4)}
@@ -507,6 +514,7 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
 <button class="skip" id="skip" type="button">Skip to content</button>
 <header class="top">
  <div class="wrap">
+  <a class="back" id="up" hidden></a>
   <a class="brand" href="#today" aria-label="Kovil Thunai">
    <svg viewBox="-10 -26 20 27" aria-hidden="true"><path fill="#f6b912" d="M-4-20h1.4v-4H-4zM-.7-21H.7v-5H-.7zM2.6-20H4v-4H2.6z"/><path fill="#fff" d="M-6-14.5C-6-19-3-21 0-21s6 2 6 6.500zM-6.500-13.500h13l.7 4h-14.400zM-7.400-8.500h14.800l.7 4H2.500V-4a2.500 2.500 0 0 0-5 0v-.5h-5.600zM-8.300-3.500h5.800V1h-6.600zM2.500-3.500h5.800L9.100 1H2.500z"/></svg>
    <span><b lang="ta">கோயில் துணை</b><span lang="en">Kovil Thunai</span></span>
@@ -557,7 +565,7 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
  <article id="page" hidden></article>
 </main>
 <footer class="foot"><div class="wall"></div><div class="wrap" id="foot"></div></footer>
-<div class="dock"><aside id="src" role="dialog" aria-describedby="srct" hidden></aside><nav class="bar" id="bar"></nav></div>
+<div class="dock"><aside id="src" role="dialog" aria-describedby="srct" hidden></aside><nav class="bar" id="bar"></nav><div class="bar do" id="do" role="group" hidden></div></div>
 
 <script>
 {
@@ -594,7 +602,7 @@ const W={
  one:['From one source, not an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது அல்ல'],one1:['From one source, an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது'],same2:['Both sources agree','இரு ஆதாரங்களும் ஒத்துப்போகின்றன'],same:['All {n} sources agree','{n} ஆதாரங்களும் ஒத்துப்போகின்றன'],all2:['The hours both sources give','இரு ஆதாரங்களும் தரும் நேரம்'],alln:['The hours all {n} sources give','{n} ஆதாரங்களும் தரும் நேரம்'],
  off:['{n} official','{n} அதிகாரப்பூர்வம்'],offall:['all official','அனைத்தும் அதிகாரப்பூர்வம்'],offno:['none official','அதிகாரப்பூர்வம் எதுவும் இல்லை'],
  checked:['Checked on {d}.','{d} அன்று சரிபார்த்தது.'],nooff:['No official page was found, so call before a long trip.','அதிகாரப்பூர்வப் பக்கம் கிடைக்கவில்லை; தொலைவிலிருந்து வருவதற்கு முன் அழைத்துக் கேளுங்கள்.'],
- marg:['In Margazhi, until mid-January, several temples open and close earlier.','மார்கழியில், ஜனவரி நடு வரை, சில கோயில்கள் முன்னதாகவே திறந்து முன்னதாகவே மூடும்.'],call:['Call {n}','அழைக்க: {n}'],
+ marg:['In Margazhi, until mid-January, several temples open and close earlier.','மார்கழியில், ஜனவரி நடு வரை, சில கோயில்கள் முன்னதாகவே திறந்து முன்னதாகவே மூடும்.'],call:['Call {n}','அழைக்க: {n}'],ring:['Call','அழைக்க'],office:['Temple office','கோயில் அலுவலகம்'],
  deity:['Deity','தெய்வம்'],bigf:['Big festival','பெரிய திருவிழா'],district:['District','மாவட்டம்'],station:['Nearest main station','அருகிலுள்ள முக்கிய நிலையம்'],line:['km in a straight line','கி.மீ. நேர்கோட்டில்'],
  part:['Part of','இடம்பெறும் வரிசை'],nearby:['Nearby temples','அருகிலுள்ள கோயில்கள்'],
  link:['Its link with {n}','{n}: தொடர்பு'],wiki:['Read on Wikipedia','விக்கிப்பீடியாவில்'],yt:['Search YouTube','யூடியூபில் தேடுங்கள்'],
@@ -671,7 +679,11 @@ const sureOf=t=>{const B=DATA.hours.by,H=t.o.h,n=H.length,m=H.filter(q=>q[0]==='
   <p class="note mute">${w('checked',esc(fmt(DATA.hours.checked,{day:'numeric',month:'long',year:'numeric'})))}${m?'':' '+w('nooff')}</p></details>`};
 const festNow=t=>{const d=ist().d;return DATA.events.some(e=>e.t===t.id&&e.big&&d>=e.d&&d<=(e.d2||e.d))&&`<p class="note"><b>${w('festday')}</b></p>`};
 const hourNotes=t=>{const d=ist().d;return[t.o.x&&X(t.o.x),within(d.slice(5),'12-16','01-14')&&!t.o.vary&&!t.o.h.some(q=>q[3]?.s)&&w('marg')].filter(Boolean).map(n=>`<p class="note">${n}</p>`).join('')};
-const phone=t=>t.o.tel?`<a class="btn line" href="tel:+91${t.o.tel.replace(/^0|\s/g,'')}">${w('call',t.o.tel)}</a>`:'';
+const tel=t=>`href="tel:+91${t.o.tel.replace(/^0|\s/g,'')}"`,officeOf=t=>t.o.tel?`<div><dt>${w('office')}</dt><dd><a ${tel(t)}>${t.o.tel}</a></dd></div>`:'';
+// what to do at a temple: on a phone in the bar, from 740 px under the name; to is its gate, if the guide knows it
+const acting=(t,to)=>`<a class="btn" href="${esc(gmap(to||t.ll))}"${OUT}>${I.way}${w('dir')}</a>`;
+function actBar(t,to){const b=$('#do');b.setAttribute('aria-label',x(t.n));b.innerHTML=acting(t,to)+(t.o.tel?`<a class="tab" ${tel(t)} aria-label="${w('call',t.o.tel)}">${I.call}<span>${w('ring')}</span></a>`:'')}
+const under=(t,to)=>`<div class="btns wide">${acting(t,to)}${t.o.tel?`<a class="btn line" ${tel(t)}>${I.call}${w('call',t.o.tel)}</a>`:''}</div>`;
 // every minute, and when the phone is taken out again
 function tick(){const{d,m}=ist();$$('[data-now]').forEach(e=>{const s=say(T[e.dataset.now],e.dataset.long);if(e.innerHTML!==s.x){e.innerHTML=s.x;e.className=e.className.replace(/(open|soon|shut|may|ask)$/,s.k)}});
  $$('.day').forEach(e=>{const D=e.dataset.day.split(',').map(Number),k=$('.nw',e);k.hidden=m<D[0]||m>D[1];k.style.setProperty('--p',share(m,D))});
@@ -686,7 +698,7 @@ const GOP='M-7 0-5-11H5L7 0H2v-3.500a2 2 0 0 0-4 0V0zM-5.500-12C-5.500-16-3-17.5
 const gop=(c='')=>`<svg viewBox="-8 -21 16 22" aria-hidden="true" class="${c}"><path fill="var(--gold)" d="M-3.200-18h1.200v-2.500h-1.200zM-.6-18H.6v-3H-.6zM2-18h1.200v-2.500H2z"/><path fill="var(--red)" d="${GOP}"/></svg>`;
 const I={watch:'<svg viewBox="0 0 22 22" aria-hidden="true"><rect y="3" width="22" height="16" rx="4" fill="var(--wall)"/><path d="M9 7.500v7l6-3.500z" fill="#fff"/></svg>',read:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4c4-1.500 7-.5 9 1.500C13 3.500 16 2.500 20 4v14c-4-1.500-7-.5-9 1.500C9 17.500 6 16.500 2 18z" fill="currentColor"/><path d="M11 6v12" stroke="var(--bg)" stroke-width="1.500"/></svg>',go:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5h7v2.500H9.300l7.700 7.700-1.800 1.800-7.700-7.700V12H5z" transform="rotate(90 11 11)" fill="currentColor"/></svg>'};
 // the bar on a phone: f is filled where you are, in is drawn on top of it
-Object.assign(I,Object.fromEntries(Object.entries({today:'<circle class="f" cx="12" cy="12" r="4.500"/><path d="M12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>',map:'<path class="f" d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20z"/><path class="in" d="M9 4.500v12.500M15 7v12.500"/>',list:'<path d="M9.500 6H21M9.500 12H21M9.500 18H21"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.600"/>'}).map(([k,d])=>[k,`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`])));
+Object.assign(I,Object.fromEntries(Object.entries({today:'<circle class="f" cx="12" cy="12" r="4.500"/><path d="M12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>',map:'<path class="f" d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20z"/><path class="in" d="M9 4.500v12.500M15 7v12.500"/>',list:'<path d="M9.500 6H21M9.500 12H21M9.500 18H21"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.600"/>',way:'<path class="f" d="M20.500 3.500 3.500 10.500l7.200 2.800 2.800 7.200z"/>',call:'<path d="M8.500 3.500H5.200a1.700 1.700 0 0 0-1.700 1.900A17 17 0 0 0 18.600 20.500a1.700 1.700 0 0 0 1.900-1.700v-3.300l-4.300-1.600-1.900 1.900a12.500 12.500 0 0 1-6.100-6.100l1.900-1.900z"/>'}).map(([k,d])=>[k,`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`])));
 const deed=l=>{const m=/^CC BY(-SA)? ([\d.]+)/.exec(l);return m?`https://creativecommons.org/licenses/by${m[1]?'-sa':''}/${m[2]}/`:l==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':''};
 const credit=q=>q.by?`<span class="by">${w('photo')}: <a href="${esc(q.u)}"${OUT}>${esc(q.by)}</a>, ${deed(q.lic)?`<a href="${deed(q.lic)}"${OUT}>${esc(q.lic)}</a>`:esc(q.lic)}${q.crop?', '+w('cropped'):''}</span>`:'';
 const shot=(q,now)=>q?`<figure class="shot${q.w<q.h?' tall':''}"><img src="${esc(q.src)}" width="${q.w}" height="${q.h}" alt="${X(q.alt)}"${q.y?` style="--y:${q.y}%"`:''}${now?'':' loading="lazy"'}><figcaption>${q.cap?X(q.cap)+' ':''}${credit(q)}</figcaption></figure>`:'';
@@ -847,7 +859,8 @@ const factList=t=>`<dl class="facts">
   <div><dt>${w('deity')}</dt><dd>${X(DEITY[t.d])}</dd></div>
   ${t.f?`<div><dt>${w('bigf')}</dt><dd>${t.f.map(f=>`<span class="fe">${fes(f)}</span>`).join('')}</dd></div>`:''}
   <div><dt>${w('district')}</dt><dd>${X(t.dist)}</dd></div>
-  <div><dt>${w('station')}</dt><dd>${esc(t.stn[L])} (${t.stn[2]}), ${t.stn[3]} ${w('line')}</dd></div>
+  <div><dt>${w('station')}</dt><dd>${esc(t.stn[L])} (${t.stn[2]}), ${t.stn[3]} ${w('line')}<br><a class="more" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${I.go}${w('transit')}</a></dd></div>
+  ${officeOf(t)}
  </dl>`;
 const partOf=t=>{const C=DATA.circuits.filter(c=>!c.star&&c.st.some(s=>s[0]===t.id));return C.length?`<h2 class="t5 up">${w('part')}</h2>
   <div class="chips">${C.map(c=>{const s=c.st.find(s=>s[0]===t.id);return`<a class="chip go" href="#circuit-${c.id}">${X(c.n)}${s[1]?': '+esc(x([s[1],s[2]])):''}</a>`}).join('')}</div>`:''};
@@ -867,7 +880,7 @@ function shortPage(t){
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
    <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
-   <div class="btns"><a class="btn" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a><a class="btn line" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${w('transit')}</a>${phone(t)}</div>
+   ${under(t)}
    <div class="hrs">${dayBar(t)}${hourNotes(t)}${sureOf(t)}</div>
    <p class="lead">${X(t.s)}</p>
   </div>
@@ -899,7 +912,7 @@ const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos
 // the parts of a full guide, in the order of SEC
 const PART={
  glance:(t,G)=>section('glance',w('glance'),`<div${G.view?' class="gl"':''}>${shot(G.view)}
-  <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}</dl></div>`),
+  <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}${officeOf(t)}</dl></div>`),
  when:(t,G,E)=>section('when',w('when'),`<div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
   <h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
   ${blocks(G.tips)}
@@ -938,7 +951,7 @@ const fiveActs=G=>G.acts?`<h2 class="t5">${X(G.acts.t)}</h2><p>${cite(G.acts.x,G
    <div class="chips">${G.acts.p.map((p,i)=>`<button class="chip" type="button" data-a="${i}">${X(p.a)}</button>`).join('')}</div>
    <div class="act" id="act" aria-live="polite"></div>`:'';
 function fullPage(t){
- const G=GUIDE,has={secret:G.rahas,walk:G.walk,stories:G.stories,linked:G.links,trips:G.trips,checks:G.checks},secs=SEC.filter(s=>!(s in has)||has[s]),E=DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);NUM={};
+ const G=GUIDE,has={secret:G.rahas,walk:G.walk,stories:G.stories,linked:G.links,trips:G.trips,checks:G.checks},secs=SEC.filter(s=>!(s in has)||has[s]),E=DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);NUM={};actBar(t,G.gate);
  // the numbers follow the order in which the sources first appear on the page
  [G.photo.r,G.acts?.r,...G.facts.map(f=>f.r),G.pujar,...G.tips.map(f=>f.r),G.festr,...E.map(e=>e.r),...G.special.map(f=>f.r),G.rahas?.r,...(G.walk?.s||[]).map(s=>s.r),...(G.stories||[]).map(s=>s.r),...(G.links||[]).map(l=>l.r),...(G.trips||[]).map(l=>l.r),G.reach.rail.r,G.reach.rail.tr,G.reach.bus.r,G.reach.car.r,G.reach.air.r,...(G.checks||[]).map(c=>c.r)].forEach(number);
  document.title=x(t.n)+' | Kovil Thunai';
@@ -948,7 +961,7 @@ function fullPage(t){
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
    <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
-   <div class="btns"><a class="btn" href="${esc(gmap(G.gate))}"${OUT}>${w('dir')}</a><a class="btn line" href="#${t.id}-reach">${w('reach')}</a></div>
+   ${under(t,G.gate)}
    <p class="lead">${X(G.lead)}</p>
   </div>
   ${bronze(G)}
@@ -993,12 +1006,12 @@ function spy(t){const nav=$('.secnav .scroll'),io=new IntersectionObserver(es=>e
 // cur is a place of the app or the temple whose page is open; Y is how far down each place was left
 const PL=['today','map','list'],wide=matchMedia('(min-width:740px)'),hash=()=>decodeURIComponent(location.hash.slice(1)),placeOf=h=>h.startsWith('circuit-')?'map':PL.includes(h)?h:'today';
 let cur='',place='list',Y={};
-const backTo=()=>`<a class="back" href="#${place}">‹ ${w(place==='today'||place==='map'&&!wide.matches?place:'back')}</a>`;
+const backName=()=>'‹ '+w(place==='today'||place==='map'&&!wide.matches?place:'back'),backTo=()=>`<a class="back" href="#${place}">${backName()}</a>`;
 function split(h){const id=Object.keys(T).filter(i=>h===i||h.startsWith(i+'-')).sort((a,b)=>b.length-a.length)[0];return id?{id,sec:h.slice(id.length+1)}:{}}
-// shows a place or the page, and marks it in the two bars
+// shows a place or the page, and marks it in the two bars. On a phone the way back from a page stands in the title bar
 function stage(at){const p=PL.includes(at);cur=at;if(p)place=at;document.documentElement.dataset.at=p?at:'page';$('#page').hidden=p;$('#places').hidden=!p;$('#tday').hidden=at!=='today';$('.home').hidden=at!=='map'&&at!=='list';
- const go=(k,name,on)=>`<a href="#${k}" data-p="${k}"${on?' aria-current="page"':''}>${name}</a>`;
- $('#nav').innerHTML=go('today',w('today'),at==='today')+go('list',w('temples'),at==='map'||at==='list');$('#bar').innerHTML=p?PL.map(k=>go(k,I[k]+`<span>${w(k)}</span>`,k===at)).join(''):'';$('#bar').hidden=!p}
+ const go=(k,name,on,c='')=>`<a${c} href="#${k}" data-p="${k}"${on?' aria-current="page"':''}>${name}</a>`;
+ $('#nav').innerHTML=go('today',w('today'),at==='today')+go('list',w('temples'),at==='map'||at==='list');$('#bar').innerHTML=p?PL.map(k=>go(k,I[k]+`<span>${w(k)}</span>`,k===at,' class="tab"')).join(''):'';$('#bar').hidden=!p;const u=$('#up');u.hidden=p;u.href='#'+place;u.textContent=p?'':backName();$('#do').hidden=!T[at];T[at]&&actBar(T[at])}
 async function route(first){
  const h=hash(),{id,sec}=split(h);source(null);if(first!==true&&PL.includes(cur))Y[cur]=scrollY;
  if(!id){const at=placeOf(h),was=cur,c=first!=='lang'&&DATA.circuits.find(c=>'circuit-'+c.id===h);stage(at);$('#page').innerHTML='';document.title=(at==='today'?'':w(at)+' | ')+'Kovil Thunai';

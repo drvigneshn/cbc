@@ -23,7 +23,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
 | **One place, one question.** Today says what to do now, the map says where, the list says which. On a phone each has the whole screen. | The first page on a phone held all three: the first temple of the list began at 852 px, below the screen |
-| **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app. | The way from the map to the list was a long scroll, and back again |
+| **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app, and on a temple's page what to do there: the way, a call. | Directions and Call scrolled away with the top of `#srirangam`, and stood near the top, where one hand does not reach |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
@@ -78,6 +78,7 @@ One of each. Before adding a look, use one of these.
 | `.tag` | a few words that are not a button |
 | `.more` | a link out, with its icon |
 | `.bar`, `.nav` | the places of the app: on a phone in the bar at the bottom, from 740 px in the title bar. The same words, the same order |
+| `.bar.do`, `.btns.wide` | what to do at a temple: on a phone in the bar, from 740 px under the name. The main one is a `.btn`, the others are `.tab`, a drawing over a word |
 | `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
 | `.facts` | name and value, one to a line |
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
@@ -100,11 +101,14 @@ One breakpoint, **740 px**: below it one column, from it two, so that the smalle
 - From 740 px map and list are one place, "Temples": words and list on the left, circuits and map on the right, and the
   map stays. There one finger scrolls the page, until the reader zooms in. A search or a circuit holds in both.
 
-**Short page.** Phone: photo, name, open or not, the way there, the day, one sentence, facts, what it belongs to, sources,
-nearby. From 740 px the photo and the facts take the right half. No photo: the map stands in its place.
+**A temple's page.** On a phone the way back stands in the title bar, in place of the app's name, and the actions stand in
+the bar at the bottom. From 740 px both stand with the name of the temple.
 
-**Full guide.** The turmeric top with the bronze, in the same order: name, open or not, the way there, what it is. Then a
-bar of sections that stays. White and tint take turns.
+**Short page.** Phone: photo, name, open or not, the day, one sentence, facts, what it belongs to, sources, nearby. From
+740 px the photo and the facts take the right half. No photo: the map stands in its place.
+
+**Full guide.** The turmeric top with the bronze, in the same order: name, open or not, what it is. Then a bar of sections
+that stays. White and tint take turns.
 
 ## States
 Every page has all of these, and `tools/tests/floor.cjs` looks at them.

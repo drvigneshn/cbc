@@ -76,11 +76,11 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 
   // the answer is on the first screen of a small phone (360 x 640 is what a browser leaves of one), for every temple, in both languages, open or closed
   if (part === 'first') await Promise.all(['2026-12-26T10:00', '2027-02-10T15:30', '2027-02-10T23:00'].flatMap(at => ['en', 'ta'].map(async (l, L) => {
-    const p = await mk({ w: 360, h: 640, l }); await p.clock.setFixedTime(new Date(at + ':00+05:30')); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => document.fonts.ready); const low = [], long = [], order = [];
+    const p = await mk({ w: 360, h: 640, l }); await p.clock.setFixedTime(new Date(at + ':00+05:30')); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => document.fonts.ready); const low = [], long = [], order = [], way = [];
     for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, t.n[L]);
-      const k = await p.evaluate(() => { const q = s => document.querySelector('#page ' + s).getBoundingClientRect(), h = document.querySelector('#page h1'); return { y: q('.state').bottom + scrollY, rows: Math.round(q('h1').height / parseFloat(getComputedStyle(h).lineHeight)), o: ['h1', '.state', '.btns', '.lead'].map(s => q(s).top) }; });
-      if (k.y > 640) low.push(`${t.id} ${Math.round(k.y)}`); if (k.rows > 3) long.push(`${t.id} ${k.rows}`); if (k.o.some((y, i) => i && y <= k.o[i - 1])) order.push(t.id); }
-    ok(!low.length, `${at} ${l}: open or not is below the first screen: ${low}`); ok(!long.length, `${l}: a name of more than three lines: ${long}`); ok(!order.length, `${l}: name, open or not, the way there, what it is: not in this order on ${order}`); await p.context().close();
+      const k = await p.evaluate(() => { const q = s => document.querySelector('#page ' + s).getBoundingClientRect(), h = document.querySelector('#page h1'); return { y: q('.state').bottom + scrollY, rows: Math.round(q('h1').height / parseFloat(getComputedStyle(h).lineHeight)), o: ['h1', '.state', '.lead'].map(s => q(s).top), bar: document.querySelector('#do').getBoundingClientRect().top, way: decodeURIComponent(document.querySelector('#do .btn').href) }; });
+      if (!k.way.includes('destination=' + (t.guide ? JSON.parse(fs.readFileSync(`${__dirname}/../../data/${t.id}.json`, 'utf8')).gate : t.ll).join(',')) || k.bar < 560 || k.bar > 580) way.push(t.id); if (k.y > k.bar) low.push(`${t.id} ${Math.round(k.y)}`); if (k.rows > 3) long.push(`${t.id} ${k.rows}`); if (k.o.some((y, i) => i && y <= k.o[i - 1])) order.push(t.id); }
+    ok(!low.length, `${at} ${l}: open or not is below the first screen: ${low}`); ok(!long.length, `${l}: a name of more than three lines: ${long}`); ok(!order.length, `${l}: name, open or not, what it is: not in this order on ${order}`); ok(!way.length, `${l}: the way there is not under the thumb on ${way}`); await p.context().close();
   })));
 
   if (part === 'states') {
