@@ -14,6 +14,9 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | Rule | The page that showed it |
 |---|---|
 | **Threshold, then calm.** The temple-wall stripe stands at the way in (title bar) and at the end (footer). Never between sections. | Short pages carried three stripes |
+| **One thing leads on each screen.** On a temple's page it is the line that says whether it is open. | Short pages gave four facts the same weight, and no hours |
+| **Photos carry the mood, colour carries meaning.** A photo runs to the edge and has no frame, tint or shadow. | Every short page set its photo in a yellow slab |
+| **Turmeric means "the full guide" or "a festival".** Not decoration. | 57 short pages looked as grand as the one full guide |
 | **Two equal scripts.** Tamil is not a translation squeezed into English boxes. Check it first: it is longer and taller. | `#vaitheeswaran` broke its own name in the middle of a word |
 | **Answer first.** What was asked for stands before what we have to tell. | First page on a phone: a map and seven circuits stood above the search box |
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
@@ -70,7 +73,7 @@ One of each. Before adding a look, use one of these.
 | `.tag` | a few words that are not a button |
 | `.more` | a link out, with its icon |
 | `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
-| `.facts` | name above value, side by side |
+| `.facts` | name and value, one to a line |
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
 | `.shot` | a photo with its credit |
 | `.ref` | the number of a source |
@@ -84,8 +87,8 @@ map they draw on, then the list. While something is typed the map steps aside. F
 circuits and map on the right, and the map stays. A circuit's own words sit with its list, below the map: nothing above
 the finger moves when it is chosen.
 
-**Short page.** The turmeric top of a full guide with the photo or the map in it, then the facts, what it belongs to and
-its sources, then the temples nearby.
+**Short page.** Phone: photo, name, one sentence, open or not, the way there, facts, what it belongs to, sources, nearby.
+From 740 px the photo and the facts take the right half. No photo: the map stands in its place.
 
 **Full guide.** The turmeric top with the bronze, then a bar of sections that stays. White and tint take turns.
 

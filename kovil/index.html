@@ -253,13 +253,23 @@ main{min-height:100vh}
 }
 /* A temple's name never breaks inside a word: --w is its longest word in ems. */
 @supports(width:1cqi){.txt,.hero .h{container-type:inline-size}.nm{font-size:min(var(--t7),10.4cqi,100cqi/var(--w))}}
-/* A short entry: the same turmeric top, with the photo or the map beside the words. */
-.hero .shot{margin:0}.hero .shot figcaption{color:inherit}
-.hero .map{height:300px;margin-top:var(--s2);border-radius:var(--r)}
-.hero :is(.map,.wide){grid-column:-2/-1}
+/* A short entry. On a phone: the photo, what it is, is it open, the way there, the facts. From 740 px the photo and the facts take the right half. */
+.place>:not(.view){padding:0 var(--s4)}
+.place .txt{padding-top:var(--s1)}
+.place .also{padding-bottom:var(--s6)}
+.view .shot{margin:0}
+.view img{max-height:max(38vh,230px);border-radius:0;object-fit:cover;object-position:50% 5%}
+.view figcaption{max-width:none;padding:0 var(--s4)}
+.view .map{height:max(36vh,250px)}
 @media(min-width:740px){
- .hero .map{height:440px;margin:0}
- .hero .wide{width:100%;margin:0}
+ .place{display:flow-root}
+ .place>*{float:left;clear:left;width:50%}
+ .place>:is(.view,.fx){float:right;clear:right}
+ .place>:is(.txt,.also){padding-inline:max(var(--s4),50% - 590px + var(--s4)) var(--s5)}
+ .place>.fx,.view figcaption{padding-inline:var(--s5)}
+ .place .txt{padding-top:var(--s3)}
+ .view img{max-height:min(66vh,720px)}
+ .view .map{height:min(60vh,560px)}
  .list.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s6)}
 }
 .secnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -268,10 +278,10 @@ main{min-height:100vh}
 /* sections */
 .sec{padding:var(--s6) 0}
 .sec.tint{background:var(--soft)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--s4) var(--s5);margin:var(--s4) 0 0}
-.facts dt{font-size:var(--t2);font-weight:600;color:var(--mute)}
-.facts dd{margin:0;font-weight:700;line-height:calc(var(--lh) - .1)}
-@media(min-width:740px){.gl .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}}
+.facts{margin:var(--s4) 0 0}
+.facts>div{display:flex;flex-wrap:wrap;gap:0 var(--s4);padding:9px 0 10px;border-top:1px solid var(--line)}
+.facts dt{flex:1 1 7.5rem;padding-top:.1em;font-size:var(--t2);line-height:calc(var(--lh) - .15);color:var(--mute)}
+.facts dd{flex:99 1 13rem;min-width:0;margin:0;font-weight:600;line-height:calc(var(--lh) - .1)}
 .fe{display:block;font-weight:400}
 .fe+.fe{margin-top:6px}
 .gl{display:grid;gap:var(--s4)}
@@ -745,7 +755,7 @@ const factList=t=>`<dl class="facts">
 const partOf=t=>{const C=DATA.circuits.filter(c=>!c.star&&c.st.some(s=>s[0]===t.id));return C.length?`<h2 class="t5 up">${w('part')}</h2>
   <div class="chips">${C.map(c=>{const s=c.st.find(s=>s[0]===t.id);return`<a class="chip go" href="#circuit-${c.id}">${X(c.n)}${s[1]?': '+esc(x([s[1],s[2]])):''}</a>`}).join('')}</div>`:''};
 const readOn=t=>`<p class="up">${t.wiki?`<a class="more" href="${esc(wp(t.wiki))}"${OUT}>${I.read}${w('wiki')}</a>`:''}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.n[L])}"${OUT}>${I.watch}${w('yt')}</a></p>`;
-const srcList=t=>`<h2 class="t5 up">${w('sources')}</h2>
+const srcList=t=>`<h2 class="t3 up">${w('sources')}</h2>
   <ul class="refs nn">${t.src.map(q=>q==='wiki'?[[t.wiki].flat()[0]+', Wikipedia',wp([t.wiki].flat()[0]),'ency']:q).map(q=>`<li><div><a href="${esc(q[1])}"${OUT}>${esc(q[0])}</a><span>${X(TYPE[q[2]])}</span></div></li>`).join('')}</ul>`;
 const linkWith=(t,g)=>{const p=(g.links||[]).flatMap(l=>l.p||[]).find(p=>p[0]===t.id),st=(g.stories||[]).filter(s=>(s.go||[]).includes(t.id)),me=T[g.id];
  return p||st.length?`<h2 class="t5 up">${w('link',X(me.m))}</h2>${p?`<p>${esc(x([p[1],p[2]]))}</p>`:''}
@@ -753,8 +763,9 @@ const linkWith=(t,g)=>{const p=(g.links||[]).flatMap(l=>l.p||[]).find(p=>p[0]===
 function shortPage(t){
  const near=nearest(t),rows=near.map(n=>row(n.o,{km:kms(n.d)})).join('');
  document.title=x(t.n)+' | Kovil Thunai';
- $('#page').innerHTML=`<div class="hero"><div class="wrap">
-  <div class="h">
+ $('#page').innerHTML=`<div class="place">
+  <div class="view">${t.img?shot(t.img,1):'<div class="map" id="pmap"></div>'}</div>
+  <div class="txt">
    <a class="back" href="#home">‹ ${w('back')}</a>
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
@@ -762,15 +773,9 @@ function shortPage(t){
    <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${dayBar(t)}${festNow(t)||''}${hourNotes(t)}${sureOf(t)}</div>
    <div class="btns"><a class="btn" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a><a class="btn line" href="${esc(gmap(t.ll,'transit'))}"${OUT}>${w('transit')}</a>${phone(t)}</div>
   </div>
-  ${t.img?`<div class="pic wide">${shot(t.img,1)}</div>`:'<div class="map" id="pmap"></div>'}
- </div></div>
- <section class="sec"><div class="wrap">
-  ${factList(t)}
-  ${partOf(t)}
-  <div id="tie"></div>
-  ${readOn(t)}
-  ${srcList(t)}
- </div></section>
+  <div class="fx">${factList(t)}</div>
+  <div class="also">${partOf(t)}<div id="tie"></div>${readOn(t)}${srcList(t)}</div>
+ </div>
  <section class="sec tint"><div class="wrap">
   <h2>${w('nearby')}</h2><p class="mute small">${w('straight')}</p>
   ${t.img?`<div class="con"><ul class="list">${rows}</ul><div class="map" id="pmap"></div></div>`:`<ul class="list cols">${rows}</ul>`}
