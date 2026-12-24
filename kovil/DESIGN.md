@@ -80,6 +80,7 @@ One of each. Before adding a look, use one of these.
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
 | `.shot` | a photo with its credit |
 | `.ref` | the number of a source |
+| `.rail` | places in order, on the train line or a trip: the name, then the distance at the end of the line, as in `.row` |
 
 ## Pages
 One breakpoint, **740 px**: below it one column, from it two, so that the smallest tablet held upright gets two.
@@ -108,7 +109,10 @@ Every page has all of these, and `tools/tests/floor.cjs` looks at them.
 
 ## Reach
 - Touch targets are 44 px; links inside a line of text at least 24 px.
-- Text at twice the size: nothing cut off, nothing wider than the screen.
+- Text at twice the size: nothing cut off, nothing wider than the screen, nothing on top of anything else, no word cut in
+  two. What stands beside a name (a distance, a tag, a small picture) goes under it or steps aside when a line holds few
+  words: `flex-wrap` first, `@container` in rem where that is not enough. The stories showed the need: in Tamil, at twice
+  the size, a title stood two letters wide beside its tag.
 - The focus is always seen, and never lost: a new page puts it on the name, "back" on the row that was opened, a closed
   note on the number that opened it.
 - Motion only where it shows something: the path of a circuit, the curtain, the flight of the map. Off when the phone

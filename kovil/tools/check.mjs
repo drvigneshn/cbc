@@ -66,7 +66,7 @@ for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [
 list.events.forEach((e, i) => { day(e.d, e.n[0]); if (e.d2) day(e.d2, e.n[0]); ok(!i || e.d >= list.events[i - 1].d, `events must be in date order: ${e.n[0]}`); ok(list.temples.find(t => t.id === e.t)?.guide, `event ${e.n[0]}: ${e.t} has no full guide to link to`); });
 
 // The look (DESIGN.md): type sizes, corners and breakpoints come from short lists, so that they do not drift apart again
-const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')), SIZES = ['97%', '16px', '24px', 'min(1.375rem,7.4vw - 8px)', 'max(13px,.8125rem)'], CORNERS = ['var(--r)', 'var(--rs)', '50%', '99px', '0'];
+const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')), SIZES = ['97%', '16px', '24px', 'min(1.375rem,7.4vw - 8px)', 'min(1.375rem,7.4vw - 8px,(100cqi - 40px)/9.2)', 'max(13px,.8125rem)'], CORNERS = ['var(--r)', 'var(--rs)', '50%', '99px', '0'];
 // widths: 740 px is where one column becomes two; the others only tune small things
 const WIDTHS = `740 739.98
   1100 1099

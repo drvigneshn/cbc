@@ -13,19 +13,33 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => ok(false, 'page error ' + e.message));
     await p.addInitScript(l => localStorage.setItem('kt-lang', l), o.l || 'en'); if (o.init) await p.addInitScript(o.init); return p;
   };
+  // text that lies on other text or on a control, and words cut in two though a line of their own block could hold them
+  const clash = () => {
+    const R = [], cut = [], over = [], g = document.createRange(), W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const seen = e => { for (let q = e; q !== document.body; q = q.parentElement) { const s = getComputedStyle(q); if (s.visibility === 'hidden' || +s.opacity < .1) return false; } return e.getClientRects().length > 0; };
+    const put = (e, r, k, s) => { const c = e.closest('.scroll')?.getBoundingClientRect(), x = Math.max(r.left, c ? c.left : -9e9), z = Math.min(r.right, c ? c.right : 9e9); if (z - x > 2) R.push({ e, x, z, y: r.top + k, b: r.bottom - k, s }); };
+    for (let t; t = W.nextNode();) { const e = t.parentElement; if (!t.data.trim() || e.closest('svg,script,style,option,.vh,.skip,#src') || !seen(e)) continue;
+      g.selectNodeContents(t); for (const r of g.getClientRects()) put(e, r, r.height * .2, t.data.trim().slice(0, 20));
+      for (const m of t.data.matchAll(/[^\s\u2060–-]{3,}/g)) { g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const Q = [...g.getClientRects()].filter(r => r.width > 1);
+        if (new Set(Q.map(r => Math.round(r.top / 8))).size > 1 && Q.reduce((a, r) => a + r.width, 0) < e.closest('p,li,h1,h2,h3,dd,dt,a,button,td,figcaption,summary,div').getBoundingClientRect().width - 48) cut.push(m[0]); } }
+    for (const e of document.querySelectorAll('button,a.btn,a.chip,select,input')) if (!e.closest('#src,.map,.pic') && seen(e)) put(e, e.getBoundingClientRect(), 0, e.id || e.textContent.trim().slice(0, 20));
+    R.sort((a, c) => a.y - c.y).forEach((a, i) => { for (let j = i + 1; j < R.length && R[j].y < a.b - 2; j++) { const c = R[j], f = a.e.closest('.pick'); if (!a.e.contains(c.e) && !c.e.contains(a.e) && !(f && f === c.e.closest('.pick')) && Math.min(a.z, c.z) - Math.max(a.x, c.x) > 2 && Math.min(a.b, c.b) - c.y > 2) over.push(a.s + ' × ' + c.s); } });
+    return [over, cut];
+  };
   const PAGES = ['', '#thirunallar', '#kudumiyanmalai', '#chidambaram'], ready = u => u ? '#page h1' : '#list .row';
 
   if (part === 'shift') await Promise.all([[390, 844, 'en'], [390, 844, 'ta'], [820, 1180, 'en'], [1440, 900, 'en']].map(async ([w, h, l]) => { for (const u of PAGES) {
     const p = await mk({ w, h, l, slow: 400, init: () => { window.SHIFT = 0; new PerformanceObserver(L => L.getEntries().forEach(e => { if (!e.hadRecentInput) window.SHIFT += e.value; })).observe({ type: 'layout-shift', buffered: true }); } });
     await p.goto(U + u); await p.waitForSelector(ready(u)); await p.waitForTimeout(900); const s = await p.evaluate(() => window.SHIFT); ok(s <= .1, `${u || 'home'} ${w} ${l}: things jump while it loads, ${s.toFixed(3)}`); await p.context().close(); } }));
 
-  if (part === 'text') await Promise.all([[320, 'ta'], [390, 'en'], [390, 'ta'], [820, 'ta']].map(async ([w, l]) => { for (const u of [...PAGES, '#vaitheeswaran']) {
+  if (part === 'text') await Promise.all([[320, 'ta'], [390, 'en'], [390, 'ta'], [820, 'ta']].map(async ([w, l]) => { for (const u of [...PAGES, '#vaitheeswaran', '#tiruvannamalai']) {
     const p = await mk({ w, l }); await p.clock.setFixedTime(new Date('2026-12-26T10:00:00+05:30')); await p.goto(U + u); await p.waitForSelector(ready(u)); const z = () => p.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), a = await z();
     const lv = await p.evaluate(() => [...document.querySelectorAll('h1,h2,h3')].filter(e => e.getClientRects().length).map(e => +e.tagName[1])); ok(lv.filter(x => x === 1).length === 1 && lv.every((x, i) => !i || x <= lv[i - 1] + 1), `${u || 'home'} headings skip a level: ${lv.slice(0, 12)}`);
     await p.addStyleTag({ content: ':root,html[lang=ta]{font-size:200%!important}' }); await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.fonts.ready; }); await p.waitForTimeout(200);
     const wide = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('main *')].filter(e => !e.closest('svg,.scroll,[hidden]') && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map(e => (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 20))]);
     ok(await z() > a * 1.9, `${u || 'home'} text does not grow with the reader's size`); ok(wide[0] <= 0 && !wide[1].length, `${u || 'home'} ${w} ${l}: too wide with double text: ${wide}`);
     const on = await p.evaluate(() => [...document.querySelectorAll('.day .nw b')].filter(e => e.getClientRects().length).map(e => { let q = e.closest('.day'); while (q && !q.previousElementSibling) q = q.parentElement; const a = q.previousElementSibling; return Math.round(e.getBoundingClientRect().top - a.getBoundingClientRect().bottom); })); ok(on.length === (u ? 1 : 0) && on.every(d => d >= 0), `${u} ${w} ${l}: "Now" lies on what stands above it, ${on}`);
+    const [over, cut] = await p.evaluate(clash); ok(!over.length, `${u || 'home'} ${w} ${l}: one thing lies on another with double text: ${over.slice(0, 4)}`); ok(w < 390 || !cut.length, `${u || 'home'} ${w} ${l}: words cut in two with double text: ${cut.slice(0, 6)}`);
     await p.context().close(); } }));
 
   if (part === 'focus') {
@@ -49,8 +63,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.context().close();
   }
 
-  // a temple's name never breaks inside a word, in either language, on a narrow phone, a phone, and the narrowest two columns
-  if (part === 'names') await Promise.all([320, 390, 744, 1024].flatMap(w => ['en', 'ta'].map(async (l, L) => {
+  // a temple's name never breaks inside a word, in either language, on a narrow phone, a phone, and where two and four columns are narrowest
+  if (part === 'names') await Promise.all([320, 390, 744, 1024, 1100].flatMap(w => ['en', 'ta'].map(async (l, L) => {
     const p = await mk({ w, l }); await p.goto(U); await p.waitForSelector('#list .row'); await p.evaluate(() => document.fonts.ready); const bad = [];
     for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, t.n[L]);
       const k = await p.$eval('#page h1', e => { const t = e.firstChild; return [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); }); if (k.length) bad.push(k[0]); }
