@@ -70,7 +70,7 @@ const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')), SIZES
 // widths: 740 px is where one column becomes two; the others only tune small things
 const WIDTHS = `740 739.98
   1100 1099
-  480 389.98 359 860 699`.split(/\s+/);
+  480 389.98 359`.split(/\s+/);
 const each = (re, good, why) => { for (const [, v] of css.matchAll(re)) ok(good(v.trim()), `index.html: ${v.trim()} ${why}`); };
 each(/font-size:([^;}]+)/g, v => /var\(--t[1-7]\)/.test(v) || SIZES.includes(v), 'is not one of the seven type sizes, --t1 to --t7');
 each(/border-radius:([^;}]+)/g, v => CORNERS.includes(v), 'is not one of the corners, --r, --rs or round');

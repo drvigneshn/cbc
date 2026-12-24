@@ -22,6 +22,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
 | **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
+| **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 
 ## Colour
@@ -79,8 +80,8 @@ One of each. Before adding a look, use one of these.
 | `.ref` | the number of a source |
 
 ## Pages
-**740 px** is where the first page and the short pages get their second column, **860 px** where the full guide does.
-(360, 390, 480, 699 and 1100 px only tune small things.)
+One breakpoint, **740 px**: below it one column, from it two, so that the smallest tablet held upright gets two.
+(360, 390, 480 and 1100 px only tune small things.)
 
 **First page.** Phone: the next festival, how many are open, search, where from and which month, the circuits with the
 map they draw on, then the list. While something is typed the map steps aside. From 740 px: words and list on the left,

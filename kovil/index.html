@@ -245,12 +245,14 @@ main{min-height:100vh}
 .dot[aria-pressed=true] i{background:var(--wall);border-color:#fff;transform:scale(1.35);box-shadow:0 0 0 3px var(--wall)}
 .act{min-height:104px}
 .act h3{margin-bottom:2px}
-@media(min-width:860px){
+@media(min-width:740px){
  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
  .hero .h{grid-column:1;grid-row:1;align-self:end}
  .hero .a{grid-column:1;grid-row:2;align-self:start}
  .hero .pic{grid-column:2;grid-row:1/3}
 }
+/* on a tablet the words run longer than the screen: the bronze stays beside them */
+@media(min-width:740px) and (max-width:1099px){.hero .pic{position:sticky;top:var(--s4);align-self:start}}
 /* A temple's name never breaks inside a word: --w is its longest word in ems. */
 @supports(width:1cqi){.txt,.hero .h{container-type:inline-size}.nm{font-size:min(var(--t7),10.4cqi,100cqi/var(--w))}}
 /* A short entry. On a phone: the photo, what it is, is it open, the way there, the facts. From 740 px the photo and the facts take the right half. */
@@ -286,7 +288,7 @@ main{min-height:100vh}
 .fe+.fe{margin-top:6px}
 .gl{display:grid;gap:var(--s4)}
 .gl .facts{margin-top:var(--s1)}
-@media(min-width:860px){.gl{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 var(--s6);align-items:start}}
+@media(min-width:740px){.gl{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 var(--s6);align-items:start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--s5) 36px;margin-top:var(--s4)}
 .grid p{margin:var(--s1) 0}
 .grid.pk{display:block;columns:3 19rem;column-gap:36px}
@@ -343,7 +345,7 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .dark{background:#1b0905;color:#fff3ec}
 .dark .two{display:grid;gap:var(--s4) 44px;grid-template-columns:minmax(0,1fr)}
 .dark .note{color:#dcc8bf}
-@media(min-width:860px){.dark .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+@media(min-width:740px){.dark .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
 .stage{display:block;width:100%;max-width:560px;margin:auto;padding:0;border:0;border-radius:var(--r);background:none;overflow:hidden}
 .stage svg{display:block;width:100%;height:auto}
 .cl,.cr{transform-box:fill-box;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
@@ -356,7 +358,7 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 
 /* the walk and the town, drawn to scale */
 .walk{display:grid;gap:var(--s4) 40px;grid-template-columns:minmax(0,1fr);margin-top:var(--s3)}
-@media(min-width:860px){.walk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+@media(min-width:740px){.walk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
 .plan{display:block;width:100%;height:auto;background:var(--out);border-radius:var(--r)}
 .plan text{font:600 calc(var(--u,1)*14px) "Anek Tamil","Noto Sans Tamil",sans-serif;fill:var(--ink);text-anchor:middle}
 .plan text.lit{fill:var(--ongold);stroke:var(--gold);stroke-width:calc(var(--u,1)*5px);stroke-linejoin:round;paint-order:stroke}
@@ -397,11 +399,13 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .verse a{color:#fff}
 .verse .more svg rect{fill:#fff}.verse .more svg path{fill:var(--wall)}
 @media(max-width:480px){.verse .t{font-size:min(var(--t4),4.75vw);line-height:1.7}}
+/* from 740 px each line of the verse keeps its own line: the longest is 32.7 em */
+@media(min-width:740px){.verse .t{font-size:min(var(--t5),(100vw - 36px)/33.2)}}
 
 /* connected temples */
 .con{display:grid;gap:14px 36px;grid-template-columns:minmax(0,1fr);margin-top:var(--s3)}
 .con .map{order:-1;height:320px;border-radius:var(--r)}
-@media(min-width:860px){.con{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.con .map{height:clamp(420px,70vh,620px);order:0;position:sticky;top:72px}}
+@media(min-width:740px){.con{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.con .map{height:clamp(420px,70vh,620px);order:0;position:sticky;top:72px}}
 
 /* railway lines, trips and distances */
 .rail{--c:4rem;--dot:20px;list-style:none;margin:var(--s3) 0;padding:0}
@@ -423,7 +427,7 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
 .bars div{min-width:max-content;padding:5px 8px;border-radius:var(--rs);background:var(--wall);color:#fff;font-size:var(--t2);font-weight:700;line-height:1.2;white-space:nowrap}
 .trips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
 @media(max-width:1099px){.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:699px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}}
+@media(max-width:739.98px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}}
 .trip{padding:var(--s4) var(--s3) var(--s2);border-radius:var(--r);background:var(--bg)}
 .trip .rail{--c:3.1rem}html[lang=ta] .trip .rail{--c:3.9rem}
 .trip .rail li{gap:34px;min-height:36px;font-size:var(--t2)}
