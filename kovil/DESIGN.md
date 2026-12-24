@@ -24,6 +24,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
 | **One place, one question.** Today says what to do now, the map says where, the list says which. On a phone each has the whole screen. | The first page on a phone held all three: the first temple of the list began at 852 px, below the screen |
 | **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app, and on a temple's page what to do there: the way, a call. | Directions and Call scrolled away with the top of `#srirangam`, and stood near the top, where one hand does not reach |
+| **Read it where you need it.** A full guide has three parts: what helps at home, what helps on the spot, and what is good to read any time. One of them is open. | On a phone `#chidambaram` was 21 screens long, with the plan of the temple on the tenth |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
@@ -107,8 +108,17 @@ the bar at the bottom. From 740 px both stand with the name of the temple.
 **Short page.** Phone: photo, name, open or not, the day, one sentence, facts, what it belongs to, sources, nearby. From
 740 px the photo and the facts take the right half. No photo: the map stands in its place.
 
-**Full guide.** The turmeric top with the bronze, in the same order: name, open or not, what it is. Then a bar of sections
-that stays. White and tint take turns.
+**Full guide.** The picture, then the turmeric with the name, open or not, what it is. Then the three parts, which stay in
+sight:
+- **Before you go:** at a glance, when to go, getting there, trips from here.
+- **At the temple:** the walk, what makes it special, and what belongs to one temple alone: the bronze that is read by
+  touch, the curtain.
+- **Stories:** the verse, legend and history, connected temples, "Is it true?", the sources.
+
+A part opens at its top, or where it was left; pressed again, it goes to its top. "Back" leaves the guide, however many
+parts were opened. The jumps to the sections of a part scroll away on a phone; from 740 px they stand beside the parts, and
+the one in view is marked. White and tint take turns; red, turmeric and black grounds are for the verse, the bronze and the
+curtain only. The bronze of Chidambaram rises behind the name without a frame; other guides show a photo there.
 
 ## States
 Every page has all of these, and `tools/tests/floor.cjs` looks at them.

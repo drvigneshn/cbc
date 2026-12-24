@@ -94,8 +94,8 @@ main{min-height:100vh}
 .btn svg{flex:none;width:18px;height:18px}
 .btn .ic{width:22px;height:22px}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s4) 0}
-/* One chip for every choice and every jump. --chip is its ground: white on a tint, clear in the bar of sections. */
-:root{--chip:var(--soft)}.tint{--chip:var(--bg)}.hero{--chip:#fff8}.secnav{--chip:#0000}
+/* One chip for every choice and every jump. --chip is its ground: white on a tint, clear beside the parts of a guide. */
+:root{--chip:var(--soft)}.tint{--chip:var(--bg)}.gold{--chip:#fff8}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:var(--r);background:var(--chip);color:var(--ink);font-weight:600;line-height:1.25;text-decoration:none;overflow-wrap:anywhere;list-style:none}
 .chip:is([aria-pressed=true],[aria-current=true]){background:var(--wall);color:#fff}
@@ -113,7 +113,7 @@ main{min-height:100vh}
 .ref{position:relative;min-width:26px;height:26px;margin-inline-start:4px;padding:0 6px;border:0;border-radius:var(--rs);background:var(--soft);color:var(--link);font-size:max(13px,.8125rem);font-weight:700;line-height:1;vertical-align:1px}
 .ref::after{content:"";position:absolute;inset:-9px -2px}
 .tint .ref{background:var(--bg)}
-.hero .ref,.dark .ref{background:#fff;color:#0a5d62}
+.gold .ref,.dark .ref{background:#fff;color:#0a5d62}
 .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}
 /* a press is felt */
 .btn,.chip,.lang,.mz button{transition:transform .12s,filter .15s}
@@ -143,8 +143,7 @@ main{min-height:100vh}
 .shot img{display:block;width:100%;height:auto;border-radius:var(--r);background:var(--soft)}
 .shot figcaption,.cap{margin-top:var(--s1);font-size:var(--t1);line-height:1.4;color:var(--mute);max-width:60ch}
 .by a,.refs a,.foot a{padding-block:5px}
-.hero .cap{color:inherit}
-.hero .tall{max-width:380px;margin:0 auto}
+.gold :is(.cap,figcaption){color:inherit}
 .stops .shot{max-width:440px}
 .grid .shot img{aspect-ratio:3/2;object-fit:cover}
 
@@ -274,15 +273,18 @@ main{min-height:100vh}
 @media(min-width:740px){.where h1{display:none}}
 @media(min-width:1100px){.where .chips{flex-wrap:wrap}}
 
-/* the top of a temple's page */
-.hero{position:relative;background:var(--gold);color:var(--ongold)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) 40px;padding-top:var(--s3);padding-bottom:var(--s5)}
-.hero a:not(.btn){color:inherit}
+/* The top of a full guide: the picture, then the words on turmeric; from 740 px side by side. */
+.gold{background:var(--gold);color:var(--ongold)}
+.gold a:not(.btn){color:inherit}
+.gold :is(.txt,.h,.a){--leaf:#14532a;--mute:var(--ongold);--link:var(--ongold);--line:#2a190540;--ink:var(--ongold);--bg:var(--gold)}
+.hero .txt{padding:var(--s1) var(--s4) var(--s4)}
 .hero h1{margin:var(--s1) 0}
+.hero .lead{margin-bottom:0}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #up{flex:1 1 0;min-height:48px;color:#fff;font-size:min(var(--t3),4.8vw);line-height:1.25;text-decoration:none}
 .alt{margin:0 0 var(--s3);font-size:var(--t4);font-weight:600;line-height:1.35}
 .lead{font-size:var(--t4);line-height:calc(var(--lh) - .05)}
+.read .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) 40px}
 .pic{position:relative;width:min(100%,480px);margin:6px auto 0}
 .pic img{display:block;width:100%;height:auto}
 .dot{position:absolute;display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none}
@@ -291,21 +293,19 @@ main{min-height:100vh}
 .act{min-height:104px}
 .act h3{margin-bottom:2px}
 @media(min-width:740px){
- .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
- .hero .h{grid-column:1;grid-row:1;align-self:end}
- .hero .a{grid-column:1;grid-row:2;align-self:start}
- .hero .pic{grid-column:2;grid-row:1/3}
+ .read .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+ .read .h{align-self:end}
+ .read .a{grid-area:2/1;align-self:start}
+ .read .pic{grid-area:1/2/3/3}
 }
-/* on a tablet the words run longer than the screen: the bronze stays beside them */
-@media(min-width:740px) and (max-width:1099px){.hero .pic{position:sticky;top:var(--s4);align-self:start}}
 /* A temple's name never breaks inside a word: --w is its longest word in ems. */
-@supports(width:1cqi){.txt,.hero .h{container-type:inline-size}.nm{font-size:min(var(--t7),10.4cqi,100cqi/var(--w))}}
+@supports(width:1cqi){.txt{container-type:inline-size}.nm{font-size:min(var(--t7),10.4cqi,100cqi/var(--w))}}
 /* A short entry. On a phone: the photo, what it is, is it open, the way there, the facts. From 740 px the photo and the facts take the right half. */
 .place>:not(.view){padding:0 var(--s4)}
 .place .txt{padding-top:var(--s1)}
 .place .also{padding-bottom:var(--s6)}
 .view .shot{margin:0}
-.view img{max-height:38vh;max-height:max(144px,100svh - 30.8rem);border-radius:0;object-fit:cover;object-position:50% var(--y,5%)}
+.view img{display:block;width:100%;height:auto;max-height:38vh;max-height:max(144px,100svh - 30.8rem);border-radius:0;object-fit:cover;object-position:50% var(--y,5%)}
 .view figcaption{max-width:none;padding:0 var(--s4)}
 .view .map{height:36vh;height:clamp(144px,100svh - 30.8rem,75vw)}
 @media(min-width:740px){
@@ -318,9 +318,28 @@ main{min-height:100vh}
  .view img{max-height:min(66vh,720px)}
  .view .map{height:min(60vh,560px)}
  .list.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s6)}
+ .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero .view{grid-area:1/2}
+ .hero .txt{grid-area:1/1;align-self:center;padding:var(--s5) var(--s5) var(--s6) max(var(--s4),100% - 590px + var(--s4))}
+ .hero :is(.view,.shot){display:flex;flex-direction:column}
+ .hero :is(.shot,img,.map){flex:1 1 auto}
+ .hero .view :is(img,.map){height:0;min-height:clamp(340px,48vw,560px);max-height:none}
+ .hero.cut .view img{object-fit:contain;padding:var(--s4) var(--s4) var(--s4) 0}
 }
-.secnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.secnav .scroll{display:flex;gap:var(--s1);max-width:1180px;margin:auto;padding:6px 4px}
+/* The three parts of a guide stay in sight. The jumps inside a part scroll away on a phone, and stand beside the parts from 740 px. */
+.secnav{display:contents}
+.parts{position:sticky;top:0;z-index:5;display:flex;border-bottom:1px solid var(--line);background:var(--bg)}
+.parts a{flex:1 1 auto;display:grid;place-items:center;min-height:56px;padding:4px 8px;color:var(--mute);font-size:min(var(--t3),4.4vw);font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
+.parts [aria-current]{color:var(--red);font-weight:800;box-shadow:inset 0 -3px var(--red)}
+.jump{display:flex;gap:var(--s2);padding:var(--s3) var(--s4)}
+.part>.sec:first-child{padding-top:var(--s5)}
+@media(min-width:740px){
+ .secnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s4);padding-inline:max(4px,50% - 590px + 4px);border-bottom:1px solid var(--line);background:var(--bg)}
+ .parts{flex:none;position:static;border:0}
+ .parts a{padding-inline:14px}
+ .jump{--chip:#0000;flex:0 1 auto;gap:0;min-width:0;margin-inline-start:auto;padding:0}
+ .part>.sec:first-child{padding-top:var(--s6)}
+}
 
 /* sections */
 .sec{padding:var(--s6) 0}
@@ -378,8 +397,6 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .why li>b,.why li>span{display:block;overflow-wrap:anywhere}
 .why li>span{color:var(--mute);font-size:var(--t1)}
 .why a{padding-block:4px}
-.hero :is(.h,.a){--leaf:#14532a;--mute:var(--ongold);--link:var(--ongold);--line:#2a190540;--ink:var(--ongold);--bg:var(--gold)}
-.hero .day{background:#fff6}
 .times{font-weight:600}
 
 /* the festival dates */
@@ -393,9 +410,9 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 
 /* the curtain */
 .dark{background:#1b0905;color:#fff3ec}
-.dark .two{display:grid;gap:var(--s4) 44px;grid-template-columns:minmax(0,1fr)}
+.two{display:grid;gap:var(--s4) 44px;grid-template-columns:minmax(0,1fr)}
 .dark .note{color:#dcc8bf}
-@media(min-width:740px){.dark .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+@media(min-width:740px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
 .stage{display:block;width:100%;max-width:560px;margin:auto;padding:0;border:0;border-radius:var(--r);background:none;overflow:hidden}
 .stage svg{display:block;width:100%;height:auto}
 .cl,.cr{transform-box:fill-box;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
@@ -446,7 +463,7 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .sto img{float:inline-end;width:104px;height:auto;margin:2px 0 8px 16px;border-radius:var(--r)}
 @container (max-width:20rem){.sto img{float:none;display:block;margin:0 0 var(--s2)}}
 .verse{background:var(--wall);color:#fff}
-.verse blockquote{margin:0;padding:40px 0;max-width:900px}
+.verse blockquote{margin:0;max-width:900px}
 .verse .t{font:var(--t5)/1.75 "Tiro Tamil","Noto Serif Tamil",serif;white-space:pre-line;max-width:none}
 .verse a{color:#fff}
 .verse .more svg rect{fill:#fff}.verse .more svg path{fill:var(--wall)}
@@ -606,7 +623,8 @@ const W={
  deity:['Deity','தெய்வம்'],bigf:['Big festival','பெரிய திருவிழா'],district:['District','மாவட்டம்'],station:['Nearest main station','அருகிலுள்ள முக்கிய நிலையம்'],line:['km in a straight line','கி.மீ. நேர்கோட்டில்'],
  part:['Part of','இடம்பெறும் வரிசை'],nearby:['Nearby temples','அருகிலுள்ள கோயில்கள்'],
  link:['Its link with {n}','{n}: தொடர்பு'],wiki:['Read on Wikipedia','விக்கிப்பீடியாவில்'],yt:['Search YouTube','யூடியூபில் தேடுங்கள்'],
- glance:['At a glance','ஒரு பார்வையில்'],when:['When to go','எப்போது செல்லலாம்'],special:['What makes it special','என்ன சிறப்பு'],secret:['Rahasyam','ரகசியம்'],walk:['Walk','வலம்'],stories:['Stories','கதைகள்'],linked:['Connected temples','இணைந்த கோயில்கள்'],trips:['Trips from here','இங்கிருந்து பயணங்கள்'],reach:['Getting there','எப்படிச் செல்வது'],checks:['Is it true?','உண்மையா?'],sources:['Sources','ஆதாரங்கள்'],
+ before:['Before you go','செல்லும் முன்'],at:['At the temple','கோயிலில்'],tales:['Stories','கதைகள்'],
+ glance:['At a glance','ஒரு பார்வையில்'],when:['When to go','எப்போது செல்லலாம்'],special:['What makes it special','என்ன சிறப்பு'],secret:['Rahasyam','ரகசியம்'],walk:['Walk','வலம்'],stories:['Legend and history','மரபும் வரலாறும்'],linked:['Connected temples','இணைந்த கோயில்கள்'],trips:['Trips from here','இங்கிருந்து பயணங்கள்'],reach:['Getting there','எப்படிச் செல்வது'],checks:['Is it true?','உண்மையா?'],sources:['Sources','ஆதாரங்கள்'],
  pujas:['Puja times','பூசை நேரங்கள்'],fests:['Festival dates','திருவிழா தேதிகள்'],legends:['Legends','மரபுக் கதைகள்'],history:['History','வரலாறு'],
  trad:['Tradition','மரபு'],rec:['On record','சான்று உண்டு'],diff:['Accounts differ','கருத்து வேறுபாடு'],
  prev:['Back','முந்தைய'],nxt:['Next stop','அடுத்த இடம்'],again:['Start again','மீண்டும் தொடங்கு'],
@@ -896,9 +914,14 @@ function shortPage(t){
  Promise.allSettled(DATA.temples.filter(q=>q.guide).map(q=>load(q.id))).then(R=>{const b=$('#tie');if(cur!==t.id||!b)return;
   b.innerHTML=R.flatMap(r=>r.value?[linkWith(t,r.value[0])]:[]).join('')})}
 
-/* ---------- the full guide ---------- */
-const SEC=['glance','when','special','secret','walk','stories','linked','trips','reach','checks','sources'];
-const section=(id,h,b,c='')=>`<section class="sec ${c}" id="s-${id}"><div class="wrap"><h2>${h}</h2>${b}</div></section>`;
+/* ---------- the full guide, in three parts ---------- */
+// what each part holds, in this order; a guide may lack those in HAS
+const PARTS={before:['glance','when','reach','trips'],at:['walk','special','acts','secret'],tales:['verse','stories','linked','checks','sources']};
+const HAS={acts:'acts',secret:'rahas',walk:'walk',verse:'verse',stories:'stories',linked:'links',trips:'trips',checks:'checks'};
+// a ground of its own; the others take turns, white and tint
+const GROUND={acts:'gold read',secret:'dark',verse:'verse'};
+const partFor=s=>Object.keys(PARTS).find(k=>k===s||PARTS[k].includes(s))||'before';
+const inPart=k=>PARTS[k].filter(s=>!HAS[s]||GUIDE[HAS[s]]);
 const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${media(f.m)}</div>`).join('')}</div>`;
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
   <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
@@ -909,28 +932,15 @@ const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos
   <ol class="rail">${r.s.map((s,i)=>`<li class="hot"><span class="km">${i?'+'+kms(s[1]):''}</span><span>${Array.isArray(s[0])||s[0]===t.id?`<b>${X(name(s[0]))}</b>`:`<a href="#${s[0]}">${X(name(s[0]))}</a>`}</span></li>`).join('')}</ol>
   <p class="mute small">${w('total',r.km)}</p>
   <a class="more" href="${esc(gmap(G.gate,r.mode,r.s.slice(1,-1).map(s=>pos(s[0])),G.gate.join(',')))}"${OUT}>${I.go}${w('route')}</a></div>`};
-// the parts of a full guide, in the order of SEC
+// the inside of each section
 const PART={
- glance:(t,G)=>section('glance',w('glance'),`<div${G.view?' class="gl"':''}>${shot(G.view)}
-  <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}${officeOf(t)}</dl></div>`),
- when:(t,G,E)=>section('when',w('when'),`<div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
+ glance:(t,G)=>`<h2>${w('glance')}</h2><div${G.view?' class="gl"':''}>${shot(G.view)}
+  <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}${officeOf(t)}</dl></div>`,
+ when:(t,G)=>`<h2>${w('when')}</h2><div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
   <h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
   ${blocks(G.tips)}
-  <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${dates(E)}<p class="mute small">${X(G.festnote)}</p>`),
- special:(t,G)=>section('special',w('special'),blocks(G.special),'tint'),
- secret:(t,G)=>`<section class="sec dark" id="s-secret"><div class="wrap two">
-  <div><h2>${X(G.rahas.t)}</h2><p>${cite(G.rahas.x,G.rahas.r)}</p>
-  <div class="btns"><button class="btn" type="button" id="cu" aria-pressed="false">${X(G.rahas.b)}</button></div><p class="small note">${X(G.rahas.n)}</p></div>
-  <button class="stage" type="button" id="stage" aria-label="${X(G.rahas.b)}">${curtain()}</button></div></section>`,
- walk:(t,G)=>section('walk',X(G.walk.t),`<p>${X(G.walk.x)}</p>
-  <div class="walk"><div id="plan"></div><div><div class="step2"><button class="btn line" type="button" id="wp">${w('prev')}</button><button class="btn" type="button" id="wn">${w('nxt')}</button></div>
-  <ol class="stops" id="stops"></ol>${media(G.walk.m)}</div></div>`),
- stories:(t,G)=>section('stories',w('stories'),`<div class="cols2"><div><h3>${w('legends')}</h3>${G.stories.filter(s=>s.g==='legend').map(story).join('')}</div>
-  <div><h3>${w('history')}</h3>${G.stories.filter(s=>s.g==='history').map(story).join('')}</div></div>`),
- linked:(t,G)=>section('linked',w('linked'),`<div class="chips scroll" id="lc">${G.links.map(l=>`<button class="chip" type="button" data-l="${l.id}">${X(l.n)}</button>`).join('')}</div>
-  <div class="con"><div id="ll" aria-live="polite"></div><div class="map" id="lmap"></div></div>`,'tint'),
- trips:(t,G)=>section('trips',w('trips'),`<div class="trips scroll">${G.trips.map(r=>trip(t,r)).join('')}</div>`,'tint'),
- reach:(t,{reach:R,gate})=>section('reach',w('reach'),`<div class="cols2">
+  <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${dates(coming(t))}<p class="mute small">${X(G.festnote)}</p>`,
+ reach:(t,{reach:R,gate})=>`<h2>${w('reach')}</h2><div class="cols2">
   <div><h3>${w('train')}</h3><p>${cite(R.rail.x,R.rail.r)}</p>
    <div class="scroll"><table><thead><tr>${R.rail.h.map(h=>`<th>${X(h)}</th>`).join('')}</tr></thead><tbody>${R.rail.t.map(r=>`<tr><td>${X(r[1])}<br><span class="mute small">${r[0]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
    <p class="small">${cite(R.rail.n,R.rail.tr)}</p>${media(R.rail.m)}</div>
@@ -939,39 +949,54 @@ const PART={
   <div><h3>${w('bycar')}</h3><p>${cite(R.car.x,R.car.r)}</p>
    <div class="bars">${R.car.d.map(d=>`<a href="${esc(gmap(gate,'driving',[],d[3]))}"${OUT}>${esc(d[L])}</a><div style="width:${(d[2]/Math.max(...R.car.d.map(e=>e[2]))*100).toFixed(1)}%">${w('km',d[2])}</div>`).join('')}</div>
    <h3 class="up">${w('air')}</h3><p>${cite(R.air.x,R.air.r)}</p></div></div>
-  <h3 class="up">${w('gm')}</h3><div class="btns"><a class="btn" href="${esc(gmap(gate))}"${OUT}>${w('car')}</a><a class="btn line" href="${esc(gmap(gate,'transit'))}"${OUT}>${w('transit')}</a><a class="btn line" href="${esc(gmap(gate,'walking'))}"${OUT}>${w('foot')}</a></div>`),
- checks:(t,G)=>section('checks',w('checks'),G.checks.map(c=>`<div class="chk"><div class="v ${c.k}">${X(c.v)}</div><p class="c">${X(c.c)}</p><p>${cite(c.x,c.r)}</p></div>`).join(''),'tint'),
- sources:(t,G)=>{const N=Object.keys(NUM);return section('sources',w('sources'),`<p class="mute">${X(G.srcnote).replace('{n}',N.length)}</p>
+  <h3 class="up">${w('gm')}</h3><div class="btns"><a class="btn" href="${esc(gmap(gate))}"${OUT}>${w('car')}</a><a class="btn line" href="${esc(gmap(gate,'transit'))}"${OUT}>${w('transit')}</a><a class="btn line" href="${esc(gmap(gate,'walking'))}"${OUT}>${w('foot')}</a></div>`,
+ trips:(t,G)=>`<h2>${w('trips')}</h2><div class="trips scroll">${G.trips.map(r=>trip(t,r)).join('')}</div>`,
+ acts:(t,G)=>`<div class="h"><h2>${X(G.acts.t)}</h2><p>${cite(G.acts.x,G.acts.r)}</p></div>
+  <div class="pic"><img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">${G.acts.p.map((p,i)=>`<button class="dot" type="button" data-a="${i}" style="left:${p.at[0]}%;top:${p.at[1]}%" aria-label="${X(p.n)}: ${X(p.a)}"><i></i></button>`).join('')}</div>
+  <div class="a"><div class="chips">${G.acts.p.map((p,i)=>`<button class="chip" type="button" data-a="${i}">${X(p.a)}</button>`).join('')}</div>
+  <div class="act" id="act" aria-live="polite"></div><p class="cap">${cite(G.photo.cap,G.photo.r)}</p></div>`,
+ special:(t,G)=>`<h2>${w('special')}</h2>${blocks(G.special)}`,
+ secret:(t,G)=>`<div class="two"><div><h2>${X(G.rahas.t)}</h2><p>${cite(G.rahas.x,G.rahas.r)}</p>
+  <div class="btns"><button class="btn" type="button" id="cu" aria-pressed="false">${X(G.rahas.b)}</button></div><p class="small note">${X(G.rahas.n)}</p></div>
+  <button class="stage" type="button" id="stage" aria-label="${X(G.rahas.b)}">${curtain()}</button></div>`,
+ walk:(t,G)=>`<h2>${X(G.walk.t)}</h2><p>${X(G.walk.x)}</p>
+  <div class="walk"><div id="plan"></div><div><div class="step2"><button class="btn line" type="button" id="wp">${w('prev')}</button><button class="btn" type="button" id="wn">${w('nxt')}</button></div>
+  <ol class="stops" id="stops"></ol>${media(G.walk.m)}</div></div>`,
+ verse:(t,{verse:v})=>`<blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote>`,
+ stories:(t,G)=>`<h2>${w('stories')}</h2><div class="cols2">${['legend','history'].map(g=>[g,G.stories.filter(s=>s.g===g)]).filter(a=>a[1].length).map(([g,A])=>`<div><h3>${w(g==='legend'?'legends':g)}</h3>${A.map(story).join('')}</div>`).join('')}</div>`,
+ linked:(t,G)=>`<h2>${w('linked')}</h2><div class="chips scroll" id="lc">${G.links.map(l=>`<button class="chip" type="button" data-l="${l.id}">${X(l.n)}</button>`).join('')}</div>
+  <div class="con"><div id="ll" aria-live="polite"></div><div class="map" id="lmap"></div></div>`,
+ checks:(t,G)=>`<h2>${w('checks')}</h2>`+G.checks.map(c=>`<div class="chk"><div class="v ${c.k}">${X(c.v)}</div><p class="c">${X(c.c)}</p><p>${cite(c.x,c.r)}</p></div>`).join(''),
+ sources:(t,G)=>{const N=Object.keys(NUM);return`<h2>${w('sources')}</h2><p class="mute">${X(G.srcnote).replace('{n}',N.length)}</p>
   <details${innerWidth>=740?' open':''}><summary class="chip">${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
-  <h3 class="up">${w('more')}</h3>${media(G.more)}`)}
+  <h3 class="up">${w('more')}</h3>${media(G.more)}`}
 };
-const verse=v=>v?`<div class="verse"><div class="wrap"><blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote></div></div>`:'';
-const bronze=G=>`<div class="pic"><img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">${(G.acts?.p||[]).map((p,i)=>`<button class="dot" type="button" data-a="${i}" style="left:${p.at[0]}%;top:${p.at[1]}%" aria-label="${X(p.n)}: ${X(p.a)}"><i></i></button>`).join('')}</div>`;
-const fiveActs=G=>G.acts?`<h2 class="t5">${X(G.acts.t)}</h2><p>${cite(G.acts.x,G.acts.r)}</p>
-   <div class="chips">${G.acts.p.map((p,i)=>`<button class="chip" type="button" data-a="${i}">${X(p.a)}</button>`).join('')}</div>
-   <div class="act" id="act" aria-live="polite"></div>`:'';
-function fullPage(t){
- const G=GUIDE,has={secret:G.rahas,walk:G.walk,stories:G.stories,linked:G.links,trips:G.trips,checks:G.checks},secs=SEC.filter(s=>!(s in has)||has[s]),E=DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);NUM={};actBar(t,G.gate);
- // the numbers follow the order in which the sources first appear on the page
- [G.photo.r,G.acts?.r,...G.facts.map(f=>f.r),G.pujar,...G.tips.map(f=>f.r),G.festr,...E.map(e=>e.r),...G.special.map(f=>f.r),G.rahas?.r,...(G.walk?.s||[]).map(s=>s.r),...(G.stories||[]).map(s=>s.r),...(G.links||[]).map(l=>l.r),...(G.trips||[]).map(l=>l.r),G.reach.rail.r,G.reach.rail.tr,G.reach.bus.r,G.reach.car.r,G.reach.air.r,...(G.checks||[]).map(c=>c.r)].forEach(number);
- document.title=x(t.n)+' | Kovil Thunai';
- $('#page').innerHTML=`<div class="hero"><div class="wrap">
-  <div class="h">
-   ${backTo()}
-   ${nameOf(t)}
-   <p class="alt">${other(t.n)}</p>
-   <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
-   ${under(t,G.gate)}
-   <p class="lead">${X(G.lead)}</p>
-  </div>
-  ${bronze(G)}
-  <div class="a">${fiveActs(G)}<p class="cap">${cite(G.photo.cap,G.photo.r)}</p></div>
- </div></div>
- <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="scroll">${secs.map(s=>`<a class="chip" href="#${t.id}-${s}" data-s="${s}">${NAV[s]?X(NAV[s]):w(s)}</a>`).join('')}</div></nav>
- ${secs.map(s=>(s==='stories'?verse(G.verse):'')+PART[s](t,G,E)).join('')}`;
- G.acts&&acts();tick();G.rahas&&theCurtain();G.walk&&PLAN&&theWalk();G.links&&theLinks(t);PLAN?.town&&theTown(t);spy(t);edges($('#page'))}
+// what a section needs once it is on the page
+const START={acts,secret:theCurtain,walk:theWalk,linked:theLinks,reach:t=>PLAN?.town&&theTown(t)};
+const coming=t=>DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);
+function fullPage(t,sec){const G=GUIDE,pic=G.acts?`<img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">`:shot(G.photo,1);NUM={};
+ // the numbers follow the order in which the sources first appear, part after part
+ const R=G.reach,r=A=>(A||[]).map(f=>f.r);
+ [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),R.rail.r,R.rail.tr,R.bus.r,R.car.r,R.air.r,...r(G.trips),...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo.r,G.rahas?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
+ document.title=x(t.n)+' | Kovil Thunai';actBar(t,G.gate);
+ $('#page').innerHTML=`<div class="hero gold${G.acts?' cut':''}"><div class="view">${pic}</div>
+  <div class="txt">${backTo()}${nameOf(t)}<p class="alt">${other(t.n)}</p>
+   <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>${under(t,G.gate)}<p class="lead">${X(G.lead)}</p></div></div>
+ <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="parts">${Object.keys(PARTS).map(k=>`<a href="#${t.id}-${k}" data-k="${k}">${w(k)}</a>`).join('')}</div><div class="jump scroll"></div></nav>
+ ${Object.keys(PARTS).map(k=>`<div class="part" data-part="${k}" hidden></div>`).join('')}`;
+ fullPage.y={};$('.parts').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();turn(t,a.dataset.k)}};
+ part(t,partFor(sec));tick()}
+// shows one part, and builds it the first time. The curtain, the walk and the stories stay as they were left.
+function part(t,k){const b=$(`.part[data-part=${k}]`),S=inPart(k),j=$('.jump');fullPage.k=k;$$('.part').forEach(q=>q.hidden=q!==b);
+ $$('.parts a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ j.innerHTML=S.length>2?S.filter(s=>s!=='verse').map(s=>`<a class="chip" href="#${t.id}-${s}" data-s="${s}">${s==='acts'?X(GUIDE.acts.t):NAV[s]?X(NAV[s]):w(s)}</a>`).join(''):'';j.hidden=!j.innerHTML;j.scrollLeft=0;
+ if(!b.firstChild){let n=0;b.innerHTML=S.map(s=>{const g=GROUND[s];n=g?0:n+1;return`<section class="sec ${g||(n%2?'':'tint')}" id="s-${s}"><div class="wrap">${PART[s](t,GUIDE)}</div></section>`}).join('');S.forEach(s=>START[s]?.(t))}
+ spy(b);edges($('#page'))}
+// a part opens at its top, or where it was left; the one you are in, pressed again, goes to its top
+function turn(t,k){const top=scrollY+$('.hero').getBoundingClientRect().bottom,was=fullPage.k;if(k===was)return scrollTo({top:Math.min(scrollY,top),behavior:still.matches?'auto':'smooth'});
+ fullPage.y[was]=scrollY;const y=scrollY;part(t,k);history.replaceState(null,'',`#${t.id}-${k}`);scrollTo(0,y<=top?y:Math.max(top,fullPage.y[k]||0))}
 
-function acts(){const P=GUIDE.acts.p,set=i=>{$$('#page [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===i));$('#act').innerHTML=`<h3>${X(P[i].a)}: ${X(P[i].n)}</h3><p>${X(P[i].x)}</p>`};$('#page .hero').addEventListener('click',e=>{const b=e.target.closest('[data-a]');b&&set(+b.dataset.a)});set(0)}
+function acts(){const P=GUIDE.acts.p,set=i=>{$$('#page [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===i));$('#act').innerHTML=`<h3>${X(P[i].a)}: ${X(P[i].n)}</h3><p>${X(P[i].x)}</p>`};$('#s-acts').onclick=e=>{const b=e.target.closest('[data-a]');b&&set(+b.dataset.a)};set(0)}
 function curtain(){const leaf=(a,b,r)=>`<g transform="translate(${a} ${b}) rotate(${r}) scale(.62)"><ellipse rx="3.800" ry="9" cy="9"/><ellipse rx="3.400" ry="8" transform="rotate(62) translate(0 8)"/><ellipse rx="3.400" ry="8" transform="rotate(-62) translate(0 8)"/></g>`;let v='';
  for(let i=0;i<8;i++){const a=109+i*26,n=12-Math.abs(i-3.500)*1.200|0;v+=`<path d="M${a} 60V${64+n*14}" stroke="#d99a08" stroke-width="1.200"/>`;for(let j=0;j<n;j++)v+=leaf(a,64+j*14,(j%2?1:-1)*24)}
  const fold=(s,c,d)=>Array.from({length:7},(_,i)=>`<rect x="${s+i*15.500}" y="56" width="16" height="206" fill="${i%2?c:d}"/>`).join('');
@@ -1000,7 +1025,8 @@ function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,str=(a,q)=>[].concat
  $('#town').innerHTML=`<svg class="plan" viewBox="${V.join(' ')}" role="img" aria-label="${esc(w('stn'))}, ${esc(w('bst'))}, ${X(t.n)}">${str(R.c,18)}${str(R.b,34)}${str(R.a,48)}${Q.ponds.map(p=>`<path class="tank" style="cursor:auto" d="${p}"/>`).join('')}<path d="${Q.rail}" fill="none" stroke="var(--mute)" stroke-width="22" stroke-dasharray="60 26"/><path fill="var(--wall)" d="${PLAN.floor}"/>${PLAN.tank?`<path fill="var(--sea)" d="${PLAN.tank.d}"/>`:''}<path d="${Q.walk}" fill="none" stroke="var(--link)" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>${Q.lab.filter(l=>l[6]).map(l=>`<circle cx="${l[0]}" cy="${l[1]}" r="38" fill="var(--gold)" stroke="var(--ongold)" stroke-width="12"/>`).join('')}${Q.lab.map(l=>`<text style="text-anchor:${l[3]};font-weight:700;paint-order:stroke;stroke:var(--out);stroke-width:40px" x="${l[0]+l[4]}" y="${l[1]+l[5]}">${nm(l[2])}</text>`).join('')}</svg>`;
  const v=$('#town svg'),ro=new ResizeObserver(()=>v.style.setProperty('--u',V[2]/v.clientWidth||1));ro.observe(v)}
 
-function spy(t){const nav=$('.secnav .scroll'),io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id.slice(2);$$('a',nav).forEach(a=>{const on=a.dataset.s===id;a.toggleAttribute('aria-current',false);if(on){a.setAttribute('aria-current','true');centre(nav,a,true)}})}),{rootMargin:'-20% 0px -70% 0px'});$$('#page .sec').forEach(s=>io.observe(s));spy.io?.disconnect();spy.io=io}
+// from 740 px the jumps stand in the bar that stays: the one for the section in view is marked
+function spy(b){spy.io?.disconnect();const nav=$('.jump'),io=spy.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!wide.matches)return;const id=e.target.id.slice(2);$$('a',nav).forEach(a=>{const on=a.dataset.s===id;a.removeAttribute('aria-current');if(on){a.setAttribute('aria-current','true');centre(nav,a,true)}})}),{rootMargin:'-20% 0px -70% 0px'});$$('.sec',b).forEach(s=>io.observe(s))}
 
 /* ---------- places and pages ---------- */
 // cur is a place of the app or the temple whose page is open; Y is how far down each place was left
@@ -1020,8 +1046,8 @@ async function route(first){
   if(first!==true)requestAnimationFrame(()=>{scrollTo(0,Y[at]||0);c?(wide.matches?$('#circ'):$('.peek'))?.focus({preventScroll:true}):T[was]&&$$(`#places [data-id="${was}"]`).find(e=>e.offsetWidth)?.focus({preventScroll:true})});return}
  if(cur!==id||first==='lang'){const y=scrollY;stage(id);
   if(T[id].guide){let a;$('#page').innerHTML=wait(4);try{a=await load(id)}catch{}if(cur!==id)return;if(!a){$('#page').innerHTML=oops();return}[GUIDE,PLAN]=a}
-  T[id].guide?fullPage(T[id]):shortPage(T[id]);if(first==='lang')return scrollTo(0,y);if(!sec){scrollTo(0,0);if(first!==true)$('h1',$('#page')).focus({preventScroll:true})}}
- if(sec){const s=$('#s-'+CSS.escape(sec));s&&s.scrollIntoView({behavior:still.matches||first===true?'auto':'smooth'})}else if(first!=='lang')scrollTo(0,0)}
+  T[id].guide?fullPage(T[id],sec):shortPage(T[id]);if(first==='lang')return scrollTo(0,y);if(!sec){scrollTo(0,0);if(first!==true)$('h1',$('#page')).focus({preventScroll:true})}}
+ if(sec){if(T[id].guide&&fullPage.k!==partFor(sec))part(T[id],partFor(sec));const s=$('#s-'+CSS.escape(sec));s&&s.scrollIntoView({behavior:still.matches||first===true?'auto':'smooth'})}else if(first!=='lang')scrollTo(0,0)}
 // everything that needs no data: shown at once, so that nothing jumps when the data arrives
 function chrome(){document.documentElement.lang=L?'ta':'en';$('#hT').textContent=w('title');$('#mT').textContent=w('title')+': '+w('map');$('#tT').textContent=fmt(ist().d,{weekday:'long',day:'numeric',month:'long'});$('#nav').setAttribute('aria-label',w('places'));$('#bar').setAttribute('aria-label',w('places'));$('#lQ').textContent=$('#q').placeholder=w('search');$('#lF').textContent=$('#lF2').textContent=w('from');$('#lM').textContent=w('mon');if(!DATA){$('#from').innerHTML=$('#from2').innerHTML=`<option>${w('any')}</option>`;$('#mon').innerHTML=`<option>${w('anym')}</option>`}const b=$('#lang');b.textContent=L?'English':'தமிழ்';b.lang=L?'en':'ta';$('#skip').textContent=w('skip');$('#foot').innerHTML=`<p>${w('free')}</p><p class="small">${w('credit')} <a href="https://www.openstreetmap.org/copyright"${OUT}>openstreetmap.org/copyright</a></p>`}
 

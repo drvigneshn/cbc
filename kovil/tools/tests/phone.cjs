@@ -16,7 +16,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
     ok(names.includes('someone-elses-cache'), 'other caches left alone'); ok(!names.includes('kovil-v0.0.1'), 'own old cache removed'); console.log('caches', names.join(', '));
     await c.setOffline(true);
     await p.goto(U + '#chidambaram'); await p.reload(); await p.waitForSelector('#page h1');
-    ok(await p.evaluate(() => document.querySelector('.pic img').decode().then(() => true).catch(() => false)), 'photo offline');
+    ok(await p.evaluate(() => document.querySelector('.hero img').decode().then(() => true).catch(() => false)), 'photo offline');
     ok(await p.evaluate(() => document.fonts.ready.then(() => document.fonts.check('16px "Anek Tamil"', 'கோயில்'))), 'Tamil font offline');
     await p.evaluate(() => { location.hash = 'madurai'; }); await p.waitForTimeout(400); ok((await p.locator('#page h1').innerText()).includes('Madurai'), 'another temple offline');
     ok(await p.locator('#pmap .pin').count() > 3, 'map offline');

@@ -1,8 +1,8 @@
-// Home, every short entry, the Chidambaram guide in both languages, and readability. Run by tools/test.cjs
+// The list and the map, every short entry, every full guide in both languages, and readability. Run by tools/test.cjs
 const { chromium } = require('playwright');
 const fs = require('fs');
 const U = process.env.KOVIL, D = __dirname + '/../../data/';
-const T = JSON.parse(fs.readFileSync(D + 'temples.json', 'utf8')), G = JSON.parse(fs.readFileSync(D + 'chidambaram.json', 'utf8'));
+const T = JSON.parse(fs.readFileSync(D + 'temples.json', 'utf8'));
 const part = process.argv[2];
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
@@ -114,42 +114,55 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   }
 
   if (part.startsWith('guide')) {
-    const l = part.slice(-2), L = l === 'ta' ? 1 : 0;
-    for (const w of [360, 768, 1280]) {
-      const p = await mk({ w, h: 800, l }); await p.goto(U + '#chidambaram'); await p.waitForSelector('#page h1'); await p.waitForTimeout(300);
-      await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
-      const o = await over(p); ok(!o.length, w + ' overflow ' + o);
-      ok(!/undefined|null|NaN|\[object/.test(await p.locator('#page').innerText()), w + ' blank value');
-      if (w !== 360) { await p.context().close(); continue; }
-      ok(await p.locator('.refs li').count() === Object.keys(G.refs).length, 'every source is listed');
-      const late = new Set(); for (const k of G.links) { await p.click(`#lc [data-l="${k.id}"]`); (await p.$$eval('#ll .ref', e => e.map(x => x.dataset.r))).forEach(r => late.add(r)); }
-      const nums = await p.$$eval('#page .ref', e => [...new Set(e.map(x => x.dataset.r))]); ok(new Set([...nums, ...late]).size === Object.keys(G.refs).length, 'every source is used ' + nums.length);
-      for (const k of nums) { await p.evaluate(k => document.querySelector(`#page .ref[data-r="${k}"]`).click(), k); const t = await p.locator('#src').innerText(); ok(t.includes(G.refs[k][0]) && await p.locator('#src a').getAttribute('href') === G.refs[k][1], 'source ' + k); }
-      await p.click('#src .x'); ok(await p.locator('#src').isHidden(), 'source bar closes');
-      for (let i = 0; i < 5; i++) { await p.click(`.chip[data-a="${i}"]`); ok((await p.locator('#act').innerText()).includes(G.acts.p[i].n[L]), 'act ' + i); }
-      await p.click('.dot[data-a="2"]'); ok((await p.locator('#act').innerText()).includes(G.acts.p[2].n[L]), 'tap the bronze');
-      await p.click('#cu'); ok(await p.locator('#stage.open').count() === 1, 'curtain opens'); await p.click('#stage'); ok(await p.locator('#stage.open').count() === 0, 'curtain closes');
-      for (let i = 0; i < G.walk.s.length; i++) { ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[i].n[L]), 'walk stop ' + i); ok(await p.locator('#plan .on').count() === 1, 'plan highlight ' + i); await p.click('#wn'); }
-      ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), 'walk wraps');
-      await p.click('#plan [data-b="tank"]'); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(s => s.b === 'tank').n[L]), 'tap the tank');
-      for (const k of G.links) { await p.click(`#lc [data-l="${k.id}"]`); await p.waitForTimeout(60); const c = k.c ? T.circuits.find(c => c.id === k.c).st.length - 1 : k.p.length; ok(await p.locator('#ll .row').count() === c, 'connected ' + k.id); ok(await p.locator('#lmap .pin:not(.off)').count() >= c, 'connected pins ' + k.id); }
-      const imgs = await p.$$eval('#page img', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), i.matches('.th') ? i.getAttribute('alt') === '' : i.alt.length > 9]).catch(() => [0]); }))); // a list picture stands beside its name, so its description is empty on purpose
-      imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4], 'image ' + j + ' ' + i));
-      const hr = await p.$$eval('#page a[href]', e => e.map(a => a.getAttribute('href')));
-      const ids = T.temples.map(t => t.id);
-      for (const h of hr) if (h.startsWith('#')) ok(h === '#list' || ids.includes(h.slice(1)) || /^#chidambaram-[a-z]+$/.test(h) || /^#circuit-/.test(h), 'link ' + h); else ok(/^https:\/\//.test(h), 'link ' + h);
-      for (const s of ['glance', 'when', 'special', 'secret', 'walk', 'stories', 'linked', 'trips', 'reach', 'checks', 'sources']) { await p.evaluate(h => { location.hash = h; }, 'chidambaram-' + s); await p.waitForTimeout(60); const y = await p.evaluate(s => document.querySelector('#s-' + s).getBoundingClientRect().top, s); ok((y > -2 && y < 70) || s === 'sources', 'jump to ' + s + ' ' + y); }
-      // language switch keeps the page and the place
-      const y0 = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = false; }); scrollTo(0, 3000); return scrollY; }); await p.click('#lang', { force: true }).catch(() => {}); await p.waitForTimeout(300); ok(await p.getAttribute('html', 'lang') === (L ? 'en' : 'ta') && await p.locator('#page h1').isVisible(), 'language switch stays on the guide');
-      await p.context().close();
-      for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'இப்போது திறந்துள்ளது, நண்பகல் 12 மணி வரை' : 'Open now, until 12 noon'], ['2026-12-28T08:00:00Z', L ? 'இப்போது மூடியுள்ளது, மாலை 5 மணிக்குத் திறக்கும்' : 'Closed now, opens at 5 pm'], ['2026-12-28T12:00:00Z', L ? 'இரவு 10 மணி வரை' : 'Open now, until 10 pm'], ['2026-12-28T17:00:00Z', L ? 'நாளை காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens tomorrow at 6 am'], ['2026-12-27T23:00:00Z', L ? 'இப்போது மூடியுள்ளது, காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens at 6 am'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
-        const q = await mk({ l, at }); await q.goto(U + '#chidambaram'); await q.waitForSelector('.hero .state'); const t = (await q.locator('.hero .hrs').innerText()).replace(/\u00a0/g, ' '); ok(t.includes(want), `${at} -> ${t}`); await q.context().close();
+    // every full guide, all three parts, at three widths. What a guide has comes from its file.
+    const l = part.slice(-2), L = l === 'ta' ? 1 : 0, ids = T.temples.map(t => t.id), Q = T.temples.filter(t => t.guide).flatMap(t => [360, 768, 1280].map(w => [t, w]));
+    const HAS = { walk: 'walk', acts: 'acts', secret: 'rahas', verse: 'verse', stories: 'stories', linked: 'links', trips: 'trips', checks: 'checks' }, PARTS = { before: ['glance', 'when', 'reach', 'trips'], at: ['walk', 'special', 'acts', 'secret'], tales: ['verse', 'stories', 'linked', 'checks', 'sources'] };
+    const one = async (t, w) => {
+      const G = JSON.parse(fs.readFileSync(D + t.id + '.json', 'utf8')), p = await mk({ w, h: 800, l }), tag = `${t.id} ${w}`; await p.goto(U + '#' + t.id); await p.waitForSelector('.parts'); await p.waitForTimeout(200);
+      for (const k in PARTS) {
+        const want = PARTS[k].filter(s => !HAS[s] || G[HAS[s]]); await p.click(`.parts [data-k=${k}]`); await p.waitForTimeout(80); await p.evaluate(() => document.querySelectorAll('.part:not([hidden]) details').forEach(d => { d.open = true; }));
+        ok((await p.$$eval('.part:not([hidden]) .sec', e => e.map(q => q.id.slice(2)))).join() === want.join() && await p.locator('.part:not([hidden])').count() === 1 && await p.getAttribute(`.parts [data-k=${k}]`, 'aria-current') === 'true', `${tag} ${k}: its sections, and only this part`);
+        const j = want.filter(s => s !== 'verse'); ok((await p.$$eval('.jump:not([hidden]) a', e => e.map(a => a.dataset.s))).join() === (want.length > 2 ? j.join() : ''), `${tag} ${k}: its jumps`);
+        ok([`#${t.id}-${k}`, k === 'before' && '#' + t.id].includes(await p.evaluate(() => location.hash)), `${tag} ${k}: its address`); const o = await over(p); ok(!o.length, `${tag} ${k} overflow ${o}`); const v = (await p.locator('#page').innerText()).match(/.{0,30}(undefined|null|NaN|\[object).{0,20}/); ok(!v, `${tag} ${k} blank value ${v}`);
+        const g = await p.$$eval('.part:not([hidden]) .sec', e => e.map(q => getComputedStyle(q).backgroundColor)); ok(g.every((c, i) => !i || c !== g[i - 1]), `${tag} ${k}: two sections in a row on the same ground ${g}`);
       }
+      if (w !== 360) return p.context().close();
+      ok(await p.locator('.refs li').count() === Object.keys(G.refs).length, tag + ' every source is listed');
+      const late = new Set(); for (const k of G.links || []) { await p.click(`#lc [data-l="${k.id}"]`); (await p.$$eval('#ll .ref', e => e.map(x => x.dataset.r))).forEach(r => late.add(r)); }
+      const nums = await p.$$eval('#page .ref', e => [...new Set(e.map(x => x.dataset.r))]); ok(new Set([...nums, ...late]).size === Object.keys(G.refs).length, `${tag} every source is used ${nums.length}`);
+      const first = await p.$$eval('#page .ref', e => { const s = new Set(); return e.map(x => +x.textContent).filter(v => !s.has(v) && s.add(v)); }); ok(late.size || first.every((v, i) => v === i + 1), `${tag} the numbers follow the page: ${first.slice(0, 40)}`);
+      for (const k of nums) { await p.evaluate(k => document.querySelector(`#page .ref[data-r="${k}"]`).click(), k); const q = await p.locator('#src').innerText(); ok(q.includes(G.refs[k][0]) && await p.locator('#src a').getAttribute('href') === G.refs[k][1], `${tag} source ${k}`); }
+      await p.click('#src .x'); ok(await p.locator('#src').isHidden(), tag + ' source bar closes');
+      for (const k of G.links || []) { await p.click(`#lc [data-l="${k.id}"]`); await p.waitForTimeout(60); const c = k.c ? T.circuits.find(c => c.id === k.c).st.filter(s => s[0] !== t.id).length : k.p.length; ok(await p.locator('#ll .row').count() === c, `${tag} connected ${k.id}`); ok(await p.locator('#lmap .pin:not(.off)').count() >= 1, `${tag} connected pins ${k.id}`); }
+      await p.click('.parts [data-k=at]');
+      if (G.acts) { for (let i = 0; i < G.acts.p.length; i++) { await p.click(`.chip[data-a="${i}"]`); ok((await p.locator('#act').innerText()).includes(G.acts.p[i].n[L]), 'act ' + i); } await p.click('.dot[data-a="2"]'); ok((await p.locator('#act').innerText()).includes(G.acts.p[2].n[L]), 'tap the bronze'); }
+      if (G.rahas) { await p.click('#cu'); ok(await p.locator('#stage.open').count() === 1, 'curtain opens'); await p.click('.parts [data-k=before]'); await p.click('.parts [data-k=at]'); ok(await p.locator('#stage.open').count() === 1, 'and stays open while another part is read'); await p.click('#stage'); ok(await p.locator('#stage.open').count() === 0, 'curtain closes'); }
+      if (G.walk) {
+        for (let i = 0; i < G.walk.s.length; i++) { ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[i].n[L]), `${tag} walk stop ${i}`); ok(await p.locator('#plan .on').count() === 1, `${tag} plan highlight ${i}`); await p.click('#wn'); }
+        ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), tag + ' walk wraps'); const s = G.walk.s[2]; await p.click(`#plan [data-b="${s.b}"]`); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(q => q.b === s.b).n[L]), `${tag} tap ${s.b} on the plan`);
+      }
+      const imgs = await p.$$eval('#page img', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), i.matches('.th') ? i.getAttribute('alt') === '' : i.alt.length > 9]).catch(() => [0]); }))); // a list picture stands beside its name, so its description is empty on purpose
+      imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4], `${tag} image ${j} ${i}`));
+      for (const h of await p.$$eval('#page a[href]', e => e.map(a => a.getAttribute('href')))) if (h.startsWith('#')) ok(h === '#list' || ids.includes(h.slice(1)) || new RegExp(`^#${t.id}-[a-z]+$`).test(h) || /^#circuit-/.test(h), `${tag} link ${h}`); else ok(/^(https:\/\/|tel:)/.test(h), `${tag} link ${h}`);
+      for (const s of Object.values(PARTS).flat().filter(s => !HAS[s] || G[HAS[s]])) { await p.evaluate(h => { location.hash = h; }, `${t.id}-${s}`); await p.waitForTimeout(60); const y = await p.evaluate(s => { const e = document.querySelector('#s-' + s), r = e.getBoundingClientRect(); return [r.top, r.height, scrollY + innerHeight >= document.documentElement.scrollHeight - 2]; }, s); ok(y[1] > 0 && (y[0] > -2 && y[0] < 70 || y[2]), `${tag} jump to ${s} ${y}`); }
+      // the language switch keeps the part and the place
+      const y0 = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = false; }); scrollTo(0, 900); return scrollY; }); await p.evaluate(() => document.querySelector('#lang').click()); await p.waitForTimeout(250); ok(await p.getAttribute('html', 'lang') === (L ? 'en' : 'ta') && await p.locator('.part:not([hidden])').getAttribute('data-part') === 'tales' && Math.abs(await p.evaluate(() => scrollY) - y0) < 120, `${tag} the language switch stays on the part and the place: ${await p.locator('.part:not([hidden])').getAttribute('data-part')} ${y0} ${await p.evaluate(() => scrollY)}`);
+      await p.context().close();
+    };
+    await Promise.all([0, 1, 2].map(async () => { while (Q.length) { const [t, w] = Q.shift(); await one(t, w).catch(e => ok(false, `${t.id} ${w} ${e.message.slice(0, 300)}`)); } }));
+    { // a part keeps its place; pressed again it goes to its top; "back" leaves the guide, however many parts were opened
+      const p = await mk({ l }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => { location.hash = 'chidambaram'; }); await p.waitForSelector('.parts'); await p.waitForTimeout(100);
+      const Y = () => p.evaluate(() => Math.round(scrollY)), to = async k => { await p.evaluate(k => document.querySelector(`.parts [data-k=${k}]`).click(), k); await p.waitForTimeout(80); }, down = async y => { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(80); }, top = await p.evaluate(() => Math.round(document.querySelector('.hero').getBoundingClientRect().bottom + scrollY));
+      await down(200); await to('at'); ok(await Y() === 200, 'a part chosen from the top moves nothing'); await down(2500); await to('tales'); ok(Math.abs(await Y() - top) < 3, `a new part opens at its top ${await Y()} ${top}`); await down(top + 600); await to('at'); ok(Math.abs(await Y() - 2500) < 3, `and is found where it was left ${await Y()}`); await to('at'); ok(Math.abs(await Y() - top) < 3, 'pressed again, its top'); const b = await p.evaluate(() => document.querySelector('.parts').getBoundingClientRect().top); ok(Math.abs(b) < 1, 'the parts stay in sight ' + b);
+      await p.goBack(); await p.waitForSelector('#rows .row', { state: 'visible' }); ok(await p.evaluate(() => location.hash) === '#list', 'one step back leaves the guide'); await p.context().close();
+    }
+    for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'இப்போது திறந்துள்ளது, நண்பகல் 12 மணி வரை' : 'Open now, until 12 noon'], ['2026-12-28T08:00:00Z', L ? 'இப்போது மூடியுள்ளது, மாலை 5 மணிக்குத் திறக்கும்' : 'Closed now, opens at 5 pm'], ['2026-12-28T12:00:00Z', L ? 'இரவு 10 மணி வரை' : 'Open now, until 10 pm'], ['2026-12-28T17:00:00Z', L ? 'நாளை காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens tomorrow at 6 am'], ['2026-12-27T23:00:00Z', L ? 'இப்போது மூடியுள்ளது, காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens at 6 am'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
+      const q = await mk({ l, at }); await q.goto(U + '#chidambaram'); await q.waitForSelector('.hero .state'); const t = (await q.locator('.hero .hrs').innerText()).replace(/\u00a0/g, ' '); ok(t.includes(want), `${at} -> ${t}`); await q.context().close();
     }
   }
 
   if (part === 'a11y') {
-    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#chidambaram', '#sirkazhi'].map(u => [dark, l, u])));
+    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#chidambaram', '#chidambaram-at', '#chidambaram-tales', '#thanjavur'].map(u => [dark, l, u])));
     await Promise.all([0, 1, 2, 3, 4].map(async () => { while (J.length) {
       const [dark, l, u] = J.shift(), p = await mk({ dark, l, w: 390 }); await p.goto(U + u); await p.waitForSelector({ '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin' }[u] || '#page h1'); await p.waitForTimeout(300);
       const r = await p.evaluate(() => {

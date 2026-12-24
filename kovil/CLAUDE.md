@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 ## What is where
 | File | Holds |
 |---|---|
-| `index.html` | The app. No temple is written into it. Its addresses: `#today`, `#map`, `#list`, `#circuit-<id>`, `#<temple>`, `#<temple>-<section>`. No element may have one of these as its `id`: the browser would scroll to it |
+| `index.html` | The app. No temple is written into it. Its addresses: `#today`, `#map`, `#list`, `#circuit-<id>`, `#<temple>`, `#<temple>-<part>` and `#<temple>-<section>` (`PARTS`). No element may have one of these as its `id`: the browser would scroll to it |
 | `DESIGN.md` | How it should look and behave, and why |
 | `data/temples.json` | Every temple's short entry with its opening hours, the areas, circuits, start towns and festival dates |
 | `data/<id>.json` | One full guide |
