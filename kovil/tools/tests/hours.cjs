@@ -4,7 +4,7 @@ const fs = require('fs');
 const U = process.env.KOVIL, T = JSON.parse(fs.readFileSync(__dirname + '/../../data/temples.json', 'utf8')), by = T.hours.by;
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
-const plain = s => s.replace(/\u00a0/g, ' ');
+const plain = s => s.replace(/\u00a0/g, ' ').replace(/\u2060/g, '');
 // minute by minute: which sources say open at minute m of a day (0 is Sunday) with the date mm-dd
 const says = ([, , h, v = {}], wd, md, m) => {
   if (v.s && (v.s[0] > v.s[1] ? md >= v.s[0] || md <= v.s[1] : md >= v.s[0] && md <= v.s[1])) h = v.s[2]; else for (const d in v.d || {}) if (d.includes(wd)) h = v.d[d];

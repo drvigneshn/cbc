@@ -26,15 +26,15 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
     await p.goto(U); await p.waitForSelector('#list .row'); const s = await c.newCDPSession(p);
     const k = () => p.evaluate(() => document.querySelector('#map .g').getAttribute('transform').match(/-?[\d.]+/g).map(Number));
     const T = async (type, pts) => { await s.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) }); await p.waitForTimeout(16); };
-    const a = await k();
-    await T('touchStart', [[170, 340], [220, 340]]); for (let i = 1; i <= 8; i++) await T('touchMove', [[170 - i * 9, 340], [220 + i * 9, 340]]); await T('touchEnd', []); await p.waitForTimeout(150);
+    const a = await k(), Y = await p.evaluate(() => { const r = document.querySelector('#map').getBoundingClientRect(); return r.top + r.height / 2; }); // the middle of the map
+    await T('touchStart', [[170, Y], [220, Y]]); for (let i = 1; i <= 8; i++) await T('touchMove', [[170 - i * 9, Y], [220 + i * 9, Y]]); await T('touchEnd', []); await p.waitForTimeout(150);
     const q = await k(); ok(q[2] > a[2] * 2, 'pinch zooms ' + a[2] + ' -> ' + q[2]);
     ok(await p.locator('#map.free').count() === 1, 'map takes over dragging once zoomed');
-    await T('touchStart', [[200, 300]]); for (let i = 1; i <= 8; i++) await T('touchMove', [[200, 300 + i * 10]]); await T('touchEnd', []); await p.waitForTimeout(150);
+    await T('touchStart', [[200, Y - 60]]); for (let i = 1; i <= 8; i++) await T('touchMove', [[200, Y - 60 + i * 10]]); await T('touchEnd', []); await p.waitForTimeout(150);
     const r = await k(); ok(r[1] - q[1] > 50, 'drag moves the zoomed map ' + (r[1] - q[1])); ok(await p.evaluate(() => scrollY) === 0, 'page stays still while dragging the map');
     await p.tap('#map [data-z="0"]'); await p.waitForTimeout(200);
     await p.waitForTimeout(400); const h = await k(); ok(Math.abs(h[2] - a[2]) < .01, 'whole state again ' + h[2]);
-    await T('touchStart', [[200, 480]]); for (let i = 1; i <= 14; i++) { await T('touchMove', [[200, 480 - i * 16]]); await p.waitForTimeout(20); } await T('touchEnd', []); await p.waitForTimeout(500);
+    await T('touchStart', [[200, Y + 120]]); for (let i = 1; i <= 14; i++) { await T('touchMove', [[200, Y + 120 - i * 16]]); await p.waitForTimeout(20); } await T('touchEnd', []); await p.waitForTimeout(500);
     ok(await p.evaluate(() => scrollY) > 80, 'page scrolls over the map at full view ' + await p.evaluate(() => scrollY) + ' ' + JSON.stringify(await k()));
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(700);
     const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#map .lbl')].find(e => e.textContent.includes('Rameswaram')).getBoundingClientRect(); return [t.left - 6, t.top + t.height / 2]; });

@@ -9,7 +9,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 const mini = { id: 'sirkazhi', checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], puja: ['05:00'], pujar: ['b'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
   reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: G.reach.rail.line }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
   stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', 'palani'] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
-const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.id === 'sirkazhi'), { guide: 1, o: { h: [['dm', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
+const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.id === 'sirkazhi'), { guide: 1, o: { h: [['hr', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
 (async () => {
   const b = await chromium.launch();
   const mk = async (o = {}) => {
@@ -26,7 +26,7 @@ const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.i
     for (const w of [360, 1280]) {
       const p = await mk({ two: 1, w }); await p.goto(U); await p.waitForSelector('#list .row');
       ok((await p.$$eval('#list .row:has(.tag)', e => e.map(x => x.dataset.id))).join() === 'chidambaram,sirkazhi', 'the list marks both full guides');
-      await go(p, 'sirkazhi'); await p.waitForSelector('.secnav');
+      await go(p, 'sirkazhi'); await p.waitForSelector('.secnav'); ok((await p.locator('.why summary').innerText()).trim() === 'From one source, an official one', 'one source, and an official one');
       const secs = await p.$$eval('.secnav a', e => e.map(a => a.dataset.s)); ok(secs.join() === 'glance,when,special,stories,reach,sources', 'only the sections it has: ' + secs);
       ok(await p.locator('#s-secret,#s-walk,.verse,#s-linked,#s-trips,#s-checks,#town,.dot,#act').count() === 0, 'nothing of Chidambaram is drawn');
       ok(await p.locator('.refs li').count() === 2, 'its own sources');

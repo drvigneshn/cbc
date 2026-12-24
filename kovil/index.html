@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Kovil Thunai</title>
-<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Chidambaram has a full guide with timings, festival dates, a walk drawn to scale, stories, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
+<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Each temple shows its opening hours, whether it is open now, and the sources for them. Chidambaram has a full guide with festival dates, a walk drawn to scale, stories, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A free Tamil and English guide to the temples of Tamil Nadu: map, circuits, timings, stories, sources and how to get there.">
+<meta name="description" content="A free Tamil and English guide to the temples of Tamil Nadu: map, circuits, opening hours, stories, sources and how to get there.">
 <meta name="theme-color" content="#b02a18">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -49,6 +49,7 @@ a,button,summary,select{-webkit-tap-highlight-color:transparent;touch-action:man
 .mute{color:var(--mute)}
 .small{font-size:var(--t2)}
 .t5{font-size:var(--t5)}
+.t3{font-size:var(--t3)}
 .up{margin-top:var(--s5)}
 .nb{display:inline-flex;flex-wrap:wrap;align-items:baseline;max-width:100%;overflow-wrap:anywhere}
 main{min-height:100vh}
@@ -62,16 +63,22 @@ main{min-height:100vh}
 .top :focus-visible{outline-color:#fff}
 .brand{display:flex;align-items:center;gap:10px;min-height:48px;color:#fff;text-decoration:none}
 .brand svg{width:30px;height:38px;flex:none}
-.brand b{display:block;font-size:min(1.375rem,5.6vw);line-height:1.25;font-weight:800;white-space:nowrap}
+.brand b{display:block;font-size:min(1.375rem,7.4vw - 8px);line-height:1.25;font-weight:800;white-space:nowrap}
 .brand span span{display:block;font-size:min(var(--t1),3.6vw);line-height:1.2}
 .lang{flex:none;min-height:44px;padding:0 var(--s4);border:0;border-radius:var(--r);background:#fff;color:#8f1f10;font-weight:700;white-space:nowrap}
 
 /* buttons, chips, tags */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:6px var(--s4);border-radius:var(--r);border:0;background:var(--wall);color:#fff;font-weight:700;text-decoration:none;line-height:1.25}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0}
-.chip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:var(--r);border:0;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
-.chip[aria-pressed=true],.chip[aria-current=true]{background:var(--wall);color:#fff}
+.btn svg{flex:none;width:18px;height:18px}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s4) 0}
+/* choices, jumps and small words, each in a style of its own */
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 14px;border-radius:var(--r);border:0;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.chip:is([aria-pressed=true],[aria-current=true]){background:var(--wall);color:#fff}
+.tint .chip:not([aria-pressed=true]){background:var(--bg)}
+.chips{display:flex;gap:var(--s2)}
+.sec .chips{margin:0 calc(var(--s4)*-1);padding:var(--s1) var(--s4) var(--s3)}
+@media(min-width:740px){.sec .chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
 .acts{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 .acts button{min-height:44px;border:0;border-radius:var(--r);padding:4px 13px;background:#fff8;color:var(--ongold);font-weight:700}
 .acts button[aria-pressed=true]{background:var(--wall);color:#fff}
@@ -111,7 +118,7 @@ main{min-height:100vh}
 .none{padding:var(--s4) 0 var(--s6)}
 .err{padding:var(--s6) var(--s4)}
 #list .err{padding-inline:0}
-.failed :is(.map,.chips,.find){display:none}
+.failed :is(.map,.chips,.find,.cnt){display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* photos and their credits */
@@ -119,21 +126,23 @@ main{min-height:100vh}
 .shot img{display:block;width:100%;height:auto;border-radius:var(--r);background:var(--soft)}
 .shot figcaption,.cap{margin-top:var(--s1);font-size:var(--t1);line-height:1.4;color:var(--mute);max-width:60ch}
 .by a,.refs a,.foot a{padding-block:5px}
-.hero .shot{margin:0}.hero .shot figcaption,.hero .cap{color:inherit}
+.hero .cap{color:inherit}
 .hero .tall{max-width:380px;margin:0 auto}
 .stops .shot{max-width:440px}
 .grid .shot img{aspect-ratio:3/2;object-fit:cover}
 
 /* a temple in a list */
 .list{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:2px 14px;padding:var(--s3) 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:2px 14px;padding:var(--s3) 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .th{display:grid;place-items:center;width:76px;height:76px;border-radius:var(--r);background:var(--soft);object-fit:cover}
 .th svg{width:30px;height:38px}
 .tint .th{background:var(--bg)}
 .row .th{grid-row:1/4;margin-top:3px}
-.row .n{font-weight:700;line-height:1.3}
-.row .o{grid-column:2/4;font-size:var(--t2);color:var(--mute);line-height:1.4}
-.row .s{grid-column:2/4;font-size:var(--t2);line-height:1.45}
+.row .hd{display:flex;flex-wrap:wrap;gap:0 14px}
+/* --w: the longest word of the name in ems. If it does not fit beside the distance, the distance goes under the name. */
+.row .n{flex:1 1 max(60%,var(--w,0)*1em);font-weight:700;line-height:1.3}
+.row .o{grid-column:2;font-size:var(--t2);color:var(--mute);line-height:1.4}
+.row .s{grid-column:2;font-size:var(--t2);line-height:1.45}
 .row .km{font-weight:700;white-space:nowrap}
 .row .step{font-weight:800;color:var(--red)}
 .row .m{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px}
@@ -142,7 +151,7 @@ main{min-height:100vh}
 .state.st{color:inherit}
 .row:active{background:var(--soft)}
 @media(hover:hover){.row:hover .n{text-decoration:underline;text-underline-offset:3px}}
-@media(max-width:359px){.row{grid-template-columns:56px minmax(0,1fr) auto;gap:2px 12px}.row .th{width:56px;height:56px}}
+@media(max-width:359px){.row{grid-template-columns:56px minmax(0,1fr);gap:2px 12px}.row .th{width:56px;height:56px}}
 
 /* the state map */
 .map{position:relative;height:clamp(300px,47vh,460px);background:var(--sea);overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -186,13 +195,13 @@ main{min-height:100vh}
 .fest .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;align-content:center;min-height:calc(20px + 2*1.0625rem*var(--lh));padding-top:10px;padding-bottom:10px;max-width:none}
 .fest b{font-weight:800}
 .fest u{grid-column:2;grid-row:1/3;text-underline-offset:3px}
-@media(min-width:760px){.fest .wrap{display:flex;align-content:normal;min-height:calc(20px + 1.0625rem*var(--lh))}}
+@media(min-width:740px){.fest .wrap{display:flex;align-content:normal;min-height:calc(20px + 1.0625rem*var(--lh))}}
+/* The map, the circuits, the words, then the list. From 900 px the map stays on the right while the list moves. */
 #home{scroll-margin-top:100vh}
 .home{display:grid;grid-template-columns:minmax(0,1fr)}
 .head{padding:var(--s2) var(--s4) 0}
 .rest{padding:0 var(--s4) var(--s6)}
-.chips{display:flex;gap:var(--s2);padding:var(--s3) var(--s4)}
-.sec .chips{margin:0 calc(var(--s4)*-1);padding:var(--s1) var(--s4) var(--s3)}
+.home .chips{margin:0;padding:var(--s3) var(--s4)}
 .find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:var(--s3) 0}
 .find>:first-child{grid-column:1/-1}
 .find label{display:block;margin-bottom:var(--s1);font-size:var(--t2);font-weight:600}
@@ -206,9 +215,7 @@ main{min-height:100vh}
  .home .map{grid-area:map;position:sticky;top:0;height:100vh}
  .head{grid-area:head;padding:var(--s5) var(--s5) 0}
  .rest{grid-area:rest;padding:0 var(--s5) 60px}
- .home .chips{grid-area:chips;padding:10px var(--s4);border-bottom:1px solid var(--line)}
- .chips,.sec .chips{flex-wrap:wrap;margin-inline:0}
- .sec .chips{padding-inline:0}
+ .home .chips{grid-area:chips;flex-wrap:wrap;padding:10px var(--s4);border-bottom:1px solid var(--line)}
 }
 
 /* the top of a temple's page */
@@ -221,7 +228,6 @@ main{min-height:100vh}
 .lead{font-size:var(--t4);line-height:calc(var(--lh) - .05)}
 .pic{position:relative;width:min(100%,480px);margin:6px auto 0}
 .pic img{display:block;width:100%;height:auto}
-.hero .map{height:300px;margin-top:var(--s2);border-radius:var(--r)}
 .dot{position:absolute;display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none}
 .dot i{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--wall);transition:transform .2s}
 .dot[aria-pressed=true] i{background:var(--wall);border-color:#fff;transform:scale(1.35);box-shadow:0 0 0 3px var(--wall)}
@@ -232,8 +238,16 @@ main{min-height:100vh}
  .hero .h{grid-column:1;grid-row:1;align-self:end}
  .hero .a{grid-column:1;grid-row:2;align-self:start}
  .hero .pic{grid-column:2;grid-row:1/3}
- .hero .map,.hero .wide{grid-column:2;grid-row:1/3;height:440px;margin:0}
- .hero .wide{height:auto;width:100%}
+}
+/* A temple's name never breaks inside a word: --w is its longest word in ems. */
+@supports(width:1cqi){.txt,.hero .h{container-type:inline-size}.nm{font-size:min(var(--t7),10.4cqi,100cqi/var(--w))}}
+/* A short entry: the same turmeric top, with the photo or the map beside the words. */
+.hero .shot{margin:0}.hero .shot figcaption{color:inherit}
+.hero .map{height:300px;margin-top:var(--s2);border-radius:var(--r)}
+.hero :is(.map,.wide){grid-column:-2/-1}
+@media(min-width:740px){
+ .hero .map{height:440px;margin:0}
+ .hero .wide{width:100%;margin:0}
  .list.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s6)}
 }
 .secnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -247,11 +261,12 @@ main{min-height:100vh}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--s4) var(--s5);margin:var(--s4) 0 0}
 .facts dt{font-size:var(--t2);font-weight:600;color:var(--mute)}
 .facts dd{margin:0;font-weight:700;line-height:calc(var(--lh) - .1)}
+@media(min-width:740px){.gl .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}}
 .fe{display:block;font-weight:400}
 .fe+.fe{margin-top:6px}
 .gl{display:grid;gap:var(--s4)}
 .gl .facts{margin-top:var(--s1)}
-@media(min-width:860px){.gl{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 var(--s6);align-items:start}.gl .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}}
+@media(min-width:860px){.gl{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 var(--s6);align-items:start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--s5) 36px;margin-top:var(--s4)}
 .grid p{margin:var(--s1) 0}
 .grid.pk{display:block;columns:3 19rem;column-gap:36px}
@@ -265,27 +280,30 @@ main{min-height:100vh}
 .st.open::before,.st.soon::before{background:var(--leaf);border-color:var(--leaf)}
 .st.may::before{background:linear-gradient(90deg,currentColor 50%,#0000 50%)}
 .state{margin:0;font-size:var(--t5);font-weight:800;line-height:calc(var(--lhh) + .1);text-wrap:balance}
-.inw{margin:var(--s1) 0 0;font-weight:600}
+.inw{margin:var(--s1) 0 0;font-weight:600;overflow-wrap:anywhere}
 .hrs{margin:var(--s4) 0}
 .hrs .note{margin:0 0 var(--s2);font-size:var(--t2)}
 /* the day from 4 am. --p is the place along it: a label slides by the same share of its own width, so it never leaves the bar. */
-.day{position:relative;height:14px;margin:34px 0 calc(var(--s3) + 1.3rem);border-radius:7px;background:var(--soft)}
+.day{position:relative;height:14px;margin:34px 0 calc(var(--s3) + 1.3rem);border-radius:99px;background:var(--soft)}
 .tint .day{background:var(--bg)}
 .day i{position:absolute}
-.day .op{top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));border-radius:7px;background:var(--leaf)}
+.day .op{top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));border-radius:99px;background:var(--leaf)}
 .day .op.some{opacity:.3}
-.day .pd{top:50%;left:var(--p);width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold)}
+.day .pd{top:50%;left:var(--p);margin:-4px 0 0 -4px}
+.pd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--ongold)}
+h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .day .tk{position:absolute;top:calc(100% + 4px);left:var(--p);transform:translateX(calc(var(--p)*-1));font-size:var(--t1);line-height:1.3;color:var(--mute);white-space:nowrap}
-.day .nw{top:-6px;bottom:-6px;left:var(--p);width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.day .nw{top:-6px;bottom:-6px;left:var(--p);width:4px;margin-left:-2px;background:var(--ink);border-radius:99px;box-shadow:0 0 0 2px var(--bg)}
 .day .nw b{position:absolute;bottom:100%;left:50%;transform:translateX(calc(var(--p)*-1));font-size:var(--t1);font-style:normal;line-height:1.4;white-space:nowrap}
 /* where the hours come from */
-.why summary{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--t2);color:var(--link);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.why summary{display:block;width:fit-content;min-height:44px;padding-block:10px;font-size:var(--t2);color:var(--link);text-decoration:underline;text-underline-offset:3px;list-style:none}
 .why summary::-webkit-details-marker{display:none}
-.why summary::after{content:"";flex:none;width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg);transition:transform .2s}
-.why[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+/* the arrow is the ground of the text's own last bit, so it never stands on a line of its own */
+.why summary span{overflow-wrap:anywhere;padding-inline-end:1.15em;background:conic-gradient(from -45deg at 50% 100%,currentColor 90deg,#0000 0) no-repeat right 55%/.7em .35em}
+.why[open] summary span{background-image:conic-gradient(from 135deg at 50% 0,currentColor 90deg,#0000 0)}
 .why ul{list-style:none;margin:0 0 var(--s3);padding:0;font-size:var(--t2)}
 .why li{padding:var(--s2) 0;border-top:1px solid var(--line);line-height:1.45}
-.why li b,.why li span{display:block}
+.why li b,.why li span{display:block;overflow-wrap:anywhere}
 .why li span{color:var(--mute);font-size:var(--t1)}
 .why a{padding-block:4px}
 .hero :is(.h,.a){--leaf:#14532a;--mute:var(--ongold);--link:var(--ongold);--line:#2a190540;--ink:var(--ongold);--bg:var(--gold)}
@@ -386,20 +404,23 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
 .trips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
 @media(max-width:1099px){.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}}
-.trip{padding:var(--s4) 16px var(--s2);border-radius:var(--r);background:var(--bg)}
-.trip .rail{--c:3.4rem}html[lang=ta] .trip .rail{--c:4.5rem}
-.trip .rail li{gap:40px;min-height:36px}
+.trip{padding:var(--s4) var(--s3) var(--s2);border-radius:var(--r);background:var(--bg)}
+.trip .rail{--c:3.1rem}html[lang=ta] .trip .rail{--c:3.9rem}
+.trip .rail li{gap:34px;min-height:36px;font-size:var(--t2)}
 .trip .rail li::before{left:calc(var(--c) + 15px)}.trip .rail li::after{left:calc(var(--c) + 8px)}
-.trip .rail .km{white-space:nowrap}
+.trip .rail .km{white-space:nowrap;font-size:var(--t1)}
+/* on narrow phones the distance stands under the name */
+@media(max-width:389.98px){:is(.rail,.trip .rail,html[lang=ta] .trip .rail,html[lang=ta] .rail){--c:0rem}:is(.rail,.trip .rail) li{grid-template-columns:minmax(0,1fr);gap:0;align-content:center;min-height:48px;padding-left:36px}:is(.rail,.trip .rail) .km{order:2;text-align:start;font-size:var(--t1)}}
 
 /* claims checked, and sources */
 .chk{display:grid;gap:var(--s1) var(--s5);grid-template-columns:minmax(0,1fr);padding:var(--s4) 0;border-top:1px solid var(--line)}
 .chk .v{font-weight:800;font-size:var(--t5);color:var(--red);line-height:1.25}
 .chk .v.mid{color:var(--link)}
 .chk .c{margin:0;font-size:var(--t4);font-weight:700;line-height:1.35}
-@media(min-width:760px){.chk{grid-template-columns:200px minmax(0,1fr)}.chk p{grid-column:2}.chk .v{grid-row:1/3}}
+@media(min-width:740px){.chk{grid-template-columns:200px minmax(0,1fr)}.chk p{grid-column:2}.chk .v{grid-row:1/3}}
 .refs{padding:0;margin:14px 0;list-style:none;columns:2 24rem;column-gap:44px}
 .refs li{break-inside:avoid;display:grid;grid-template-columns:2.1rem minmax(0,1fr);padding:7px 0;font-size:var(--t2);line-height:1.4}
+.refs.nn{margin-top:var(--s1)}
 .refs.nn li{grid-template-columns:minmax(0,1fr)}
 .refs li>b{color:var(--red)}
 .refs span{display:block;color:var(--mute);font-size:var(--t1)}
@@ -475,9 +496,9 @@ const W={
  see:['See dates','தேதிகள்'],
  opnl:['Open now, until {t}','இப்போது திறந்துள்ளது, {t} மணி வரை'],soonl:['Closes soon, at {t}','விரைவில் மூடும், {t} மணிக்கு'],shutl:['Closed now, opens at {t}','இப்போது மூடியுள்ளது, {t} மணிக்குத் திறக்கும்'],farl:['Closed now, opens tomorrow at {t}','இப்போது மூடியுள்ளது, நாளை {t} மணிக்குத் திறக்கும்'],
  opn:['Open until {t}','{t} மணி வரை திறந்திருக்கும்'],soon:['Closes at {t}','{t} மணிக்கு மூடும்'],shut:['Opens at {t}','{t} மணிக்குத் திறக்கும்'],may:['May be closed now','இப்போது மூடியிருக்கலாம்'],ask:['Hours change daily now','இப்போது நேரம் தினமும் மாறும்'],
- now:['Now','இப்போது'],hrs:['Opening hours','திறக்கும் நேரம்'],daily:['Every day','தினமும்'],fromt:['from {t}','{t} முதல்'],
+ now:['Now','இப்போது'],hrs:['Opening hours','திறக்கும் நேரம்'],daily:['Every day','தினமும்'],usual:['In other months','மற்ற மாதங்களில்'],fromt:['from {t}','{t} முதல்'],
  onow:['{n} open now','இப்போது {n} திறந்துள்ளன'],onone:['none open now','இப்போது எதுவும் திறந்திருக்கவில்லை'],noneo:['None of these is open at this hour.','இவற்றில் எதுவும் இந்த நேரத்தில் திறந்திருக்கவில்லை.'],
- one:['From one source, not an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது அல்ல'],same2:['Both sources agree','இரு ஆதாரங்களும் ஒத்துப்போகின்றன'],same:['All {n} sources agree','{n} ஆதாரங்களும் ஒத்துப்போகின்றன'],all2:['The hours both sources give','இரு ஆதாரங்களும் தரும் நேரம்'],alln:['The hours all {n} sources give','{n} ஆதாரங்களும் தரும் நேரம்'],
+ one:['From one source, not an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது அல்ல'],one1:['From one source, an official one','ஒரே ஆதாரம்; அதிகாரப்பூர்வமானது'],same2:['Both sources agree','இரு ஆதாரங்களும் ஒத்துப்போகின்றன'],same:['All {n} sources agree','{n} ஆதாரங்களும் ஒத்துப்போகின்றன'],all2:['The hours both sources give','இரு ஆதாரங்களும் தரும் நேரம்'],alln:['The hours all {n} sources give','{n} ஆதாரங்களும் தரும் நேரம்'],
  off:['{n} official','{n} அதிகாரப்பூர்வம்'],offall:['all official','அனைத்தும் அதிகாரப்பூர்வம்'],offno:['none official','அதிகாரப்பூர்வம் எதுவும் இல்லை'],
  checked:['Checked on {d}.','{d} அன்று சரிபார்த்தது.'],nooff:['No official page was found, so call before a long trip.','அதிகாரப்பூர்வப் பக்கம் கிடைக்கவில்லை; தொலைவிலிருந்து வருவதற்கு முன் அழைத்துக் கேளுங்கள்.'],
  marg:['In Margazhi, until mid-January, several temples open and close earlier.','மார்கழியில், ஜனவரி நடு வரை, சில கோயில்கள் முன்னதாகவே திறந்து முன்னதாகவே மூடும்.'],call:['Call {n}','அழைக்க: {n}'],
@@ -532,7 +553,8 @@ const both=(A,B)=>A.flatMap(p=>B.map(q=>[Math.max(p[0],q[0]),Math.min(p[1],q[1])
 const said=([,,h,v={}],d)=>v.s&&within(d.slice(5),v.s[0],v.s[1])?v.s[2]:Object.entries(v.d||{}).find(([k])=>k.includes(new Date(utc(d)).getUTCDay()))?.[1]||h;
 const hours=(t,d)=>{const H=t.o.h.map(q=>spans(said(q,d)));return{sure:H.reduce(both),some:H.flat().filter(s=>!s[2]),same:H.every(h=>h.join()===H[0].join())}};
 // k: open, soon (closes within 45 minutes), shut, may (only some sources say open), ask (the temple changes its hours from day to day)
-const state=t=>{const{d,m}=ist();if(t.o.vary&&within(d,...t.o.vary))return{k:'ask'};
+const vary=t=>t.o.vary&&within(ist().d,...t.o.vary);
+const state=t=>{const{d,m}=ist();if(vary(t))return{k:'ask'};
  const{sure,some}=hours(t,d),on=s=>m>=s[0]&&m<s[1],o=sure.find(on),nx=sure.find(s=>s[0]>m);
  return o?{k:o[1]-m<=45?'soon':'open',t:o[1]}:some.some(on)?{k:'may'}:{k:'shut',t:(nx||hours(t,new Date(utc(d)+864e5).toISOString().slice(0,10)).sure[0])[0],far:!nx}};
 const isOpen=t=>/open|soon/.test(state(t).k);
@@ -540,16 +562,16 @@ const isOpen=t=>/open|soon/.test(state(t).k);
 const say=(t,long)=>{const s=state(t),k=s.k==='open'?'opn':long&&s.far?'far':s.k;return{k:s.k,x:esc(s.t==null?w(k):w(long?k+'l':k,clock(s.t)))}};
 const mark=t=>{const s=say(t);return`<span class="st ${s.k}" data-now="${t.id}">${s.x}</span>`};
 const stateLine=t=>{const s=say(t,1);return`<p class="state st ${s.k}" data-now="${t.id}" data-long="1">${s.x}</p>`};
-const range=A=>A.map(s=>s[2]?w('fromt',clock(s[0])):clock(s[0])+'\u00a0–\u00a0'+clock(s[1])).join(', ');
-const inWords=t=>`<p class="inw">${w(t.o.h.some(q=>q[3])?'today':'daily')} ${esc(range(hours(t,ist().d).sure))}</p>`;
+const range=A=>A.map(s=>s[2]?w('fromt',clock(s[0])):clock(s[0])+'\u00a0–\u2060\u00a0'+clock(s[1])).join(', ');
+const inWords=t=>`<p class="inw">${w(vary(t)?'usual':t.o.h.some(q=>q[3])?'today':'daily')} ${esc(range(hours(t,ist().d).sure))}</p>`;
 const share=(m,[a,b])=>((m-a)/(b-a)*100).toFixed(2)+'%';
-const dayBar=(t,puja=[])=>{const{sure,some}=hours(t,ist().d),D=[Math.min(240,...some.map(s=>s[0])),Math.max(1350,...some.map(s=>s[1]))],at=m=>share(m,D),op=c=>s=>`<i class="op ${c}" style="--a:${at(s[0])};--b:${at(s[1])}"></i>`;let last=-999;
+const dayBar=(t,puja=[])=>{if(vary(t))return'';const{sure,some}=hours(t,ist().d),D=[Math.min(240,...some.map(s=>s[0])),Math.max(1350,...some.map(s=>s[1]))],at=m=>share(m,D),op=c=>s=>`<i class="op ${c}" style="--a:${at(s[0])};--b:${at(s[1])}"></i>`;let last=-999;
  return`<div class="day" data-day="${D}" aria-hidden="true">${some.map(op('some')).join('')}${sure.map(op('')).join('')}${puja.map(p=>`<i class="pd" style="--p:${at(mins(p))}"></i>`).join('')}<i class="nw"><b>${w('now')}</b></i>
   ${sure.flat().filter(m=>m-last>=130&&(last=m)).map(m=>`<span class="tk" style="--p:${at(m)}">${Math.floor(m/60)%12||12}${m%60?':'+String(m%60).padStart(2,0):''}</span>`).join('')}</div>`};
 const allSaid=([,,h,v={}])=>[range(spans(h)),...Object.entries(v.d||{}).map(([k,h])=>[...k].map(n=>new Intl.DateTimeFormat(L?'ta-IN':'en-IN',{weekday:L?'long':'short',timeZone:'UTC'}).format(Date.UTC(2026,1,1+ +n))).join(', ')+': '+range(spans(h))),...(v.s?[v.s.slice(0,2).map(d=>fmt('2026-'+d,{day:'numeric',month:'short'})).join(' – ')+': '+range(spans(v.s[2]))]:[])];
 // where the hours come from, and how far to trust them: the more sources and the more official, the better
 const sureOf=t=>{const B=DATA.hours.by,H=t.o.h,n=H.length,m=H.filter(q=>q[0]==='own'||B[q[0]][1]==='gov').length,same=hours(t,ist().d).same;
- return`<details class="why"><summary>${n===1?w('one'):w(same?n===2?'same2':'same':n===2?'all2':'alln',n)+(L?' (':', ')+(m===n?w('offall'):m?w('off',m):w('offno'))+(L?')':'')}</summary>
+ return`<details class="why"><summary><span>${n===1?w(m?'one1':'one'):w(same?n===2?'same2':'same':n===2?'all2':'alln',n)+(L?' (':', ')+(m===n?w('offall'):m?w('off',m):w('offno'))+(L?')':'')}</span></summary>
   <ul>${H.map(q=>`<li><a href="${esc(q[1])}"${OUT}>${X(B[q[0]][0])}</a><span>${X(TYPE[B[q[0]][1]])}</span>${allSaid(q).map(h=>`<b>${esc(h)}</b>`).join('')}</li>`).join('')}</ul>
   <p class="note mute">${w('checked',esc(fmt(DATA.hours.checked,{day:'numeric',month:'long',year:'numeric'})))}${m?'':' '+w('nooff')}</p></details>`};
 const festNow=t=>{const d=ist().d;return DATA.events.some(e=>e.t===t.id&&e.big&&d>=e.d&&d<=(e.d2||e.d))&&`<p class="note"><b>${w('festday')}</b></p>`};
@@ -583,15 +605,20 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 /* A full guide is data/<id>.json. "plan":true in it adds data/<id>-plan.json, the scale drawings. */
 const kept={},load=id=>kept[id]??=get(`data/${id}.json`).then(async g=>[g,g.plan?await get(`data/${id}-plan.json`):null]).catch(e=>{delete kept[id];throw e});
 
-/* ---------- the state map ---------- */
 const cv=document.createElement('canvas').getContext('2d');
+const longest=s=>{cv.font='800 100px "Anek Tamil","Noto Sans Tamil",sans-serif';return(Math.max(...s.split(' ').map(q=>cv.measureText(q).width))/98).toFixed(2)};
+const nameOf=t=>`<h1 class="nm" tabindex="-1" style="--w:${longest(x(t.n))}">${X(t.n)}</h1>`;
+document.fonts?.ready.then(()=>$$('.nm').forEach(h=>h.style.setProperty('--w',longest(h.textContent))));
+
+/* ---------- the state map ---------- */
 function stateMap(box,{pick,ids}={}){
  const pt=ll=>[(ll[1]-GEO.lon0)*GEO.sx,(GEO.lat1-ll[0])*GEO.sy];
  box.innerHTML=`<svg role="img" aria-label="${esc(w('mapl'))}"><g class="g"><path class="far" d="${GEO.far}"/><path class="nb" d="${GEO.nb}"/><path class="lk" d="${GEO.lk}"/><path class="tn" d="${GEO.tn}"/><path class="py" d="${GEO.py}"/><path class="di" d="${GEO.dist}"/><path class="rd" d="${GEO.road}"/><path class="rl" d="${GEO.rail}"/>${Object.values(GEO.rivers).map(d=>`<path class="rv" d="${d}"/>`).join('')}</g><g class="se"></g><g class="ln"></g><g class="pn"></g></svg><div class="mz"><button type="button" data-z="1.700" aria-label="${esc(w('zin'))}">+</button><button type="button" data-z=".588" aria-label="${esc(w('zout'))}">−</button><button type="button" data-z="0" aria-label="${esc(w('zall'))}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 9V3h6M13 3h6v6M19 13v6h-6M9 19H3v-6" fill="none" stroke="currentColor" stroke-width="2.600"/></svg></button></div>`;
  const svg=$('svg',box),g=$('.g',svg),ln=$('.ln',svg),pn=$('.pn',svg),sea=$('.se',svg);
  let W0=1,H0=1,k=1,tx=0,ty=0,k0=1,pins=ids||DATA.temples.map(t=>t.id),hot=null,path=[],star=null,steps={},sel=null,raf=0,want=null,back=null;
  const home=()=>fitBox([70,16,872,1192],12);
- function fitBox([a,b,c,d],pad,left=0){const q=Math.min((W0-pad*2-left)/(c-a),(H0-pad*2)/(d-b));return{k:q,tx:(W0+left)/2-q*(a+c)/2,ty:H0/2-q*(b+d)/2+(left?8:0)}}
+ const seen=()=>H0<innerHeight*.8?H0:Math.max(240,Math.min(H0,innerHeight-svg.getBoundingClientRect().top));
+ function fitBox([a,b,c,d],pad,left=0){const H=seen(),q=Math.min((W0-pad*2-left)/(c-a),(H-pad*2)/(d-b));return{k:q,tx:(W0+left)/2-q*(a+c)/2,ty:H/2-q*(b+d)/2+(left?8:0)}}
  function put(v){k=v.k;tx=v.tx;ty=v.ty;draw()}
  function fly(v){cancelAnimationFrame(raf);if(still.matches||document.hidden)return put(v);const s={k,tx,ty},t0=performance.now(),f=t=>{let u=Math.min(1,(t-t0)/520);u=u<.5?4*u**3:1-(-2*u+2)**3/2;const nk=s.k*(v.k/s.k)**u,r=Math.abs(v.k-s.k)<1e-6?u:(nk-s.k)/(v.k-s.k);k=nk;tx=s.tx+(v.tx-s.tx)*r;ty=s.ty+(v.ty-s.ty)*r;draw(u<1);if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
  function fit(list,anim=true){if(!W0||W0<2){want=list;return}let v;if(!list||!list.length)v=home();else{const P=list.map(i=>pt(T[i].ll)),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);let b=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];const m=Math.max(0,(46-(b[2]-b[0]))/2),n=Math.max(0,(46-(b[3]-b[1]))/2);v=fitBox([b[0]-m,b[1]-n,b[2]+m,b[3]+n],Math.min(60,W0*.13),W0<700?40:20)}
@@ -636,7 +663,7 @@ function stateMap(box,{pick,ids}={}){
  $('.mz',box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;z?zoom(z,W0/2,H0/2,true):fly(home())});
  const ro=new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const first=W0<2,rel=k/k0,c=[(W0/2-tx)/k,(H0/2-ty)/k];W0=r.width;H0=r.height;k0=home().k;if(first){want?fit(want,false):put(home())}else{k=k0*rel;tx=W0/2-c[0]*k;ty=H0/2-c[1]*k;draw()}});ro.observe(svg);
  document.fonts&&document.fonts.ready.then(()=>W0>2&&draw());
- return{fit,draw,select(i,focus){sel=i;if(i&&focus){const[a,b]=scr(i);if(a<30||a>W0-30||b<30||b>H0-150){const to={k,tx:tx+W0/2-a,ty:ty+H0*.4-b};back={from:back?back.from:{k,tx,ty},to};fly(to)}}else if(!i&&back){const{from,to}=back;back=null;if(k===to.k&&Math.hypot(tx-to.tx,ty-to.ty)<1)fly(from)}draw()},
+ return{fit,draw,select(i,card){sel=i;if(i&&card){const m=box.getBoundingClientRect(),c=card.getBoundingClientRect(),up=c.top-m.top<40,y0=up?c.bottom-m.top:0,y1=up?seen():c.top-m.top,[a,b]=scr(i);if(a<30||a>W0-30||b<y0+36||b>y1-8){const to={k,tx:tx+W0/2-a,ty:ty+(y0+y1)/2+10-b};back={from:back?back.from:{k,tx,ty},to};fly(to)}}else if(!i&&back){const{from,to}=back;back=null;if(k===to.k&&Math.hypot(tx-to.tx,ty-to.ty)<1)fly(from)}draw()},
   show(o){pins=o.pins||pins;hot=o.hot?new Set(o.hot):null;path=o.path||[];star=o.star||null;steps=o.steps||{};ln.classList.remove('go');draw();if(path.length||star){void svg.getBoundingClientRect();ln.classList.add('go');clearTimeout(ln.t);ln.t=setTimeout(()=>ln.classList.remove('go'),2800)}fit(o.fit,o.anim!==false)}}}
 
 /* ---------- home ---------- */
@@ -647,7 +674,7 @@ const origin=()=>S.from==='me'?S.me:(DATA.start.find(s=>s.n[0]===S.from)||{}).ll
 // a big festival: n name, m the months it falls in, x one more thing about it
 const fes=f=>`<b>${X(f.n)}</b>${f.m?`, ${MON[L][f.m[0]-1]}${f.m[1]?'–'+MON[L][f.m.at(-1)-1]:''}`:''}${f.x?` (${X(f.x)})`:''}`;
 function row(t,{st,km,why}={}){const f=S.mon&&(t.f||[]).filter(f=>f.m?.includes(S.mon)).map(fes).join('<br>'),a=f?`<br>${f}`:'';
- return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="n">${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span><span class="km">${km||''}</span><span class="o">${other(t.n)}</span><span class="s">${why||X(t.s)}${why?'':a}<span class="m">${mark(t)}<span class="mute">${X(DEITY[t.d])} · ${X(t.dist)}</span></span></span></a></li>`}
+ return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="hd"><span class="n"${km?` style="--w:${longest(x(t.n))}"`:''}>${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span>${km?`<span class="km">${km}</span>`:''}</span><span class="o">${other(t.n)}</span><span class="s">${why||X(t.s)}${why?'':a}<span class="m">${mark(t)}<span class="mute">${X(DEITY[t.d])} · ${X(t.dist)}</span></span></span></a></li>`}
 function list(){
  const q=norm($('#q').value),o=origin(),c=DATA.circuits.find(c=>c.id===S.circ);let A=DATA.temples;
  if(c)A=c.st.map(s=>T[s[0]]);
@@ -665,16 +692,16 @@ function list(){
  return A.map(t=>t.id)}
 // how many are shown, and a button for those open at this minute
 const openCount=()=>S.now.filter(isOpen).length;
-function count(){const n=tick.n=openCount();$('#cnt').innerHTML=`<span>${w('count',S.now.length)}</span>${n||S.open?`<button class="chip" type="button" data-do="open" aria-pressed="${!!S.open}">${w('onow',n)}</button>`:`<span class="mute">${w('onone')}</span>`}`}
+function count(){const n=tick.n=openCount();$('#cnt').innerHTML=`<span>${w('count',S.now.length)}</span>${n||S.open?`<button class="chip" type="button" data-do="open" aria-pressed="${!!S.open}">${w('onow',n)}</button>`:S.now.length?`<span class="mute">${w('onone')}</span>`:''}`}
 const wp=t=>`https://${L&&Array.isArray(t)?'ta':'en'}.wikipedia.org/wiki/`+encodeURIComponent(x(t).replace(/ /g,'_')).replace(/%2C/g,',').replace(/%28/g,'(').replace(/%29/g,')');
 function apply(anim=true){const A=list(),c=DATA.circuits.find(c=>c.id===S.circ),q=$('#q').value.trim()||S.mon||S.open;peek(null);
  $$('#chips .chip').forEach(b=>{const on=b.dataset.c===S.circ;b.setAttribute('aria-pressed',on);if(on)centre($('#chips'),b,anim)});
  M.show({pins:DATA.temples.map(t=>t.id),hot:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,path:c&&!q?c.path:[],star:c&&!q?c.star:null,steps:c?Object.fromEntries(c.st.filter(s=>s[1]).map(s=>[s[0],[s[1],s[2]]])):{},fit:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,anim})}
-function peek(i,focus){const old=$('.peek');S.sel=i;if(old){const f=old.contains(document.activeElement);old.remove();f&&!i&&$('#map').focus({preventScroll:true})}M.select(i,focus);if(!i)return;const t=T[i],o=origin(),d=document.createElement('div');d.className='peek';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(t.n));
+function peek(i,focus){const old=$('.peek');S.sel=i;if(old){const f=old.contains(document.activeElement);old.remove();f&&!i&&$('#map').focus({preventScroll:true})}if(!i)return M.select(null);const t=T[i],o=origin(),d=document.createElement('div');d.className='peek';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(t.n));
  d.innerHTML=`<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>${t.img?thumb(t):''}<h3>${X(t.n)}</h3><p>${X(t.s)}${o?` <b>${kms(kmBetween(o,t.ll))}</b>`:''}</p><p>${mark(t)}</p><div class="btns"><a class="btn" href="#${t.id}">${t.guide?w('full'):w('open')}</a><a class="btn line" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a></div>`;
- $('#map').append(d);focus&&d.focus({preventScroll:true})}
+ $('#map').append(d);M.select(i,focus&&d);focus&&d.focus({preventScroll:true})}
 function festival(){const n=ist().d,e=DATA.events.find(e=>gap(n,e.d2||e.d)>=0);const f=$('#fest');if(!e){f.hidden=true;return}
- const td=gap(n,e.d)<=0;f.hidden=false;f.href='#'+e.t+'-when';f.innerHTML=`<div class="wrap"><b>${td?w('today'):w('next')}: ${X(e.n)}</b><span>${X(T[e.t].m)}, ${esc(fmt(e.d,{weekday:'short',day:'numeric',month:'long'}))}${td?'':', '+away(e.d,e.d2)}</span><u>${w('see')}</u></div>`}
+ const td=gap(n,e.d)<=0;f.hidden=false;f.href='#'+e.t+'-when';f.innerHTML=`<div class="wrap"><b>${td?w('today'):w('next')}: ${X(e.n)}</b><span>${X(T[e.t].m)}, ${esc(fmt(e.d,{weekday:gap(n,e.d)<8?'short':undefined,day:'numeric',month:td?'long':'short'}))}${td?'':', '+away(e.d,e.d2)}</span><u>${w('see')}</u></div>`}
 function home(){
  const loc=!framed&&'geolocation'in navigator;
  $('#from').innerHTML=`<option value="">${w('any')}</option>${loc?`<option value="me">${w('me')}</option>`:''}${DATA.start.map(s=>`<option value="${esc(s.n[0])}">${X(s.n)}</option>`).join('')}`;
@@ -687,8 +714,8 @@ function home(){
 let NUM={};
 const number=ks=>(ks||[]).forEach(k=>NUM[k]??=Object.keys(NUM).length+1);
 const ref=k=>`<button class="ref" type="button" data-r="${k}" aria-label="${esc(w('source'))} ${NUM[k]}">${NUM[k]}</button>`,refs=ks=>(ks||[]).map(ref).join('');
-// a text and its source numbers. The first number stays on the line of the last word.
-const cite=(o,ks)=>{const s=x(o),i=s.lastIndexOf(' ')+1;return!ks?.length||s.length-i>16?esc(s)+refs(ks):`${esc(s.slice(0,i))}<span class="nb">${esc(s.slice(i))}${ref(ks[0])}</span>${refs(ks.slice(1))}`};
+// a text and its source numbers, which stay on the line of the last word
+const cite=(o,ks)=>{const s=x(o),i=s.lastIndexOf(' ')+1;return!ks?.length||s.length-i>16?esc(s)+refs(ks):`${esc(s.slice(0,i))}<span class="nb">${esc(s.slice(i))}${refs(ks)}</span>`};
 let asked=null;
 function source(k,from){const s=$('#src');if(!k){if(s.hidden)return;const f=s.contains(document.activeElement)&&asked;s.hidden=true;asked=null;f&&f.focus({preventScroll:true});return}
  const r=GUIDE.refs[k];asked=from;s.setAttribute('aria-label',w('source')+' '+NUM[k]);
@@ -716,7 +743,7 @@ function shortPage(t){
  $('#page').innerHTML=`<div class="hero"><div class="wrap">
   <div class="h">
    <a class="back" href="#home">‹ ${w('back')}</a>
-   <h1 tabindex="-1">${X(t.n)}</h1>
+   ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
    <p class="lead">${X(t.s)}</p>
    <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${dayBar(t)}${festNow(t)||''}${hourNotes(t)}${sureOf(t)}</div>
@@ -724,7 +751,6 @@ function shortPage(t){
   </div>
   ${t.img?`<div class="pic wide">${shot(t.img,1)}</div>`:'<div class="map" id="pmap"></div>'}
  </div></div>
- <div class="wall"></div>
  <section class="sec"><div class="wrap">
   ${factList(t)}
   ${partOf(t)}
@@ -759,7 +785,7 @@ const PART={
  glance:(t,G)=>section('glance',w('glance'),`<div${G.view?' class="gl"':''}>${shot(G.view)}
   <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}</dl></div>`),
  when:(t,G,E)=>section('when',w('when'),`<div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
-  <h3>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
+  <h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
   ${blocks(G.tips)}
   <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${dates(E)}<p class="mute small">${X(G.festnote)}</p>`),
  special:(t,G)=>section('special',w('special'),blocks(G.special),'tint'),
@@ -787,7 +813,7 @@ const PART={
   <h3 class="up">${w('gm')}</h3><div class="btns"><a class="btn" href="${esc(gmap(gate))}"${OUT}>${w('car')}</a><a class="btn line" href="${esc(gmap(gate,'transit'))}"${OUT}>${w('transit')}</a><a class="btn line" href="${esc(gmap(gate,'walking'))}"${OUT}>${w('foot')}</a></div>`),
  checks:(t,G)=>section('checks',w('checks'),G.checks.map(c=>`<div class="chk"><div class="v ${c.k}">${X(c.v)}</div><p class="c">${X(c.c)}</p><p>${cite(c.x,c.r)}</p></div>`).join(''),'tint'),
  sources:(t,G)=>{const N=Object.keys(NUM);return section('sources',w('sources'),`<p class="mute">${X(G.srcnote).replace('{n}',N.length)}</p>
-  <details class="all"${innerWidth>=860?' open':''}><summary>${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
+  <details class="all"${innerWidth>=740?' open':''}><summary>${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
   <h3 class="up">${w('more')}</h3>${media(G.more)}`)}
 };
 const verse=v=>v?`<div class="verse"><div class="wrap"><blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote></div></div>`:'';
@@ -803,7 +829,7 @@ function fullPage(t){
  $('#page').innerHTML=`<div class="hero"><div class="wrap">
   <div class="h">
    <a class="back" href="#home">‹ ${w('back')}</a>
-   <h1 tabindex="-1">${X(t.n)}</h1>
+   ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
    <p class="lead">${X(G.lead)}</p>
    <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>

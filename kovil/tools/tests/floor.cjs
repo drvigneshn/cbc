@@ -48,6 +48,17 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.context().close();
   }
 
+  // a temple's name never breaks inside a word, in either language, on a narrow phone, a phone, and the narrowest two columns
+  if (part === 'names') await Promise.all([320, 390, 744, 1024].flatMap(w => ['en', 'ta'].map(async (l, L) => {
+    const p = await mk({ w, l }); await p.goto(U); await p.waitForSelector('#list .row'); await p.evaluate(() => document.fonts.ready); const bad = [];
+    for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent === x, t.n[L]);
+      const k = await p.$eval('#page h1', e => { const t = e.firstChild; return [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); }); if (k.length) bad.push(k[0]); }
+    // the names in lists, in trips and along the railway
+    for (const u of ['home', 'melakadambur', 'chidambaram']) { await p.evaluate(h => { location.hash = h; }, u); await p.waitForSelector(u === 'home' ? '#home:not([hidden]) .row' : u === 'chidambaram' ? '#town svg' : '#page .con .row'); if (u === 'home') await p.selectOption('#from', 'Chennai'); await p.waitForTimeout(120);
+      bad.push(...await p.evaluate(() => [...document.querySelectorAll('.row .n,.rail a,.rail b,.rail .me')].filter(e => e.getClientRects().length).flatMap(e => [...e.childNodes].filter(t => t.nodeType === 3).flatMap(t => [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]))))); }
+    ok(!bad.length, `${w} ${l}: broken names ${bad.slice(0, 4)}`); await p.context().close();
+  })));
+
   if (part === 'states') {
     let p = await mk({ slow: 1200 }); await p.goto(U, { waitUntil: 'commit' }); await p.waitForSelector('#list .skr'); ok(await p.locator('.skr').count() > 2 && await p.locator('#hT').innerText() === 'Temples of Tamil Nadu' && (await p.locator('#home [role=status]').innerText()).includes('Loading'), 'home while loading'); await p.context().close();
     p = await mk({ slow: 1200 }); await p.goto(U + '#chidambaram', { waitUntil: 'commit' }); await p.waitForSelector('#page .skr'); ok(await p.locator('#page .skr').count() > 2 && await p.isHidden('#home'), 'a temple page while loading'); await p.context().close();
