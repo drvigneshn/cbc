@@ -16,6 +16,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Threshold, then calm.** The temple-wall stripe stands at the way in (title bar) and at the end (footer). Never between sections. | Short pages carried three stripes |
 | **Two equal scripts.** Tamil is not a translation squeezed into English boxes. Check it first: it is longer and taller. | `#vaitheeswaran` broke its own name in the middle of a word |
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
+| **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 
@@ -64,11 +65,8 @@ One of each. Before adding a look, use one of these.
 | Part | Use |
 |---|---|
 | `.btn` | what to do next. One filled button on a screen, the others `.line` |
-| `.chip` | a circuit or a group of temples to choose |
-| `.acts button` | one of the five acts |
-| `.go a` | a jump to another temple or circuit |
-| `.all summary` | opens the list of all sources |
-| `.tag`, `.pill` | a few words that are not a button |
+| `.chip` | a choice (`aria-pressed`) or a jump. Its ground comes from `--chip`, so it sits right on white, tint or turmeric |
+| `.tag` | a few words that are not a button |
 | `.more` | a link out, with its icon |
 | `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
 | `.facts` | name above value, side by side |

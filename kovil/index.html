@@ -72,25 +72,20 @@ main{min-height:100vh}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn svg{flex:none;width:18px;height:18px}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s4) 0}
-/* choices, jumps and small words, each in a style of its own */
-.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 14px;border-radius:var(--r);border:0;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+/* One chip for every choice and every jump. --chip is its ground: white on a tint, clear in the bar of sections. */
+:root{--chip:var(--soft)}.tint{--chip:var(--bg)}.hero{--chip:#fff8}.secnav{--chip:#0000}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:var(--r);background:var(--chip);color:var(--ink);font-weight:600;line-height:1.25;text-decoration:none;overflow-wrap:anywhere;list-style:none}
 .chip:is([aria-pressed=true],[aria-current=true]){background:var(--wall);color:#fff}
-.tint .chip:not([aria-pressed=true]){background:var(--bg)}
-.chips{display:flex;gap:var(--s2)}
-.sec .chips{margin:0 calc(var(--s4)*-1);padding:var(--s1) var(--s4) var(--s3)}
-@media(min-width:740px){.sec .chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
-.acts{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
-.acts button{min-height:44px;border:0;border-radius:var(--r);padding:4px 13px;background:#fff8;color:var(--ongold);font-weight:700}
-.acts button[aria-pressed=true]{background:var(--wall);color:#fff}
-.go{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
-.go a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 12px;border-radius:var(--r);background:var(--soft);font-weight:700;text-decoration:none;line-height:1.25}
-.tint .go a{background:var(--bg)}
-.go svg{width:15px;height:19px;flex:none}
-.all summary{display:inline-flex;align-items:center;min-height:48px;padding:4px 16px;border-radius:var(--r);background:var(--soft);font-weight:700;list-style:none}
-.all summary::-webkit-details-marker{display:none}
-.tag,.pill{display:inline-block;padding:2px 8px;border-radius:var(--rs);background:var(--gold);color:var(--ongold);font-size:var(--t1);font-weight:700;line-height:1.3;vertical-align:2px}
-.pill{margin-inline-start:2px}
-.more,.btn,.go a,.all summary{max-width:100%;overflow-wrap:anywhere}
+.chip.go{color:var(--link);font-weight:700}
+.chip svg{flex:none;width:15px;height:19px}
+.chip::-webkit-details-marker{display:none}
+/* a row of chips that runs past the edge of a phone */
+.chips.scroll{flex-wrap:nowrap;margin-inline:calc(var(--s4)*-1);padding:var(--s1) var(--s4)}
+.scroll>.chip{max-width:none;white-space:nowrap}
+@media(min-width:740px){.sec .chips.scroll{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
+.tag{display:inline-block;margin-inline-start:2px;padding:2px 8px;border-radius:var(--rs);background:var(--gold);color:var(--ongold);font-size:var(--t1);font-weight:700;line-height:1.3;vertical-align:2px}
+.more,.btn{max-width:100%;overflow-wrap:anywhere}
 .more{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-inline-end:var(--s4);font-weight:700;line-height:1.3}
 .more svg{width:22px;height:22px;flex:none}
 .ref{position:relative;min-width:26px;height:26px;margin-inline-start:4px;padding:0 6px;border:0;border-radius:var(--rs);background:var(--soft);color:var(--link);font-size:max(13px,.8125rem);font-weight:700;line-height:1;vertical-align:1px}
@@ -99,9 +94,9 @@ main{min-height:100vh}
 .hero .ref,.dark .ref{background:#fff;color:#0a5d62}
 .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}
 /* a press is felt */
-.btn,.chip,.go a,.acts button,.all summary,.lang,.mz button{transition:transform .12s,filter .15s}
-:is(.btn,.chip,.go a,.acts button,.all summary,.lang,.mz button,.ref):active{transform:scale(.96)}
-@media(hover:hover){:is(.btn:not(.line),.chip,.go a,.acts button,.all summary,.lang):hover{filter:brightness(.94)}}
+.btn,.chip,.lang,.mz button{transition:transform .12s,filter .15s}
+:is(.btn,.chip,.lang,.mz button,.ref):active{transform:scale(.96)}
+@media(hover:hover){:is(.btn:not(.line),.chip,.lang):hover{filter:brightness(.94)}}
 
 /* a control that cannot be used now, and rows of buttons that go on past the edge */
 [aria-disabled=true]{opacity:.45;cursor:default}
@@ -251,9 +246,7 @@ main{min-height:100vh}
  .list.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s6)}
 }
 .secnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.secnav div{display:flex;gap:var(--s1);padding:6px 12px;max-width:1180px;margin:auto}
-.secnav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
-.secnav a[aria-current=true]{background:var(--wall);color:#fff}
+.secnav .scroll{display:flex;gap:var(--s1);max-width:1180px;margin:auto;padding:6px 4px}
 
 /* sections */
 .sec{padding:var(--s6) 0}
@@ -730,13 +723,13 @@ const factList=t=>`<dl class="facts">
   <div><dt>${w('station')}</dt><dd>${esc(t.stn[L])} (${t.stn[2]}), ${t.stn[3]} ${w('line')}</dd></div>
  </dl>`;
 const partOf=t=>{const C=DATA.circuits.filter(c=>!c.star&&c.st.some(s=>s[0]===t.id));return C.length?`<h2 class="t5 up">${w('part')}</h2>
-  <div class="go">${C.map(c=>{const s=c.st.find(s=>s[0]===t.id);return`<a href="#circuit-${c.id}">${X(c.n)}${s[1]?': '+esc(x([s[1],s[2]])):''}</a>`}).join('')}</div>`:''};
+  <div class="chips">${C.map(c=>{const s=c.st.find(s=>s[0]===t.id);return`<a class="chip go" href="#circuit-${c.id}">${X(c.n)}${s[1]?': '+esc(x([s[1],s[2]])):''}</a>`}).join('')}</div>`:''};
 const readOn=t=>`<p class="up">${t.wiki?`<a class="more" href="${esc(wp(t.wiki))}"${OUT}>${I.read}${w('wiki')}</a>`:''}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.n[L])}"${OUT}>${I.watch}${w('yt')}</a></p>`;
 const srcList=t=>`<h2 class="t5 up">${w('sources')}</h2>
   <ul class="refs nn">${t.src.map(q=>q==='wiki'?[[t.wiki].flat()[0]+', Wikipedia',wp([t.wiki].flat()[0]),'ency']:q).map(q=>`<li><div><a href="${esc(q[1])}"${OUT}>${esc(q[0])}</a><span>${X(TYPE[q[2]])}</span></div></li>`).join('')}</ul>`;
 const linkWith=(t,g)=>{const p=(g.links||[]).flatMap(l=>l.p||[]).find(p=>p[0]===t.id),st=(g.stories||[]).filter(s=>(s.go||[]).includes(t.id)),me=T[g.id];
  return p||st.length?`<h2 class="t5 up">${w('link',X(me.m))}</h2>${p?`<p>${esc(x([p[1],p[2]]))}</p>`:''}
-  <div class="go">${st.map(s=>`<a href="#${g.id}-stories">${gop()}${X(s.t)}</a>`).join('')||`<a href="#${g.id}">${gop()}${X(me.n)}</a>`}</div>`:''};
+  <div class="chips">${st.map(s=>`<a class="chip go" href="#${g.id}-stories">${gop()}${X(s.t)}</a>`).join('')||`<a class="chip go" href="#${g.id}">${gop()}${X(me.n)}</a>`}</div>`:''};
 function shortPage(t){
  const near=nearest(t),rows=near.map(n=>row(n.o,{km:kms(n.d)})).join('');
  document.title=x(t.n)+' | Kovil Thunai';
@@ -772,10 +765,10 @@ const SEC=['glance','when','special','secret','walk','stories','linked','trips',
 const section=(id,h,b,c='')=>`<section class="sec ${c}" id="s-${id}"><div class="wrap"><h2>${h}</h2>${b}</div></section>`;
 const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${media(f.m)}</div>`).join('')}</div>`;
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}"><time datetime="${e.d}"><b>${+e.d.slice(8)}${e.d2?'/'+ +e.d2.slice(8):''}</b>${MON[L][+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</time>
-  <div><h3>${X(e.n)} <span class="pill">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
+  <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
 const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span>${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
   <div class="in">${s.img?`<img src="${esc(s.img.src)}" width="${s.img.w}" height="${s.img.h}" alt="${X(s.img.alt)}" loading="lazy">`:''}<p>${cite(s.x,s.r)}</p>${s.img?`<p class="cap">${X(s.img.cap)} ${credit(s.img)}</p>`:''}${media(s.m)}
-  ${s.go.length?`<div class="go">${s.go.map(i=>`<a href="#${i}">${gop()}${X(T[i].m)}</a>`).join('')}</div>`:''}</div></details>`;
+  ${s.go.length?`<div class="chips">${s.go.map(i=>`<a class="chip go" href="#${i}">${gop()}${X(T[i].m)}</a>`).join('')}</div>`:''}</div></details>`;
 const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos=s=>Array.isArray(s)?[s[2],s[3]]:T[s].ll;return`<div class="trip"><h3>${X(r.n)}</h3><p>${cite(r.x,r.r)}</p>
   <ol class="rail">${r.s.map((s,i)=>`<li class="hot"><span class="km">${i?'+'+kms(s[1]):''}</span><span>${Array.isArray(s[0])||s[0]===t.id?`<b>${X(name(s[0]))}</b>`:`<a href="#${s[0]}">${X(name(s[0]))}</a>`}</span></li>`).join('')}</ol>
   <p class="mute small">${w('total',r.km)}</p>
@@ -813,13 +806,13 @@ const PART={
   <h3 class="up">${w('gm')}</h3><div class="btns"><a class="btn" href="${esc(gmap(gate))}"${OUT}>${w('car')}</a><a class="btn line" href="${esc(gmap(gate,'transit'))}"${OUT}>${w('transit')}</a><a class="btn line" href="${esc(gmap(gate,'walking'))}"${OUT}>${w('foot')}</a></div>`),
  checks:(t,G)=>section('checks',w('checks'),G.checks.map(c=>`<div class="chk"><div class="v ${c.k}">${X(c.v)}</div><p class="c">${X(c.c)}</p><p>${cite(c.x,c.r)}</p></div>`).join(''),'tint'),
  sources:(t,G)=>{const N=Object.keys(NUM);return section('sources',w('sources'),`<p class="mute">${X(G.srcnote).replace('{n}',N.length)}</p>
-  <details class="all"${innerWidth>=740?' open':''}><summary>${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
+  <details${innerWidth>=740?' open':''}><summary class="chip">${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
   <h3 class="up">${w('more')}</h3>${media(G.more)}`)}
 };
 const verse=v=>v?`<div class="verse"><div class="wrap"><blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote></div></div>`:'';
 const bronze=G=>`<div class="pic"><img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">${(G.acts?.p||[]).map((p,i)=>`<button class="dot" type="button" data-a="${i}" style="left:${p.at[0]}%;top:${p.at[1]}%" aria-label="${X(p.n)}: ${X(p.a)}"><i></i></button>`).join('')}</div>`;
 const fiveActs=G=>G.acts?`<h2 class="t5">${X(G.acts.t)}</h2><p>${cite(G.acts.x,G.acts.r)}</p>
-   <div class="acts">${G.acts.p.map((p,i)=>`<button type="button" data-a="${i}">${X(p.a)}</button>`).join('')}</div>
+   <div class="chips">${G.acts.p.map((p,i)=>`<button class="chip" type="button" data-a="${i}">${X(p.a)}</button>`).join('')}</div>
    <div class="act" id="act" aria-live="polite"></div>`:'';
 function fullPage(t){
  const G=GUIDE,has={secret:G.rahas,walk:G.walk,stories:G.stories,linked:G.links,trips:G.trips,checks:G.checks},secs=SEC.filter(s=>!(s in has)||has[s]),E=DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);NUM={};
@@ -838,7 +831,7 @@ function fullPage(t){
   ${bronze(G)}
   <div class="a">${fiveActs(G)}<p class="cap">${cite(G.photo.cap,G.photo.r)}</p></div>
  </div></div>
- <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="scroll">${secs.map(s=>`<a href="#${t.id}-${s}" data-s="${s}">${NAV[s]?X(NAV[s]):w(s)}</a>`).join('')}</div></nav>
+ <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="scroll">${secs.map(s=>`<a class="chip" href="#${t.id}-${s}" data-s="${s}">${NAV[s]?X(NAV[s]):w(s)}</a>`).join('')}</div></nav>
  ${secs.map(s=>(s==='stories'?verse(G.verse):'')+PART[s](t,G,E)).join('')}`;
  G.acts&&acts();tick();G.rahas&&theCurtain();G.walk&&PLAN&&theWalk();G.links&&theLinks(t);PLAN?.town&&theTown(t);spy(t);edges($('#page'))}
 

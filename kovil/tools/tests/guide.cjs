@@ -127,7 +127,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       const nums = await p.$$eval('#page .ref', e => [...new Set(e.map(x => x.dataset.r))]); ok(new Set([...nums, ...late]).size === Object.keys(G.refs).length, 'every source is used ' + nums.length);
       for (const k of nums) { await p.evaluate(k => document.querySelector(`#page .ref[data-r="${k}"]`).click(), k); const t = await p.locator('#src').innerText(); ok(t.includes(G.refs[k][0]) && await p.locator('#src a').getAttribute('href') === G.refs[k][1], 'source ' + k); }
       await p.click('#src .x'); ok(await p.locator('#src').isHidden(), 'source bar closes');
-      for (let i = 0; i < 5; i++) { await p.click(`.acts [data-a="${i}"]`); ok((await p.locator('#act').innerText()).includes(G.acts.p[i].n[L]), 'act ' + i); }
+      for (let i = 0; i < 5; i++) { await p.click(`.chip[data-a="${i}"]`); ok((await p.locator('#act').innerText()).includes(G.acts.p[i].n[L]), 'act ' + i); }
       await p.click('.dot[data-a="2"]'); ok((await p.locator('#act').innerText()).includes(G.acts.p[2].n[L]), 'tap the bronze');
       await p.click('#cu'); ok(await p.locator('#stage.open').count() === 1, 'curtain opens'); await p.click('#stage'); ok(await p.locator('#stage.open').count() === 0, 'curtain closes');
       for (let i = 0; i < G.walk.s.length; i++) { ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[i].n[L]), 'walk stop ' + i); ok(await p.locator('#plan .on').count() === 1, 'plan highlight ' + i); await p.click('#wn'); }
