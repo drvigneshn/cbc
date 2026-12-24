@@ -25,7 +25,7 @@ const T2 = JSON.parse(JSON.stringify(T)); T2.temples.find(t => t.id === 'sirkazh
   await Promise.all([(async () => {
     for (const w of [360, 1280]) {
       const p = await mk({ two: 1, w }); await p.goto(U); await p.waitForSelector('#list .row');
-      ok((await p.locator('#hS').innerText()).includes('Chidambaram, Sirkazhi'), 'home names both guides: ' + await p.locator('#hS').innerText());
+      ok((await p.$$eval('#list .row:has(.tag)', e => e.map(x => x.dataset.id))).join() === 'chidambaram,sirkazhi', 'the list marks both full guides');
       await go(p, 'sirkazhi'); await p.waitForSelector('.secnav');
       const secs = await p.$$eval('.secnav a', e => e.map(a => a.dataset.s)); ok(secs.join() === 'glance,when,special,stories,reach,sources', 'only the sections it has: ' + secs);
       ok(await p.locator('#s-secret,#s-walk,.verse,#s-linked,#s-trips,#s-checks,#town,.dot,#act').count() === 0, 'nothing of Chidambaram is drawn');
