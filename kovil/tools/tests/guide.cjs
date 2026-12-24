@@ -98,7 +98,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     for (const t of T.temples) {
       if (t.guide) continue;
       await p.evaluate(h => { location.hash = h; }, t.id);
-      await p.waitForFunction(x => document.querySelector('#page h1')?.textContent === x, l === 'ta' ? t.n[1] : t.n[0], { timeout: 4000 }).catch(() => ok(false, t.id + ' did not open'));
+      await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, l === 'ta' ? t.n[1] : t.n[0], { timeout: 4000 }).catch(() => ok(false, t.id + ' did not open'));
       const o = await over(p); ok(!o.length, t.id + ' overflow ' + o);
       const q = await p.evaluate(() => ({ e: /undefined|null|NaN|\[object/.test(document.querySelector('#page').innerText), pins: document.querySelectorAll('#pmap .pin').length }));
       ok(!q.e, t.id + ' has a blank value');

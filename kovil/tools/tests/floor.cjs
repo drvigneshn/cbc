@@ -20,11 +20,12 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.goto(U + u); await p.waitForSelector(ready(u)); await p.waitForTimeout(900); const s = await p.evaluate(() => window.SHIFT); ok(s <= .1, `${u || 'home'} ${w} ${l}: things jump while it loads, ${s.toFixed(3)}`); await p.context().close(); } }));
 
   if (part === 'text') await Promise.all([[320, 'ta'], [390, 'en'], [390, 'ta'], [820, 'ta']].map(async ([w, l]) => { for (const u of [...PAGES, '#vaitheeswaran']) {
-    const p = await mk({ w, l }); await p.goto(U + u); await p.waitForSelector(ready(u)); const z = () => p.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), a = await z();
+    const p = await mk({ w, l }); await p.clock.setFixedTime(new Date('2026-12-26T10:00:00+05:30')); await p.goto(U + u); await p.waitForSelector(ready(u)); const z = () => p.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), a = await z();
     const lv = await p.evaluate(() => [...document.querySelectorAll('h1,h2,h3')].filter(e => e.getClientRects().length).map(e => +e.tagName[1])); ok(lv.filter(x => x === 1).length === 1 && lv.every((x, i) => !i || x <= lv[i - 1] + 1), `${u || 'home'} headings skip a level: ${lv.slice(0, 12)}`);
     await p.addStyleTag({ content: ':root,html[lang=ta]{font-size:200%!important}' }); await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.fonts.ready; }); await p.waitForTimeout(200);
     const wide = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('main *')].filter(e => !e.closest('svg,.scroll,[hidden]') && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map(e => (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 20))]);
     ok(await z() > a * 1.9, `${u || 'home'} text does not grow with the reader's size`); ok(wide[0] <= 0 && !wide[1].length, `${u || 'home'} ${w} ${l}: too wide with double text: ${wide}`);
+    const on = await p.evaluate(() => [...document.querySelectorAll('.day .nw b')].filter(e => e.getClientRects().length).map(e => { let q = e.closest('.day'); while (q && !q.previousElementSibling) q = q.parentElement; const a = q.previousElementSibling; return Math.round(e.getBoundingClientRect().top - a.getBoundingClientRect().bottom); })); ok(on.length === (u ? 1 : 0) && on.every(d => d >= 0), `${u} ${w} ${l}: "Now" lies on what stands above it, ${on}`);
     await p.context().close(); } }));
 
   if (part === 'focus') {
@@ -51,7 +52,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   // a temple's name never breaks inside a word, in either language, on a narrow phone, a phone, and the narrowest two columns
   if (part === 'names') await Promise.all([320, 390, 744, 1024].flatMap(w => ['en', 'ta'].map(async (l, L) => {
     const p = await mk({ w, l }); await p.goto(U); await p.waitForSelector('#list .row'); await p.evaluate(() => document.fonts.ready); const bad = [];
-    for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent === x, t.n[L]);
+    for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, t.n[L]);
       const k = await p.$eval('#page h1', e => { const t = e.firstChild; return [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); }); if (k.length) bad.push(k[0]); }
     // the names in lists, in trips and along the railway
     for (const u of ['home', 'melakadambur', 'chidambaram']) { await p.evaluate(h => { location.hash = h; }, u); await p.waitForSelector(u === 'home' ? '#home:not([hidden]) .row' : u === 'chidambaram' ? '#town svg' : '#page .con .row'); if (u === 'home') await p.selectOption('#from', 'Chennai'); await p.waitForTimeout(120);

@@ -55,7 +55,8 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
 
 - Anek Tamil for both scripts. Tiro Tamil only for verse.
 - Tamil is set at 97% with taller lines (`html[lang=ta]`), so that both languages look the same size.
-- A temple's name never breaks inside a word. `nameOf()` measures its longest word and the heading fits it.
+- A temple's name never breaks inside a word, and a long one steps down until it takes three lines. `fitted()` measures
+  it, `.nm` sets the size: 24 px at the least on a phone of 360 px.
 - Names drawn on maps and plans stay in px. They belong to the drawing.
 
 ## Space, corners, depth

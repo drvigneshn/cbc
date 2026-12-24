@@ -306,7 +306,7 @@ main{min-height:100vh}
 .hrs{margin:var(--s4) 0}
 .hrs .note{margin:0 0 var(--s2);font-size:var(--t2)}
 /* the day from 4 am. --p is the place along it: a label slides by the same share of its own width, so it never leaves the bar. */
-.day{position:relative;height:14px;margin:34px 0 calc(var(--s3) + 1.3rem);border-radius:99px;background:var(--soft)}
+.day{position:relative;height:14px;margin:calc(var(--s4) + 1.6rem) 0 calc(var(--s3) + 1.3rem);border-radius:99px;background:var(--soft)}
 .tint .day{background:var(--bg)}
 .day i{position:absolute}
 .day .op{top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));border-radius:99px;background:var(--leaf)}
@@ -634,9 +634,13 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 const kept={},load=id=>kept[id]??=get(`data/${id}.json`).then(async g=>[g,g.plan?await get(`data/${id}-plan.json`):null]).catch(e=>{delete kept[id];throw e});
 
 const cv=document.createElement('canvas').getContext('2d');
-const longest=s=>{cv.font='800 100px "Anek Tamil","Noto Sans Tamil",sans-serif';return(Math.max(...s.split(' ').map(q=>cv.measureText(q).width))/98).toFixed(2)};
-const nameOf=t=>`<h1 class="nm" tabindex="-1" style="--w:${longest(x(t.n))}">${X(t.n)}</h1>`;
-document.fonts?.ready.then(()=>$$('.nm').forEach(h=>h.style.setProperty('--w',longest(h.textContent))));
+/* How wide a line a name needs, in ems: its longest word, or more if it takes that much to fit three lines. */
+const em=s=>{cv.font='800 100px "Anek Tamil","Noto Sans Tamil",sans-serif';return cv.measureText(s).width/98};
+const longest=s=>Math.max(...s.split(' ').map(em)).toFixed(2);
+const lines=(s,m)=>{let n=1,l='';for(const q of s.split(' ')){const t=l?l+' '+q:q;if(l&&em(t)>m){n++;l=q}else l=t}return n};
+const fitted=s=>{let m=+longest(s);while(lines(s,m)>3)m+=.1;return m.toFixed(2)};
+const nameOf=t=>{const n=x(t.n).replace(' –','\u00a0–');return`<h1 class="nm" tabindex="-1" style="--w:${fitted(n)}">${esc(n)}</h1>`};
+document.fonts?.ready.then(()=>$$('.nm').forEach(h=>h.style.setProperty('--w',fitted(h.textContent))));
 
 /* ---------- the state map ---------- */
 function stateMap(box,{pick,ids}={}){
