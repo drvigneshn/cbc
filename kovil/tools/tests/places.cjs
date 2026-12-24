@@ -48,8 +48,8 @@ const km = (a, b) => { const p = Math.PI / 180, h = Math.sin((b[0] - a[0]) * p /
   }), (async () => {
     // a wide screen: the places in the title bar, map and list as one
     const p = await mk({ w: 1280, h: 860 }); await p.goto(U); await p.waitForSelector('#near .row'); const at = () => p.$$eval('#nav a', e => e.map(a => a.textContent + (a.hasAttribute('aria-current') ? '*' : '')).join());
-    ok(await p.isHidden('#bar') && await at() === 'Today*,Temples', await at()); await p.click('#nav [data-p=list]'); await p.waitForSelector('#rows .row', { state: 'visible' }); ok(await p.isVisible('#smap') && await at() === 'Today,Temples*', 'map and list side by side');
-    for (const u of ['map', 'circuit-graha']) { await p.evaluate(h => { location.hash = h; }, u); await clear(p); ok(await p.isVisible('#smap') && await p.isVisible('#rows') && await at() === 'Today,Temples*', u + ' shows both'); }
+    ok(await p.isHidden('#bar') && await at() === 'Today*,Temples,Diary', await at()); await p.click('#nav [data-p=list]'); await p.waitForSelector('#rows .row', { state: 'visible' }); ok(await p.isVisible('#smap') && await at() === 'Today,Temples*,Diary', 'map and list side by side');
+    for (const u of ['map', 'circuit-graha']) { await p.evaluate(h => { location.hash = h; }, u); await clear(p); ok(await p.isVisible('#smap') && await p.isVisible('#rows') && await at() === 'Today,Temples*,Diary', u + ' shows both'); }
     ok(await p.locator('.peek').count() === 0 && await p.locator('#circ h2').innerText() === 'Nine planets' && await p.evaluate(() => document.activeElement.id) === 'circ', 'a circuit speaks in the list, not on a card'); await p.context().close();
   })(),
   // Today: five temples, the open ones near by first, then the nearest; without a town, the best known

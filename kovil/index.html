@@ -38,7 +38,7 @@ h2{font-size:var(--t6);margin-bottom:var(--s3)}
 h3{font-size:var(--t4);line-height:calc(var(--lhh) + .14)}
 p{margin:0 0 var(--s3);max-width:66ch}
 a{color:var(--link)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button,summary,select{cursor:pointer}
 a,button,summary,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:var(--rs)}
@@ -71,7 +71,7 @@ main{min-height:100vh}
 .nav{display:none}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20}
 .bar{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
-.tab{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:3px;min-height:63px;padding:8px 2px 6px;border:0;background:none;color:var(--mute);font-size:min(var(--t1),4.2vw);font-weight:600;line-height:1.2;text-decoration:none}
+.tab{flex:1 1 auto;display:grid;justify-items:center;align-content:center;gap:3px;min-height:63px;padding:8px 2px 6px;border:0;background:none;color:var(--mute);font-size:min(var(--t1),4.2vw);font-weight:600;line-height:1.2;text-decoration:none}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .do{align-items:center;gap:var(--s2);min-height:calc(64px + env(safe-area-inset-bottom));padding-inline:var(--s4) var(--s2)}
 .do .btn{flex:1;font-size:min(var(--t3),5.2vw)}
@@ -82,7 +82,9 @@ main{min-height:100vh}
 @media(max-width:739.98px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.btns.wide,#page .back,#up:not([hidden])+.brand{display:none}}
 @media(min-width:740px){
  .bar{display:none}
- .nav{display:flex;gap:var(--s1)}
+ .top .wrap{flex-wrap:wrap}
+ .brand{flex:1 1 13rem}
+ .nav{display:flex;flex-wrap:wrap;gap:var(--s1)}
  .nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:var(--r);color:#fff;font-weight:600;text-decoration:none}
  .nav [aria-current]{background:#fff;color:#8f1f10}
  #up{display:none}
@@ -119,6 +121,16 @@ main{min-height:100vh}
 .btn,.chip,.lang,.mz button{transition:transform .12s,filter .15s}
 :is(.btn,.chip,.lang,.mz button,.ref):active{transform:scale(.96)}
 @media(hover:hover){:is(.btn:not(.line),.chip,.lang):hover{filter:brightness(.94)}}
+
+/* a sheet: from the bottom on a phone, in the middle from 740 px */
+.sheet{width:100%;max-width:560px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto auto 0;padding:var(--s4) var(--s4) 0;border:0;border-radius:var(--r) var(--r) 0 0;background:var(--bg);color:inherit;overscroll-behavior:contain}
+@media(min-width:740px){.sheet{margin:auto;border-radius:var(--r)}}
+dialog::backdrop{background:#000a}
+.sheet h2{font-size:var(--t5)}
+.sheet .pick{margin-top:var(--s2)}
+.sheet .btns{position:sticky;bottom:0;z-index:1;margin:var(--s3) calc(var(--s4)*-1) 0;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.sheet label.btn{margin-top:var(--s2)}
+.sheet .end{margin-inline-start:auto}
 
 /* a control that cannot be used now, and rows of buttons that go on past the edge */
 [aria-disabled=true]{opacity:.6;cursor:default}
@@ -219,7 +231,7 @@ main{min-height:100vh}
 /* Today: what is open near by, the next festivals, a story. From 740 px the festivals stand beside the temples. */
 .tday{padding-top:var(--s4);padding-bottom:var(--s6)}
 .tday h2{margin:var(--s5) 0 var(--s2);font-size:var(--t5)}
-.tday .pl{min-height:1.55em;margin:var(--s1) 0 0}
+.tday .pl{min-height:1.55em;margin:var(--s1) 0 0;font-size:var(--t3);font-weight:400;line-height:var(--lh)}
 .tday .pick{max-width:24rem;margin-top:var(--s3)}
 .tday .btn{margin-top:var(--s2)}
 .tday .cal{margin:0}
@@ -227,7 +239,7 @@ main{min-height:100vh}
 .tale h2{font-size:var(--t3);color:var(--mute)}
 .tale h3{font-size:var(--t5);margin-bottom:var(--s2)}
 .tday{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 var(--s6)}
-@media(min-width:740px){.tday{padding-top:var(--s5)}.tday .next h2{margin-top:var(--s2)}}
+@media(min-width:740px){.tday{padding-top:var(--s5)}.tday .next h2:first-child{margin-top:var(--s2)}}
 /* The words, then the circuits with the map they draw on, then the list. On a phone the map and the list are two places. From 740 px they are one, and the map stays on the right while the list moves. */
 @media(max-width:739.98px){
  [data-at=list] .where :is(.map,h1),[data-at=map] .foot,[data-at=map] #places:not(.failed) :is(.head,.rest){display:none}
@@ -243,7 +255,7 @@ main{min-height:100vh}
 .cnt .chip::before{content:"";width:.65em;height:.65em;border-radius:50%;background:var(--leaf)}
 .cnt .chip[aria-pressed=true]::before{background:#fff}
 .find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:var(--s2);margin:var(--s2) 0 0}
-:is(.box input,.pick select){width:100%;border:1px solid var(--mute);border-radius:var(--r);background:var(--bg);text-overflow:ellipsis}
+:is(.box input,.pick :is(select,input,textarea)){width:100%;border:1px solid var(--mute);border-radius:var(--r);background:var(--bg);text-overflow:ellipsis}
 .box{position:relative;grid-column:1/-1}
 .box input{min-height:50px;padding:8px 12px 8px 44px}
 .box input::placeholder{color:var(--mute);opacity:1}
@@ -251,8 +263,9 @@ main{min-height:100vh}
 /* a menu that carries its own label */
 .pick{position:relative}
 .pick label{position:absolute;left:13px;right:13px;top:6px;overflow:hidden;color:var(--mute);font-size:var(--t1);line-height:1.35;white-space:nowrap;text-overflow:ellipsis;pointer-events:none}
-.pick select{appearance:none;min-height:56px;padding:calc(6px + 1.2rem) 28px 6px 12px;font-weight:600;line-height:1.3}
-.pick::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pick :is(select,input,textarea){display:block;appearance:none;min-height:56px;margin:0;padding:calc(6px + 1.2rem) 28px 6px 12px;font-weight:600;line-height:1.3;text-align:start}
+.pick textarea{min-height:8rem;max-height:40vh;padding-right:12px;font-weight:400;line-height:var(--lh);resize:none;field-sizing:content}
+.pick:not(.own)::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .pick .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 #circ{padding-top:var(--s4)}
 #circ h2{margin:0;font-size:var(--t5)}
@@ -407,6 +420,35 @@ h3 .pd{margin-inline-end:var(--s2);vertical-align:.12em}
 .cal time b{display:block;font-size:var(--t5);line-height:1;font-weight:800}
 .cal .big time b{color:var(--red)}
 .cal p{margin:2px 0 0}
+
+/* the diary: visits in the same list as the festivals, their photos in rows of one height (--a is width by height) */
+.cal.own{grid-template-columns:minmax(0,1fr);margin-top:var(--s4)}
+.own li{position:relative}
+/* --w: the longest word of the name in ems, as in .row. If it does not fit beside the date, the text goes under the date. */
+.own li>div{flex-basis:max(11rem,var(--w,0)*1em + 34px)}
+.own li>.pics{flex:1 0 100%}
+.own h3{padding-inline-end:32px;font-size:var(--t3)}
+.own h3 a{color:inherit;text-decoration-color:var(--mute);text-underline-offset:3px}
+.own .x{right:-10px;color:var(--mute)}
+.own .say{white-space:pre-line}
+.pics{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.pics>*{position:relative;flex:var(--a) 1 calc(var(--a)*7rem);max-width:calc(var(--a)*10rem);aspect-ratio:var(--a);padding:0;border:0;border-radius:var(--rs);overflow:hidden;background:var(--soft)}
+.pics>:only-child{max-width:calc(var(--a)*15rem)}
+.pics img{display:block;width:100%;height:100%;object-fit:cover}
+.pics .x{right:0;top:0;border-radius:var(--rs);background:#000a;color:#fff}
+p.been{margin:var(--s2) 0 0}
+.been{display:inline-flex;align-items:center;gap:var(--s1);color:var(--mute);font-weight:600}
+.been .ic{width:1.1em;height:1.1em;stroke-width:3}
+.been a{color:inherit;text-underline-offset:3px;padding-block:5px}
+/* one photo on the whole screen, the others of that visit beside it */
+.zoom{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+.zoom>div{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+.zoom img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.zoom .x,.zoom b{top:calc(4px + env(safe-area-inset-top));border-radius:var(--rs);background:#000a}
+.zoom b{position:absolute;left:4px;padding:10px 14px}
+.zoom .to{top:calc(50% - 22px)}
+.zoom .to[data-by="-1"]{right:auto;left:4px}
+@media(hover:none){.zoom .to{display:none}}
 
 /* the curtain */
 .dark{background:#1b0905;color:#fff3ec}
@@ -578,11 +620,14 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
     <div id="rows"></div>
    </div>
   </div>
+  <div class="wrap tday" id="book" hidden></div>
  </div>
  <article id="page" hidden></article>
 </main>
 <footer class="foot"><div class="wall"></div><div class="wrap" id="foot"></div></footer>
 <div class="dock"><aside id="src" role="dialog" aria-describedby="srct" hidden></aside><nav class="bar" id="bar"></nav><div class="bar do" id="do" role="group" hidden></div></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="vT"></dialog><dialog class="zoom" id="big"></dialog><p class="vh" id="told" role="status"></p>
 
 <script>
 {
@@ -599,7 +644,7 @@ const OUT=framed?'':' target="_blank" rel="noopener"';
 /* ---------- words ---------- */
 const W={
  title:['Temples of Tamil Nadu','தமிழ்நாட்டுக் கோயில்கள்'],
- places:['Main places','முக்கியப் பகுதிகள்'],map:['Map','வரைபடம்'],list:['List','பட்டியல்'],temples:['Temples','கோயில்கள்'],
+ places:['Main places','முக்கியப் பகுதிகள்'],map:['Map','வரைபடம்'],list:['List','பட்டியல்'],diary:['Diary','நாட்குறிப்பு'],temples:['Temples','கோயில்கள்'],
  near:['Near {n}','{n} அருகே'],nearme:['Near you','உங்கள் அருகே'],opennow:['Open now','இப்போது திறந்திருப்பவை'],opennext:['Opening next','அடுத்துத் திறப்பவை'],allopen:['All {n} open now','இப்போது திறந்துள்ள {n} கோயில்கள்'],
  planet:['Today’s planet is {n}:','இன்றைய கிரகம் {n}:'],
  nextf:['Next festivals','அடுத்த திருவிழாக்கள்'],tale:['A story for today','இன்று ஒரு கதை'],
@@ -637,6 +682,15 @@ const W={
  skip:['Skip to content','உள்ளடக்கத்துக்குச் செல்'],load:['This could not load. Check your connection.','ஏற்ற முடியவில்லை. இணைப்பைச் சரிபாருங்கள்.'],retry:['Try again','மீண்டும் முயலுங்கள்'],loading:['Loading','ஏற்றப்படுகிறது'],clear:['Clear search','தேடலை அழி'],
  noloc:['Your location is not available. Choose a town instead.','இருப்பிடம் கிடைக்கவில்லை. ஓர் ஊரைத் தேர்ந்தெடுங்கள்.'],
  photo:['Photo','படம்'],cropped:['cropped','ஒரு பகுதி'],
+ addv:['Add a visit','தரிசனத்தைச் சேர்'],editv:['Change this visit','இந்தத் தரிசனத்தைத் திருத்து'],atemple:['Temple','கோயில்'],pickt:['Choose a temple','கோயிலைத் தேர்ந்தெடுங்கள்'],othert:['Another temple','வேறு கோயில்'],namet:['Its name','அதன் பெயர்'],date:['Date','தேதி'],note:['Note','குறிப்பு'],addp:['Add photos','படங்களைச் சேர்'],delp:['Remove this photo','இந்தப் படத்தை நீக்கு'],
+ save:['Save','சேமி'],cancel:['Cancel','வேண்டாம்'],del:['Delete','அழி'],surec:['Press again to close without saving','சேமிக்காமல் மூட மீண்டும் அழுத்துங்கள்'],sured:['Press again to delete this visit','இந்தத் தரிசனத்தை அழிக்க மீண்டும் அழுத்துங்கள்'],saved:['Saved','சேமித்தது'],gone:['Deleted','அழித்தது'],
+ been:['Visited','தரிசித்தது'],here1:['You were here on {d}','நீங்கள் இங்கே தரிசித்தது {d}'],heren:['You were here {n} times, last on','நீங்கள் இங்கே {n} முறை தரிசித்துள்ளீர்கள்; கடைசியாக'],vis1:['1 visit','1 தரிசனம்'],visn:['{n} visits','{n} தரிசனங்கள்'],tem1:['1 temple','1 கோயில்'],
+ nov:['Nothing here yet. After a darshan, keep its date, a few words and your photos here.','இன்னும் எதுவும் இல்லை. தரிசனத்துக்குப் பிறகு அதன் தேதி, சில வரிகள், உங்கள் படங்களை இங்கே வைத்துக்கொள்ளுங்கள்.'],
+ begun:['Circuits you have begun','நீங்கள் தொடங்கிய வரிசைகள்'],kept:['Where it is kept','எங்கே சேமிக்கப்படுகிறது'],
+ only:['Only on this device, in this browser. Nothing is sent anywhere, so nobody else can read it, and nobody can bring it back if it is lost. Save a copy now and then.','இந்தச் சாதனத்தில், இந்த உலாவியில் மட்டும். எதுவும் எங்கும் அனுப்பப்படாது; எனவே வேறு யாரும் படிக்க முடியாது, தொலைந்தால் யாராலும் மீட்கவும் முடியாது. அவ்வப்போது நகலைச் சேமியுங்கள்.'],
+ ios:['On an iPhone or iPad, first add this site to the Home Screen. Safari can delete what a site keeps when you have not opened it for about a week.','ஐபோன், ஐபேடில் முதலில் இந்தத் தளத்தை முகப்புத் திரையில் சேருங்கள். ஏறக்குறைய ஒரு வாரம் திறக்காவிட்டால், தளம் வைத்திருப்பதை Safari அழித்துவிடலாம்.'],
+ copy:['Save a copy','நகலைச் சேமி'],undo:['Bring back a copy','நகலை மீட்டெடு'],last:['Last copy: {d}.','கடைசி நகல்: {d}.'],nocopy:['No copy saved yet.','இன்னும் நகல் சேமிக்கவில்லை.'],backn:['{n} brought back from the copy.','நகலிலிருந்து மீட்டவை: {n}.'],notcopy:['This file is not a copy of the diary.','இந்தக் கோப்பு நாட்குறிப்பின் நகல் அல்ல.'],
+ nobook:['The diary cannot be kept here. Open this site by itself in your browser, not inside another page.','இங்கே நாட்குறிப்பை வைத்திருக்க முடியவில்லை. இந்தத் தளத்தை வேறு பக்கத்துக்குள் அல்லாமல், உலாவியில் தனியாகத் திறங்கள்.'],full2:['This could not be saved. The device may be full: remove some photos and try again.','சேமிக்க முடியவில்லை. சாதனத்தில் இடம் இல்லாமல் இருக்கலாம்: சில படங்களை நீக்கி மீண்டும் முயலுங்கள்.'],badp:['A photo could not be read, and was left out.','ஒரு படத்தைப் படிக்க முடியவில்லை; அது சேர்க்கப்படவில்லை.'],
  free:['A free guide, growing area by area. Legends are marked as tradition. Timings, trains and court orders change, so check before you travel.','பகுதி பகுதியாக வளரும் இலவச வழிகாட்டி. கதைகள் மரபு என்றே குறிக்கப்பட்டுள்ளன. நேரம், ரயில், நீதிமன்ற உத்தரவுகள் மாறலாம்; புறப்படும் முன் சரிபாருங்கள்.'],
  credit:['Map data © OpenStreetMap contributors and Overture Maps Foundation (ODbL). Coastline: Natural Earth.','வரைபடத் தரவு © OpenStreetMap பங்களிப்பாளர்கள், Overture Maps Foundation (ODbL). கடற்கரை: Natural Earth.']
 };
@@ -700,8 +754,8 @@ const hourNotes=t=>{const d=ist().d;return[t.o.x&&X(t.o.x),within(d.slice(5),'12
 const tel=t=>`href="tel:+91${t.o.tel.replace(/^0|\s/g,'')}"`,officeOf=t=>t.o.tel?`<div><dt>${w('office')}</dt><dd><a ${tel(t)}>${t.o.tel}</a></dd></div>`:'';
 // what to do at a temple: on a phone in the bar, from 740 px under the name; to is its gate, if the guide knows it
 const acting=(t,to)=>`<a class="btn" href="${esc(gmap(to||t.ll))}"${OUT}>${I.way}${w('dir')}</a>`;
-function actBar(t,to){const b=$('#do');b.setAttribute('aria-label',x(t.n));b.innerHTML=acting(t,to)+(t.o.tel?`<a class="tab" ${tel(t)} aria-label="${w('call',t.o.tel)}">${I.call}<span>${w('ring')}</span></a>`:'')}
-const under=(t,to)=>`<div class="btns wide">${acting(t,to)}${t.o.tel?`<a class="btn line" ${tel(t)}>${I.call}${w('call',t.o.tel)}</a>`:''}</div>`;
+function actBar(t,to){const b=$('#do');b.setAttribute('aria-label',x(t.n));b.innerHTML=acting(t,to)+(t.o.tel?`<a class="tab" ${tel(t)} aria-label="${w('call',t.o.tel)}">${I.call}<span>${w('ring')}</span></a>`:'')+`<button class="tab" type="button" data-do="visit" data-t="${t.id}" aria-label="${w('addv')}">${I.diary}<span>${w('diary')}</span></button>`}
+const under=(t,to)=>`<div class="btns wide">${acting(t,to)}${t.o.tel?`<a class="btn line" ${tel(t)}>${I.call}${w('call',t.o.tel)}</a>`:''}<button class="btn line" type="button" data-do="visit" data-t="${t.id}">${I.diary}<span>${w('addv')}</span></button></div>`;
 // every minute, and when the phone is taken out again
 function tick(){const{d,m}=ist();$$('[data-now]').forEach(e=>{const s=say(T[e.dataset.now],e.dataset.long);if(e.innerHTML!==s.x){e.innerHTML=s.x;e.className=e.className.replace(/(open|soon|shut|may|ask)$/,s.k)}});
  $$('.day').forEach(e=>{const D=e.dataset.day.split(',').map(Number),k=$('.nw',e);k.hidden=m<D[0]||m>D[1];k.style.setProperty('--p',share(m,D))});
@@ -716,7 +770,7 @@ const GOP='M-7 0-5-11H5L7 0H2v-3.500a2 2 0 0 0-4 0V0zM-5.500-12C-5.500-16-3-17.5
 const gop=(c='')=>`<svg viewBox="-8 -21 16 22" aria-hidden="true" class="${c}"><path fill="var(--gold)" d="M-3.200-18h1.200v-2.500h-1.200zM-.6-18H.6v-3H-.6zM2-18h1.200v-2.500H2z"/><path fill="var(--red)" d="${GOP}"/></svg>`;
 const I={watch:'<svg viewBox="0 0 22 22" aria-hidden="true"><rect y="3" width="22" height="16" rx="4" fill="var(--wall)"/><path d="M9 7.500v7l6-3.500z" fill="#fff"/></svg>',read:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4c4-1.500 7-.5 9 1.500C13 3.500 16 2.500 20 4v14c-4-1.500-7-.5-9 1.500C9 17.500 6 16.500 2 18z" fill="currentColor"/><path d="M11 6v12" stroke="var(--bg)" stroke-width="1.500"/></svg>',go:'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5h7v2.500H9.300l7.700 7.700-1.800 1.800-7.700-7.700V12H5z" transform="rotate(90 11 11)" fill="currentColor"/></svg>'};
 // the bar on a phone: f is filled where you are, in is drawn on top of it
-Object.assign(I,Object.fromEntries(Object.entries({today:'<circle class="f" cx="12" cy="12" r="4.500"/><path d="M12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>',map:'<path class="f" d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20z"/><path class="in" d="M9 4.500v12.500M15 7v12.500"/>',list:'<path d="M9.500 6H21M9.500 12H21M9.500 18H21"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.600"/>',way:'<path class="f" d="M20.500 3.500 3.500 10.500l7.200 2.800 2.800 7.200z"/>',call:'<path d="M8.500 3.500H5.200a1.700 1.700 0 0 0-1.700 1.900A17 17 0 0 0 18.600 20.500a1.700 1.700 0 0 0 1.900-1.700v-3.300l-4.300-1.600-1.900 1.900a12.500 12.500 0 0 1-6.100-6.100l1.900-1.900z"/>'}).map(([k,d])=>[k,`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`])));
+Object.assign(I,Object.fromEntries(Object.entries({today:'<circle class="f" cx="12" cy="12" r="4.500"/><path d="M12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>',map:'<path class="f" d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20z"/><path class="in" d="M9 4.500v12.500M15 7v12.500"/>',list:'<path d="M9.500 6H21M9.500 12H21M9.500 18H21"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.600"/>',diary:'<path class="f" d="M7 3h11.500A1.500 1.500 0 0 1 20 4.500v15a1.500 1.500 0 0 1-1.500 1.500H7z"/><path d="M4 7.500h5M4 12h5M4 16.500h5"/><path class="in" d="M12.500 8.500h4M12.500 12.500h4"/>',pen:'<path d="m4 20 1-4.500L16.500 4l3.500 3.500L8.500 19z"/>',tick:'<path d="m5 12.500 5 5L19.500 7"/>',way:'<path class="f" d="M20.500 3.500 3.500 10.500l7.200 2.800 2.800 7.200z"/>',call:'<path d="M8.500 3.500H5.200a1.700 1.700 0 0 0-1.700 1.900A17 17 0 0 0 18.600 20.500a1.700 1.700 0 0 0 1.900-1.700v-3.300l-4.300-1.600-1.900 1.900a12.500 12.500 0 0 1-6.100-6.100l1.900-1.900z"/>'}).map(([k,d])=>[k,`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`])));
 const deed=l=>{const m=/^CC BY(-SA)? ([\d.]+)/.exec(l);return m?`https://creativecommons.org/licenses/by${m[1]?'-sa':''}/${m[2]}/`:l==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':''};
 const credit=q=>q.by?`<span class="by">${w('photo')}: <a href="${esc(q.u)}"${OUT}>${esc(q.by)}</a>, ${deed(q.lic)?`<a href="${deed(q.lic)}"${OUT}>${esc(q.lic)}</a>`:esc(q.lic)}${q.crop?', '+w('cropped'):''}</span>`:'';
 const shot=(q,now)=>q?`<figure class="shot${q.w<q.h?' tall':''}"><img src="${esc(q.src)}" width="${q.w}" height="${q.h}" alt="${X(q.alt)}"${q.y?` style="--y:${q.y}%"`:''}${now?'':' loading="lazy"'}><figcaption>${q.cap?X(q.cap)+' ':''}${credit(q)}</figcaption></figure>`:'';
@@ -798,6 +852,7 @@ function stateMap(box,{pick,ids}={}){
   show(o){pins=o.pins||pins;hot=o.hot?new Set(o.hot):null;path=o.path||[];star=o.star||null;low=o.low||0;steps=o.steps||{};ln.classList.remove('go');draw();if(path.length||star){void svg.getBoundingClientRect();ln.classList.add('go');clearTimeout(ln.t);ln.t=setTimeout(()=>ln.classList.remove('go'),2800)}fit(o.fit,o.anim!==false)}}}
 
 /* ---------- home ---------- */
+let BOOK=[];
 const S={circ:'',open:false,now:[],from:store.get('kt-from')||'',mon:0,me:null,sel:null};
 let M;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/zh/g,'l').replace(/([tdkbpgs])h/g,'$1').replace(/d/g,'t').replace(/w/g,'v').replace(/ee|y/g,'i').replace(/oo/g,'u').replace(/c(?=[kh])/g,'').replace(/(.)\1+/g,'$1').replace(/[^a-z0-9\u0b80-\u0bff]+/g,' ').trim();
@@ -805,7 +860,7 @@ const origin=()=>S.from==='me'?S.me:(DATA.start.find(s=>s.n[0]===S.from)||{}).ll
 // a big festival: n name, m the months it falls in, x one more thing about it
 const fes=f=>`<b>${X(f.n)}</b>${f.m?`, ${MON[L][f.m[0]-1]}${f.m[1]?'–'+MON[L][f.m.at(-1)-1]:''}`:''}${f.x?` (${X(f.x)})`:''}`;
 function row(t,{st,km,why,bare}={}){const f=S.mon&&(t.f||[]).filter(f=>f.m?.includes(S.mon)).map(fes).join('<br>'),a=f?`<br>${f}`:'';
- return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="hd"><span class="n"${km?` style="--w:${longest(x(t.n))}"`:''}>${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span>${km?`<span class="km">${km}</span>`:''}</span><span class="o">${other(t.n)}</span><span class="s">${bare?'':why||X(t.s)}${why||bare?'':a}<span class="m">${mark(t)}<span class="mute">${X(DEITY[t.d])} · ${X(t.dist)}</span></span></span></a></li>`}
+ return`<li><a class="row" href="#${t.id}" data-id="${t.id}">${thumb(t)}<span class="hd"><span class="n"${km?` style="--w:${longest(x(t.n))}"`:''}>${st?`<span class="step">${esc(st)}</span> `:''}${X(t.n)}${t.guide?` <span class="tag">${w('full')}</span>`:''}</span>${km?`<span class="km">${km}</span>`:''}</span><span class="o">${other(t.n)}</span><span class="s">${bare?'':why||X(t.s)}${why||bare?'':a}<span class="m">${mark(t)}${BOOK.some(v=>v.t===t.id)?`<span class="been">${I.tick}${w('been')}</span>`:''}<span class="mute">${X(DEITY[t.d])} · ${X(t.dist)}</span></span></span></a></li>`}
 function list(){
  const q=norm($('#q').value),o=origin(),c=DATA.circuits.find(c=>c.id===S.circ);let A=DATA.temples;
  if(c)A=c.st.map(s=>T[s[0]]);
@@ -897,7 +952,7 @@ function shortPage(t){
    ${backTo()}
    ${nameOf(t)}
    <p class="alt">${other(t.n)}</p>
-   <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>
+   <div class="hrs"><h2 class="vh">${w('hrs')}</h2>${stateLine(t)}${inWords(t)}${festNow(t)||''}${beenHere(t)}</div>
    ${under(t)}
    <div class="hrs">${dayBar(t)}${hourNotes(t)}${sureOf(t)}</div>
    <p class="lead">${X(t.s)}</p>
@@ -981,7 +1036,7 @@ function fullPage(t,sec){const G=GUIDE,pic=G.acts?`<img src="${esc(G.photo.src)}
  document.title=x(t.n)+' | Kovil Thunai';actBar(t,G.gate);
  $('#page').innerHTML=`<div class="hero gold${G.acts?' cut':''}"><div class="view">${pic}</div>
   <div class="txt">${backTo()}${nameOf(t)}<p class="alt">${other(t.n)}</p>
-   <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}</div>${under(t,G.gate)}<p class="lead">${X(G.lead)}</p></div></div>
+   <div class="hrs">${stateLine(t)}${inWords(t)}${festNow(t)||''}${beenHere(t)}</div>${under(t,G.gate)}<p class="lead">${X(G.lead)}</p></div></div>
  <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="parts">${Object.keys(PARTS).map(k=>`<a href="#${t.id}-${k}" data-k="${k}">${w(k)}</a>`).join('')}</div><div class="jump scroll"></div></nav>
  ${Object.keys(PARTS).map(k=>`<div class="part" data-part="${k}" hidden></div>`).join('')}`;
  fullPage.y={};$('.parts').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();turn(t,a.dataset.k)}};
@@ -1028,22 +1083,106 @@ function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,str=(a,q)=>[].concat
 // from 740 px the jumps stand in the bar that stays: the one for the section in view is marked
 function spy(b){spy.io?.disconnect();const nav=$('.jump'),io=spy.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!wide.matches)return;const id=e.target.id.slice(2);$$('a',nav).forEach(a=>{const on=a.dataset.s===id;a.removeAttribute('aria-current');if(on){a.setAttribute('aria-current','true');centre(nav,a,true)}})}),{rootMargin:'-20% 0px -70% 0px'});$$('.sec',b).forEach(s=>io.observe(s))}
 
+/* ---------- the diary ----------
+   Kept in this browser only (IndexedDB "kovil-thunai"); nothing is sent. BOOK holds the visits, the newest first:
+   {id, t: temple or '', o: the name of a temple that is not listed, d: date, n: note, at: when it was changed, p: photos}.
+   A photo is {k: its key, w, h, s: a small JPEG}; the larger JPEG lies in "photos" under k until it is looked at. */
+let noBook=false;
+const books=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open('kovil-thunai',1);r.onupgradeneeded=()=>{r.result.createObjectStore('visits',{keyPath:'id'});r.result.createObjectStore('photos')};r.onerror=r.onblocked=()=>no(r.error||Error('blocked'));
+ r.onsuccess=()=>{const d=r.result,t=d.transaction(['visits','photos'],mode);let q;t.oncomplete=()=>{d.close();ok(q?.result)};t.onabort=()=>{d.close();no(t.error)};try{q=f(t.objectStore('visits'),t.objectStore('photos'))}catch(e){t.abort();no(e)}}});
+const sorted=A=>A.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.at-a.at);
+const openBook=()=>Promise.race([books('readonly',V=>V.getAll()),new Promise((_,no)=>setTimeout(no,1500,Error('slow')))]).then(A=>{BOOK=sorted(A);noBook=false},()=>{noBook=true});
+const nameIn=v=>T[v.t]?x(T[v.t].n):v.o||w('othert'),longDay=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'}),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const jpeg=b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})),drop=e=>$$('img',e).forEach(i=>URL.revokeObjectURL(i.src)),tell=s=>{$('#told').textContent='';setTimeout(()=>$('#told').textContent=s,60)};
+const tile=(p,n,in_='')=>`style="--a:${(p.w/p.h).toFixed(3)}"${in_}><img src="${jpeg(p.s)}" alt="${esc(n)}">`;
+const shown=(v,i)=>`${w('photo')} ${i+1}: ${nameIn(v)}, ${longDay(v.d)}`;
+const beenHere=t=>{const A=BOOK.filter(v=>v.t===t.id),d=A[0]&&esc(longDay(A[0].d));return`<p class="been" id="been"${d?'':' hidden'}>${d?`${I.tick}<a href="#diary">${A.length>1?w('heren',A.length)+' '+d:w('here1',d)}</a>`:''}</p>`};
+function diary(){const b=$('#book'),n=BOOK.length,m=new Set(BOOK.map(v=>v.t||v.o)).size,ago=store.get('kt-copy'),C=DATA.circuits.map(c=>[c,c.st.filter(s=>BOOK.some(v=>v.t===s[0])).length]).filter(c=>c[1]);drop(b);
+ b.innerHTML=`<div><h1>${w('diary')}</h1>${n?`<h2 class="pl">${n>1?w('visn',n):w('vis1')}, ${m>1?w('count',m):w('tem1')}</h2>`:''}
+  ${noBook?`<p class="lead">${w('nobook')}</p>`:`${n?'':`<p class="lead">${w('nov')}</p>`}<button class="btn" type="button" data-do="visit">${w('addv')}</button>`}
+  <ol class="cal own">${BOOK.map(v=>`<li data-v="${esc(v.id)}">${when(v)}<div style="--w:${longest(nameIn(v))}"><h3>${T[v.t]?`<a href="#${v.t}" data-id="${v.t}">${esc(nameIn(v))}</a>`:esc(nameIn(v))}</h3>${v.n?`<p class="say">${esc(v.n)}</p>`:''}</div><button class="x" type="button" data-do="visit" aria-label="${esc(w('editv'))}: ${esc(nameIn(v))}, ${esc(longDay(v.d))}">${I.pen}</button>
+   ${v.p.length?`<div class="pics">${v.p.map((p,i)=>`<button type="button" data-do="photo" data-i="${i}" ${tile(p,shown(v,i))}</button>`).join('')}</div>`:''}</li>`).join('')}</ol></div>
+  <div class="next">${C.length?`<h2>${w('begun')}</h2><div class="chips">${C.map(([c,k])=>`<a class="chip go" href="#circuit-${c.id}">${X(c.n)}: ${k}/${c.st.length}</a>`).join('')}</div>`:''}
+  ${noBook?'':`<h2>${w('kept')}</h2><p>${w('only')}</p>${navigator.standalone===false?`<p>${w('ios')}</p>`:''}<p class="mute small" id="copied" role="status">${n?ago?w('last',esc(longDay(ago))):w('nocopy'):''}</p>
+  <div class="btns">${n?`<button class="btn line" type="button" data-do="copy">${w('copy')}</button>`:''}<label class="btn line"><input class="vh" type="file" id="undo" accept=".json,application/json">${w('undo')}</label></div>`}</div>`}
+// after a change: the diary, the marks in the lists, and the line on the temple's page
+function bookChanged(){sorted(BOOK);list();near();if(cur==='diary')diary();else if(T[cur]&&$('#been'))$('#been').outerHTML=beenHere(T[cur])}
+
+/* The sheet for one visit. What is typed for a new visit is kept as a draft, because a phone may close the page while its camera is open. */
+let V=null;
+const draft=()=>{try{return JSON.parse(store.get('kt-draft'))}catch{return null}};
+async function visit(id,t){if(noBook){await openBook();if(noBook)return location.hash='diary';bookChanged()}const v=BOOK.find(v=>v.id===id),d=!v&&draft(),k=v||(d&&(!t||d.t===t)?{...d,p:[]}:{t:t||'',o:'',d:ist().d,n:'',p:[]}),b=$('#sheet');
+ V={id:v?.id||newId(),old:v,p:[...k.p],add:{},wait:0,dirty:!!(!v&&d&&k.n)};
+ b.innerHTML=`<form novalidate><h2 id="vT" tabindex="-1">${w(v?'editv':'addv')}</h2>
+  <div class="pick"><label for="vt">${w('atemple')}</label><select id="vt" required><option value="" disabled>${w('pickt')}</option>${DATA.areas.map(a=>`<optgroup label="${X(a.n)}">${DATA.temples.filter(t=>t.a===a.id).map(t=>`<option value="${t.id}">${X(t.n)}</option>`).join('')}</optgroup>`).join('')}<option value="-">${w('othert')}</option></select></div>
+  <div class="pick own" id="voo"><label for="vo">${w('namet')}</label><input id="vo" maxlength="120" autocomplete="off" value="${esc(k.o||'')}"></div>
+  <div class="pick own"><label for="vd">${w('date')}</label><input id="vd" type="date" max="${ist().d}" value="${esc(k.d)}" required></div>
+  <div class="pick own"><label for="vn">${w('note')}</label><textarea id="vn" rows="4" maxlength="5000">${esc(k.n)}</textarea></div>
+  <label class="btn line"><input class="vh" type="file" id="vf" accept="image/*" multiple>${w('addp')}</label>
+  <div class="pics" id="vp"></div><p class="mute small" id="vm" role="status"></p>
+  <div class="btns"><button class="btn" type="submit">${w('save')}</button><button class="btn line" type="button" data-v="cancel">${w('cancel')}</button>${v?`<button class="btn line end" type="button" data-v="del">${w('del')}</button>`:''}</div></form>`;
+ const f=$('form',b),name=()=>{const o=$('#vt').value==='-';$('#voo').hidden=!o;$('#vo').required=o};
+ $('#vt').value=k.t||(k.o?'-':'');name();tiles();
+ f.oninput=e=>{if(e.target.id==='vf')return;V.dirty=true;name();if(!V.old)store.set('kt-draft',JSON.stringify(typed()))};
+ $('#vf').onchange=e=>{const A=[...e.target.files];e.target.value='';take(A)};
+ f.onclick=e=>{const b=e.target.closest('[data-v],[data-p]');if(!b)return;if(b.dataset.p){V.p=V.p.filter(p=>p.k!==b.dataset.p);delete V.add[b.dataset.p];V.dirty=true;return tiles()}b.dataset.v==='del'?twice(b,'sured',()=>erase(V.old)):leave()};
+ f.onsubmit=e=>{e.preventDefault();if(f.reportValidity())keep()};
+ b.showModal();$(!k.t&&!k.o?'#vt':matchMedia('(hover:hover)').matches?'#vn':'#vT').focus()}
+const typed=()=>{const t=$('#vt').value;return{t:T[t]?t:'',o:t==='-'?$('#vo').value.trim():'',d:$('#vd').value,n:$('#vn').value.trim()}};
+// a press that would lose something asks to be repeated
+function twice(b,k,f){if(b.dataset.sure)return f();b.dataset.sure=1;const was=b.textContent;b.textContent=w(k);setTimeout(()=>{delete b.dataset.sure;b.textContent=was},5000)}
+const shut=()=>{store.set('kt-draft','');$('#sheet').close()};
+const leave=()=>{const b=$('#sheet [data-v=cancel]');if(!V.dirty)return shut();b.focus();twice(b,'surec',shut)};
+$('#sheet').addEventListener('cancel',e=>{e.preventDefault();leave()});
+$('#sheet').addEventListener('close',()=>{V=null;drop($('#sheet'));$('#sheet').innerHTML=''});
+function tiles(){const b=$('#vp');drop(b);b.innerHTML=V.p.map((p,i)=>`<span ${tile(p,w('photo')+' '+(i+1))}<button class="x" type="button" data-p="${p.k}" aria-label="${esc(w('delp'))}">×</button></span>`).join('')+'<span class="sk" style="--a:1"></span>'.repeat(V.wait)}
+// two JPEGs of a photo, 1600 and 480 pixels at the most. Drawing it anew leaves behind the place and the camera that a phone writes into its photos.
+async function smaller(file){const u=URL.createObjectURL(file);try{const i=new Image;i.src=u;await i.decode();const cut=async(a,W0,H0,m,q)=>{const r=Math.min(1,m/Math.max(W0,H0)),c=document.createElement('canvas'),g=c.getContext('2d');c.width=Math.max(1,Math.round(W0*r));c.height=Math.max(1,Math.round(H0*r));g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(a,0,0,c.width,c.height);return[c,await(await new Promise(f=>c.toBlob(f,'image/jpeg',q))).arrayBuffer()]};
+ const[c,b]=await cut(i,i.naturalWidth,i.naturalHeight,1600,.82),[,s]=await cut(c,c.width,c.height,480,.78);return[{k:newId(),w:c.width,h:c.height,s},b]}finally{URL.revokeObjectURL(u)}}
+async function take(A){const me=V;me.dirty=true;me.wait+=A.length;$('#vm').textContent='';tiles();for(const f of A){let r;try{r=await smaller(f)}catch{}me.wait--;if(V!==me)return;if(r){me.p.push(r[0]);me.add[r[0].k]=r[1]}else $('#vm').textContent=w('badp');tiles()}me.go?.()}
+async function keep(){const me=V,b=$('#sheet [type=submit]');if(me.busy)return;me.busy=true;b.setAttribute('aria-disabled','true');if(me.wait)await new Promise(f=>me.go=f);
+ const v={id:me.id,...typed(),at:Date.now(),p:me.p};try{await books('readwrite',(B,P)=>{(me.old?.p||[]).forEach(p=>me.p.some(q=>q.k===p.k)||P.delete(p.k));me.p.forEach(p=>me.add[p.k]&&P.put(me.add[p.k],p.k));return B.put(v)})}catch{me.busy=false;b.removeAttribute('aria-disabled');$('#vm').textContent=w('full2');return}
+ navigator.storage?.persist?.().catch(()=>{});BOOK=[...BOOK.filter(q=>q.id!==v.id),v];shut();bookChanged();done(v,'saved')}
+async function erase(v){await books('readwrite',(B,P)=>{v.p.forEach(p=>P.delete(p.k));return B.delete(v.id)});BOOK=BOOK.filter(q=>q!==v);shut();bookChanged();done(null,'gone')}
+// says that it is done where the finger is, and shows the visit
+function done(v,k){tell(w(k));if(cur==='diary'){const e=v?$(`#book [data-v="${v.id}"]`):$('#book .btn');e?.scrollIntoView({block:'nearest'});$('a,.x',e||document)?.focus({preventScroll:true});return}
+ $$('[data-do=visit][data-t] span').forEach(s=>{const was=s.textContent;s.textContent=w(k);setTimeout(()=>s.textContent=was,3000)})}
+async function look(v,i){const b=$('#big'),n=v.p.length,by=(d,c,k)=>`<button class="x to" type="button" data-by="${d}" aria-label="${esc(w(k))}">${c}</button>`;b.setAttribute('aria-label',nameIn(v));
+ b.innerHTML=`<div tabindex="0">${v.p.map((p,j)=>`<img src="${jpeg(p.s)}" alt="${esc(shown(v,j))}">`).join('')}</div>${n>1?`<b></b>${by(-1,'‹','prev')}${by(1,'›','next')}`:''}<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>`;b.showModal();
+ const s=$('div',b),at=()=>Math.round(s.scrollLeft/s.clientWidth),nth=()=>{const q=$('b',b);if(q)q.textContent=`${at()+1}/${n}`};s.onscroll=nth;s.scrollLeft=i*s.clientWidth;nth();s.focus();
+ b.onclick=e=>{const t=e.target.closest('button');if(t)t.dataset.by?s.scrollTo({left:(at()+ +t.dataset.by)*s.clientWidth,behavior:still.matches?'auto':'smooth'}):b.close()};
+ for(const j of[i,...v.p.keys()].filter((j,k,A)=>A.indexOf(j)===k)){const f=await books('readonly',(_,P)=>P.get(v.p[j].k)).catch(()=>null),e=$$('img',b)[j];if(!e||!b.open)return;if(f){URL.revokeObjectURL(e.src);e.src=jpeg(f)}}}
+$('#big').addEventListener('close',()=>{drop($('#big'));$('#big').innerHTML=''});
+
+/* A copy is one JSON file with everything in it, the photos too. Brought back, a visit replaces its older self; nothing else is touched. */
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(new Blob([b]))}),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+async function saveCopy(){const d=ist().d,A=[`{"app":"kovil-thunai","diary":1,"saved":"${d}","visits":[`];for(const[i,v]of BOOK.entries()){const p=[];for(const q of v.p){const f=await books('readonly',(_,P)=>P.get(q.k));p.push({k:q.k,w:q.w,h:q.h,s:await b64(q.s),b:await b64(f)})}A.push(new Blob([(i?',':'')+JSON.stringify({...v,p})]))}
+ const f=new File([...A,']}'],`kovil-diary-${d}.json`,{type:'application/json'});let sent=false;
+ if('standalone'in navigator&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});sent=true}catch(e){if(e.name==='AbortError')return}
+ if(!sent){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+ store.set('kt-copy',d);$('#copied').textContent=w('last',longDay(d))}
+async function bringBack(file){let n=0;try{const j=JSON.parse(await file.text());if(j.app!=='kovil-thunai'||!Array.isArray(j.visits))throw 0;
+  for(const q of j.visits){if(!/^[a-z0-9]{6,24}$/.test(q.id)||!/^\d{4}-\d\d-\d\d$/.test(q.d)||isNaN(utc(q.d)))continue;const old=BOOK.find(v=>v.id===q.id);if(old&&old.at>=q.at)continue;
+   const F=(q.p||[]).filter(p=>/^[a-z0-9]{6,24}$/.test(p.k)&&p.w>0&&p.h>0),v={id:q.id,t:T[q.t]?q.t:'',o:String(q.o||(T[q.t]?'':q.t)||'').slice(0,120),d:q.d,n:String(q.n||'').slice(0,5000),at:+q.at||0,p:F.map(p=>({k:p.k,w:+p.w,h:+p.h,s:bytes(p.s)}))};
+   await books('readwrite',(B,P)=>{F.forEach(p=>P.put(bytes(p.b),p.k));return B.put(v)});BOOK=[...BOOK.filter(q=>q!==old),v];n++}
+  bookChanged();$('#copied').textContent=w('backn',n)}catch{$('#copied').textContent=w('notcopy')}}
+
 /* ---------- places and pages ---------- */
 // cur is a place of the app or the temple whose page is open; Y is how far down each place was left
-const PL=['today','map','list'],wide=matchMedia('(min-width:740px)'),hash=()=>decodeURIComponent(location.hash.slice(1)),placeOf=h=>h.startsWith('circuit-')?'map':PL.includes(h)?h:'today';
+const PL=['today','map','list','diary'],wide=matchMedia('(min-width:740px)'),hash=()=>decodeURIComponent(location.hash.slice(1)),placeOf=h=>h.startsWith('circuit-')?'map':PL.includes(h)?h:'today';
 let cur='',place='list',Y={};
-const backName=()=>'‹ '+w(place==='today'||place==='map'&&!wide.matches?place:'back'),backTo=()=>`<a class="back" href="#${place}">${backName()}</a>`;
+const backName=()=>'‹ '+w(place==='today'||place==='diary'||place==='map'&&!wide.matches?place:'back'),backTo=()=>`<a class="back" href="#${place}">${backName()}</a>`;
 function split(h){const id=Object.keys(T).filter(i=>h===i||h.startsWith(i+'-')).sort((a,b)=>b.length-a.length)[0];return id?{id,sec:h.slice(id.length+1)}:{}}
 // shows a place or the page, and marks it in the two bars. On a phone the way back from a page stands in the title bar
-function stage(at){const p=PL.includes(at);cur=at;if(p)place=at;document.documentElement.dataset.at=p?at:'page';$('#page').hidden=p;$('#places').hidden=!p;$('#tday').hidden=at!=='today';$('.home').hidden=at!=='map'&&at!=='list';
+function stage(at){const p=PL.includes(at);cur=at;if(p)place=at;document.documentElement.dataset.at=p?at:'page';$('#page').hidden=p;$('#places').hidden=!p;$('#tday').hidden=at!=='today';$('#book').hidden=at!=='diary';$('.home').hidden=at!=='map'&&at!=='list';
  const go=(k,name,on,c='')=>`<a${c} href="#${k}" data-p="${k}"${on?' aria-current="page"':''}>${name}</a>`;
- $('#nav').innerHTML=go('today',w('today'),at==='today')+go('list',w('temples'),at==='map'||at==='list');$('#bar').innerHTML=p?PL.map(k=>go(k,I[k]+`<span>${w(k)}</span>`,k===at,' class="tab"')).join(''):'';$('#bar').hidden=!p;const u=$('#up');u.hidden=p;u.href='#'+place;u.textContent=p?'':backName();$('#do').hidden=!T[at];T[at]&&actBar(T[at])}
+ $('#nav').innerHTML=go('today',w('today'),at==='today')+go('list',w('temples'),at==='map'||at==='list')+go('diary',w('diary'),at==='diary');$('#bar').innerHTML=p?PL.map(k=>go(k,I[k]+`<span>${w(k)}</span>`,k===at,' class="tab"')).join(''):'';$('#bar').hidden=!p;const u=$('#up');u.hidden=p;u.href='#'+place;u.textContent=p?'':backName();$('#do').hidden=!T[at];T[at]&&actBar(T[at])}
 async function route(first){
  const h=hash(),{id,sec}=split(h);source(null);if(first!==true&&PL.includes(cur))Y[cur]=scrollY;
  if(!id){const at=placeOf(h),was=cur,c=first!=='lang'&&DATA.circuits.find(c=>'circuit-'+c.id===h);stage(at);$('#page').innerHTML='';document.title=(at==='today'?'':w(at)+' | ')+'Kovil Thunai';
   if(c){S.circ=c.id;S.mon=0;S.open=false;$('#q').value='';$('#mon').value=0;Y.map=Y.list=0}
-  if(at==='today')today();else if(c||S.late&&$('#smap').offsetWidth)apply(!first);
-  if(first!==true)requestAnimationFrame(()=>{scrollTo(0,Y[at]||0);c?(wide.matches?$('#circ'):$('.peek'))?.focus({preventScroll:true}):T[was]&&$$(`#places [data-id="${was}"]`).find(e=>e.offsetWidth)?.focus({preventScroll:true})});return}
+  if(at==='today')today();else if(at==='diary')diary();else if(c||S.late&&$('#smap').offsetWidth)apply(!first);
+  if(first!==true)requestAnimationFrame(()=>{scrollTo(0,Y[at]||0);if(c)(wide.matches?$('#circ'):$('.peek'))?.focus({preventScroll:true});else if(T[was]){const e=$$(`#places [data-id="${was}"]`).find(e=>e.offsetWidth);e?.focus({preventScroll:true});at==='diary'&&e?.scrollIntoView({block:'nearest'})}});return}
  if(cur!==id||first==='lang'){const y=scrollY;stage(id);
   if(T[id].guide){let a;$('#page').innerHTML=wait(4);try{a=await load(id)}catch{}if(cur!==id)return;if(!a){$('#page').innerHTML=oops();return}[GUIDE,PLAN]=a}
   T[id].guide?fullPage(T[id],sec):shortPage(T[id]);if(first==='lang')return scrollTo(0,y);if(!sec){scrollTo(0,0);if(first!==true)$('h1',$('#page')).focus({preventScroll:true})}}
@@ -1064,9 +1203,10 @@ $('#smap').addEventListener('click',e=>{if(e.target.closest('.peek .x'))peek(nul
 $('#rows').addEventListener('pointerover',e=>{const a=e.target.closest('.row');if(a&&e.pointerType==='mouse'&&!$('.peek'))M.select(a.dataset.id)});
 $('#rows').addEventListener('pointerleave',()=>$('.peek')||M?.select(null));
 document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(r)return source(r.dataset.r,r);if(!e.target.closest('#src')||e.target.closest('#src .x'))source(null);
- const d=e.target.closest('[data-do]')?.dataset.do;if(d==='open'){S.open=!S.open;apply();$('#cnt .chip')?.focus()}if(d==='clear'){$('#q').value='';S.mon=0;S.open=false;$('#mon').value=0;apply();$('#q').focus()}if(d==='allopen'){S.open=true;S.circ='';S.mon=0;$('#mon').value=0;$('#q').value='';apply(false)}if(d==='again'){if(DATA){cur='';route()}else start(S)}});
+ const d=e.target.closest('[data-do]')?.dataset.do;if(d==='open'){S.open=!S.open;apply();$('#cnt .chip')?.focus()}if(d==='clear'){$('#q').value='';S.mon=0;S.open=false;$('#mon').value=0;apply();$('#q').focus()}if(d==='allopen'){S.open=true;S.circ='';S.mon=0;$('#mon').value=0;$('#q').value='';apply(false)}if(d==='visit'){const b=e.target.closest('[data-do]');visit(b.closest('[data-v]')?.dataset.v,b.dataset.t)}if(d==='photo')look(BOOK.find(v=>v.id===e.target.closest('[data-v]').dataset.v),+e.target.closest('[data-i]').dataset.i);if(d==='copy')saveCopy();if(d==='again'){if(DATA){cur='';route()}else start(S)}});
 // Tab past either end of the source note goes back to the number that opened it
 $('#src').addEventListener('keydown',e=>{if(e.key==='Tab'&&e.target===(e.shiftKey?$('a',$('#src')):$('.x',$('#src')))){e.preventDefault();source(null)}});
+$('#book').onchange=e=>{if(e.target.id==='undo'&&e.target.files[0])bringBack(e.target.files[0]),e.target.value=''};
 // a photo not saved on this phone yet is left out when there is no signal
 document.addEventListener('error',e=>{const f=e.target.closest?.('.shot');if(f)f.hidden=true},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){source(null);if(cur==='map'||cur==='list')peek(null)}});
@@ -1076,7 +1216,7 @@ const deep=()=>hash()&&hash()!=='home'&&!hash().startsWith('circuit-')&&!PL.incl
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({q:$('#q').value,from:S.from==='me'?'':S.from,circ:S.circ,mon:S.mon,open:S.open}));
 function start(o){const p=deep(),box=()=>p?['#page']:['#near','#rows'];stage(p?'page':placeOf(hash()));$('#places').classList.remove('failed');box().forEach(q=>{$(q).innerHTML=wait(5)});if(o?.from)S.from=o.from;if(o?.circ)S.circ=o.circ;if(o?.mon)S.mon=o.mon;if(o?.open)S.open=true;if(o?.q)$('#q').value=o.q;
-Promise.all([get('data/temples.json'),get('data/map.json')]).then(([d,m])=>{DATA=d;GEO=m;d.temples.forEach(t=>{T[t.id]=t;const c=d.circuits.filter(c=>c.st.some(s=>s[0]===t.id));t.key=[...t.n,...t.m,...t.dist,...(t.f||[]).flatMap(f=>f.n),...DEITY[t.d],...c.flatMap(c=>[...c.n,...c.st.filter(s=>s[0]===t.id).flatMap(s=>[s[1],s[2]])]),t.k||'',t.id].map(norm).join(' ')});home();route(true)}).catch(e=>{console.error(e);$('#places').classList.add('failed');box().forEach(q=>{$(q).innerHTML=oops()})});}
+Promise.all([get('data/temples.json'),get('data/map.json'),openBook()]).then(([d,m])=>{DATA=d;GEO=m;d.temples.forEach(t=>{T[t.id]=t;const c=d.circuits.filter(c=>c.st.some(s=>s[0]===t.id));t.key=[...t.n,...t.m,...t.dist,...(t.f||[]).flatMap(f=>f.n),...DEITY[t.d],...c.flatMap(c=>[...c.n,...c.st.filter(s=>s[0]===t.id).flatMap(s=>[s[1],s[2]])]),t.k||'',t.id].map(norm).join(' ')});home();route(true)}).catch(e=>{console.error(e);$('#places').classList.add('failed');box().forEach(q=>{$(q).innerHTML=oops()})});}
 hot?.ready?hot.ready(start):start(hot?.data);
 if(!framed&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

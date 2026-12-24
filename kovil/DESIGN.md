@@ -22,9 +22,10 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **Sources are footnotes.** Always there, never loud. A number stays on the line of the word it proves. | The guide left source numbers alone on a line |
 | **One of each.** One chip, one button, one tag. | The full guide had six styles of nearly the same button |
 | **Say what helps the person act.** Do not explain how the app works. | The first page explained what a full guide is |
-| **One place, one question.** Today says what to do now, the map says where, the list says which. On a phone each has the whole screen. | The first page on a phone held all three: the first temple of the list began at 852 px, below the screen |
-| **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app, and on a temple's page what to do there: the way, a call. | Directions and Call scrolled away with the top of `#srirangam`, and stood near the top, where one hand does not reach |
+| **One place, one question.** Today says what to do now, the map says where, the list says which, the diary says where I have been. On a phone each has the whole screen. | The first page on a phone held all three: the first temple of the list began at 852 px, below the screen |
+| **What the thumb needs stands at the bottom.** On a phone the bar there holds the places of the app, and on a temple's page what to do there: the way, a call, the diary. | Directions and Call scrolled away with the top of `#srirangam`, and stood near the top, where one hand does not reach |
 | **Read it where you need it.** A full guide has three parts: what helps at home, what helps on the spot, and what is good to read any time. One of them is open. | On a phone `#chidambaram` was 21 screens long, with the plan of the temple on the tenth |
+| **What a person writes is theirs.** It stays on the device, and the app says so in plain words. A press that would lose it asks to be repeated. | The diary: one careless Escape would have thrown away a page of notes |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
@@ -85,6 +86,10 @@ One of each. Before adding a look, use one of these.
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
 | `.shot` | a photo with its credit |
 | `.ref` | the number of a source |
+| `.sheet` | the one form of the app: from the bottom on a phone, in the middle from 740 px. Save and Cancel stay in reach |
+| `.pics` | a person's own photos, in rows of one height, each in its own shape. `.zoom` shows one on the whole screen |
+| `.been` | "Visited", "You were here": quiet, never a badge |
+| `.x` | a small button that is only a drawing: close, take out, change |
 | `.rail` | places in order, on the train line or a trip: the name, then the distance at the end of the line, as in `.row` |
 
 ## Pages
@@ -99,6 +104,8 @@ One breakpoint, **740 px**: below it one column, from it two, so that the smalle
   with its name, its list and its route. A temple that is tapped brings its own card in the same spot.
 - **List:** how many are open, search, where from and which month, the circuits, then the list. While something is typed
   the circuits step aside. A circuit's own words sit above its list: nothing above the finger moves when it is chosen.
+- **Diary:** the count, "Add a visit", the visits with the newest first, the circuits begun and how far, where it is kept,
+  the copy. The visits use the festival list (`.cal`).
 - From 740 px map and list are one place, "Temples": words and list on the left, circuits and map on the right, and the
   map stays. There one finger scrolls the page, until the reader zooms in. A search or a circuit holds in both.
 
@@ -127,6 +134,8 @@ Every page has all of these, and `tools/tests/floor.cjs` looks at them.
 - **Could not load:** what happened, and "Try again".
 - **Nothing found:** what to try, and "Clear search".
 - **No photo saved, no signal:** the photo is left out, credit and all.
+- **Nothing written yet:** what the diary is for, and "Add a visit".
+- **Cannot keep a diary here** (a private window, a page inside another page): the diary says so, the rest works.
 - **Cannot be used now:** "Back" at the first stop is dimmed and says so; it is not hidden.
 - **A long row:** the edge that has more fades.
 

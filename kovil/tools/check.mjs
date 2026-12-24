@@ -73,7 +73,7 @@ const WIDTHS = `740 739.98
   480 389.98 359`.split(/\s+/);
 const each = (re, good, why) => { for (const [, v] of css.matchAll(re)) ok(good(v.trim()), `index.html: ${v.trim()} ${why}`); };
 each(/font-size:([^;}]+)/g, v => /var\(--t[1-7]\)/.test(v) || SIZES.includes(v), 'is not one of the seven type sizes, --t1 to --t7');
-each(/border-radius:([^;}]+)/g, v => CORNERS.includes(v), 'is not one of the corners, --r, --rs or round');
+each(/border-radius:([^;}]+)/g, v => v.split(/\s+/).every(q => CORNERS.includes(q)), 'is not one of the corners, --r, --rs or round');
 each(/@media[^{]*?width:([\d.]+)px/g, v => WIDTHS.includes(v), 'px is a new breakpoint: use 740 px, where one column becomes two');
 ok(!/style="[^"]*(font-size|border-radius|margin|padding|color)\s*:/.test(html), 'index.html: a size, a space or a colour is written into the page instead of the styles');
 

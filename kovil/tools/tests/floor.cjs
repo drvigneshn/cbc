@@ -11,7 +11,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     if (o.slow) await c.route(/\/(data|fonts|photos)\//, async r => { await new Promise(f => setTimeout(f, o.slow)); r.continue().catch(() => {}); });
     const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => ok(false, 'page error ' + e.message));
-    await p.addInitScript(l => localStorage.setItem('kt-lang', l), o.l || 'en'); if (o.init) await p.addInitScript(o.init); return p;
+    await p.addInitScript(l => localStorage.setItem('kt-lang', l), o.l || 'en'); await p.addInitScript(require('./book.cjs')); if (o.init) await p.addInitScript(o.init); return p;
   };
   // text that lies on other text or on a control, and words cut in two though a line of their own block could hold them
   const clash = () => {
@@ -26,7 +26,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     R.sort((a, c) => a.y - c.y).forEach((a, i) => { for (let j = i + 1; j < R.length && R[j].y < a.b - 2; j++) { const c = R[j], f = a.e.closest('.pick'); if (!a.e.contains(c.e) && !c.e.contains(a.e) && !(f && f === c.e.closest('.pick')) && Math.min(a.z, c.z) - Math.max(a.x, c.x) > 2 && Math.min(a.b, c.b) - c.y > 2) over.push(a.s + ' × ' + c.s); } });
     return [over, cut];
   };
-  const PLACE = { '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin' }, PAGES = [...Object.keys(PLACE), '#thanjavur', '#kudumiyanmalai', '#chidambaram', '#chidambaram-at', '#chidambaram-tales'], ready = u => PLACE[u] || '#page h1';
+  const PLACE = { '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }, PAGES = [...Object.keys(PLACE), '#thanjavur', '#kudumiyanmalai', '#chidambaram', '#chidambaram-at', '#chidambaram-tales'], ready = u => PLACE[u] || '#page h1';
 
   if (part === 'shift') await Promise.all([[390, 844, 'en'], [390, 844, 'ta'], [820, 1180, 'en'], [1440, 900, 'en']].map(async ([w, h, l]) => { for (const u of PAGES) {
     const p = await mk({ w, h, l, slow: 400, init: () => { window.SHIFT = 0; new PerformanceObserver(L => L.getEntries().forEach(e => { if (!e.hadRecentInput) window.SHIFT += e.value; })).observe({ type: 'layout-shift', buffered: true }); } });
@@ -86,7 +86,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 
   if (part === 'states') {
     let p = await mk({ slow: 1200 }); await p.goto(U + '#list', { waitUntil: 'commit' }); await p.waitForSelector('#rows .skr'); ok(await p.locator('#rows .skr').count() > 2 && await p.locator('#hT').innerText() === 'Temples of Tamil Nadu' && (await p.locator('#rows [role=status]').innerText()).includes('Loading'), 'the list while loading'); await p.context().close();
-    p = await mk({ slow: 1200 }); await p.goto(U, { waitUntil: 'commit' }); await p.waitForSelector('#near .skr'); ok(await p.locator('#near .skr').count() > 2 && /^\w+day, \d+ \w+$/.test(await p.locator('#tT').innerText()) && await p.locator('#bar a').count() === 3, 'Today while loading: the date and the bar are there'); await p.context().close();
+    p = await mk({ slow: 1200 }); await p.goto(U, { waitUntil: 'commit' }); await p.waitForSelector('#near .skr'); ok(await p.locator('#near .skr').count() > 2 && /^\w+day, \d+ \w+$/.test(await p.locator('#tT').innerText()) && await p.locator('#bar a').count() === 4, 'Today while loading: the date and the bar are there'); await p.context().close();
     p = await mk({ slow: 1200 }); await p.goto(U + '#chidambaram', { waitUntil: 'commit' }); await p.waitForSelector('#page .skr'); ok(await p.locator('#page .skr').count() > 2 && await p.isHidden('#places'), 'a temple page while loading'); await p.context().close();
     p = await mk(); await p.context().route('**/data/temples.json', r => r.abort()); for (const u of ['', '#list', '#map']) { await p.goto(U + 'icon.svg'); await p.context().route('**/data/temples.json', r => r.abort()); await p.goto(U + u); await p.waitForSelector('.err >> visible=true'); ok(await p.isHidden('#smap') && await p.isHidden('#fest') && (await p.locator('.err >> visible=true').boundingBox()).y < 400, `${u || 'today'}: the message is in view`); await p.context().unroute('**/data/temples.json'); await p.click('[data-do=again] >> visible=true'); await p.waitForSelector(ready(u)); ok(u === '#map' ? await p.isVisible('#smap') : u ? await p.locator('#rows .row').count() === T.temples.length : await p.isVisible('#fest'), `${u || 'today'}: Try again brings it`); }
     await p.context().route('**/data/chidambaram.json', r => r.abort()); await p.evaluate(() => { location.hash = 'chidambaram'; }); await p.waitForSelector('#page .err'); await p.context().unroute('**/data/chidambaram.json'); await p.click('[data-do=again]'); await p.waitForSelector('.parts'); ok(await p.locator('#s-glance').isVisible(), 'Try again brings the guide');

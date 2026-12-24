@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 ## What is where
 | File | Holds |
 |---|---|
-| `index.html` | The app. No temple is written into it. Its addresses: `#today`, `#map`, `#list`, `#circuit-<id>`, `#<temple>`, `#<temple>-<part>` and `#<temple>-<section>` (`PARTS`). No element may have one of these as its `id`: the browser would scroll to it |
+| `index.html` | The app. No temple is written into it. Its addresses: `#today`, `#map`, `#list`, `#diary`, `#circuit-<id>`, `#<temple>`, `#<temple>-<part>` and `#<temple>-<section>` (`PARTS`). No element may have one of these as its `id`: the browser would scroll to it |
 | `DESIGN.md` | How it should look and behave, and why |
 | `data/temples.json` | Every temple's short entry with its opening hours, the areas, circuits, start towns and festival dates |
 | `data/<id>.json` | One full guide |
@@ -37,6 +37,13 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Words after the second run only some parts: `hours`, `floor`
    (loading, double text, focus, names, first screen), `guide`, `phone`. Look at the page on a phone width in both languages.
+
+### The diary
+A visitor's own notes and photos. They are kept in the browser (IndexedDB `kovil-thunai`, stores `visits` and `photos`) and
+never sent; the shape is written above `const books` in `index.html`. Do not rename the database or change the shape
+without a step that carries the old visits over: they exist nowhere else.
+**A browser keeps them for one web address only.** If the site moves to another address, everyone who has a diary must
+first press "Save a copy" at the old address and then "Bring back a copy" at the new one.
 
 ### Opening hours
 Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, more], ...], "tel", "x", "vary"}`.

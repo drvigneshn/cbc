@@ -162,10 +162,10 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   }
 
   if (part === 'a11y') {
-    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#chidambaram', '#chidambaram-at', '#chidambaram-tales', '#thanjavur'].map(u => [dark, l, u])));
+    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#diary', '#chidambaram', '#chidambaram-at', '#chidambaram-tales', '#thanjavur'].map(u => [dark, l, u])));
     await Promise.all([0, 1, 2, 3, 4].map(async () => { while (J.length) {
-      const [dark, l, u] = J.shift(), p = await mk({ dark, l, w: 390 }); await p.goto(U + u); await p.waitForSelector({ '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin' }[u] || '#page h1'); await p.waitForTimeout(300);
-      const r = await p.evaluate(() => {
+      const [dark, l, u] = J.shift(), p = await mk({ dark, l, w: 390 }); if (u === '#diary') await p.addInitScript(require('./book.cjs')); await p.goto(U + u); await p.waitForSelector({ '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }[u] || '#page h1'); await p.waitForTimeout(300);
+      const look = () => p.evaluate(() => {
         const out = { small: [], tiny: [], con: [], noname: [] };
         document.querySelectorAll('details').forEach(d => { d.open = true; });
         const lum = c => { const f = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
@@ -179,15 +179,16 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
           const f = rgb(s.color), b = bg(e), a = lum(f), c = lum(b), q = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); const need = z >= 24 || (z >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5;
           const k = (e.className || e.tagName) + s.color + b; if (q < need && !seen.has(k)) { seen.add(k); out.con.push((e.className || e.tagName) + ' ' + q.toFixed(2) + ' "' + t.textContent.trim().slice(0, 24) + '"'); }
         }
-        for (const e of document.querySelectorAll('a,button,input,select,summary')) {
+        for (const e of document.querySelectorAll('a,button,input,select,textarea,summary')) {
           if (e.closest('[hidden]')) continue; const r = e.getBoundingClientRect(); if (!r.width) continue;
-          const inline = e.tagName === 'A' && getComputedStyle(e).display === 'inline'; if (r.height < 40 && !inline && !e.matches('.ref,.skip')) out.small.push((e.className || e.tagName) + ' ' + Math.round(r.height));
-          if (!(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length)) out.noname.push(e.outerHTML.slice(0, 60));
+          const inline = e.tagName === 'A' && getComputedStyle(e).display === 'inline'; if (r.height < 40 && !inline && !e.matches('.ref,.skip,.vh')) out.small.push((e.className || e.tagName) + ' ' + Math.round(r.height));
+          if (!(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length || e.querySelector('img')?.alt)) out.noname.push(e.outerHTML.slice(0, 60));
         }
         out.h1 = document.querySelectorAll('h1').length; const ids = [...document.querySelectorAll('[id]')].map(e => e.id); out.dup = ids.filter((x, i) => ids.indexOf(x) !== i); return out;
       });
-      const tag = `${dark ? 'dark' : 'light'} ${l} ${u || 'today'}`;
-      ok(!r.tiny.length, tag + ' text under 13px: ' + [...new Set(r.tiny)].slice(0, 5)); ok(!r.con.length, tag + ' contrast: ' + r.con.slice(0, 8).join(' | ')); ok(!r.small.length, tag + ' small targets: ' + [...new Set(r.small)].slice(0, 6)); ok(!r.noname.length, tag + ' unnamed: ' + r.noname); ok(!r.dup.length, tag + ' duplicate ids ' + r.dup);
+      const R = [[u || 'today', await look()]]; if (u === '#diary') { await p.click('#book li .x'); R.push(['the sheet', await look()]); }
+      for (const [name, r] of R) { const tag = `${dark ? 'dark' : 'light'} ${l} ${name}`;
+      ok(!r.tiny.length, tag + ' text under 13px: ' + [...new Set(r.tiny)].slice(0, 5)); ok(!r.con.length, tag + ' contrast: ' + r.con.slice(0, 8).join(' | ')); ok(!r.small.length, tag + ' small targets: ' + [...new Set(r.small)].slice(0, 6)); ok(!r.noname.length, tag + ' unnamed: ' + r.noname); ok(!r.dup.length, tag + ' duplicate ids ' + r.dup); }
       await p.context().close();
     } }));
   }
