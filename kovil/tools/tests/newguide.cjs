@@ -1,0 +1,62 @@
+// A second guide made of data only, slow loading, and what survives a new version. Run by tools/test.cjs
+const { chromium } = require('playwright');
+const fs = require('fs');
+const U = process.env.KOVIL, D = __dirname + '/../../data/';
+const T = JSON.parse(fs.readFileSync(D + 'temples.json', 'utf8')), G = JSON.parse(fs.readFileSync(D + 'chidambaram.json', 'utf8'));
+let bad = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
+// the smallest guide allowed: no bronze, curtain, walk, plan, verse, stories, trips or checks
+const mini = { id: 'sirkazhi', checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], open: [['04:30', '12:00'], ['16:00', '23:30']], openr: ['b'], opennote: ['Note', 'குறிப்பு'], puja: ['05:00'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
+  reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: G.reach.rail.line }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
+  stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', 'palani'] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
+const T2 = JSON.parse(JSON.stringify(T)); T2.temples.find(t => t.id === 'sirkazhi').guide = 1;
+(async () => {
+  const b = await chromium.launch();
+  const mk = async (o = {}) => {
+    const c = await b.newContext({ viewport: { width: o.w || 390, height: 844 }, reducedMotion: 'reduce' });
+    await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    if (o.two) { await c.route('**/data/temples.json', r => r.fulfill({ json: T2 })); await c.route('**/data/sirkazhi.json', async r => { if (o.slow) await new Promise(f => setTimeout(f, o.slow)); await r.fulfill({ json: mini }); }); }
+    const p = await c.newPage(); p.setDefaultTimeout(4000);
+    p.on('pageerror', e => ok(false, 'page error ' + e.message)); if (!o.fail) p.on('console', m => { if (m.type() === 'error') ok(false, 'console ' + m.text()); });
+    if (o.init) await p.addInitScript(o.init, o.arg);
+    return p;
+  };
+  const go = (p, h) => p.evaluate(h => { location.hash = h; }, h);
+  await Promise.all([(async () => {
+    for (const w of [360, 1280]) {
+      const p = await mk({ two: 1, w }); await p.goto(U); await p.waitForSelector('#list .row');
+      ok((await p.locator('#hS').innerText()).includes('Chidambaram, Sirkazhi'), 'home names both guides: ' + await p.locator('#hS').innerText());
+      await go(p, 'sirkazhi'); await p.waitForSelector('.secnav');
+      const secs = await p.$$eval('.secnav a', e => e.map(a => a.dataset.s)); ok(secs.join() === 'glance,when,special,stories,reach,sources', 'only the sections it has: ' + secs);
+      ok(await p.locator('#s-secret,#s-walk,.verse,#s-linked,#s-trips,#s-checks,#town,.dot,#act').count() === 0, 'nothing of Chidambaram is drawn');
+      ok(await p.locator('.refs li').count() === 2, 'its own sources');
+      ok(await p.locator('.rail .me').innerText() === 'Sirkazhi' && await p.locator('.rail a[href="#chidambaram"]').count() === 1, 'its own stop on the line');
+      ok(!/undefined|null|NaN|\[object/.test(await p.locator('#page').innerText()), 'blank value');
+      const day = await p.$eval('.day', d => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll('.op')].every(e => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }); ok(day, 'a 4:30 opening and an 11:30 pm closing stay inside the day bar');
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 0, w + ' overflow ' + over);
+      await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(await p.locator('.refs li').count() === Object.keys(G.refs).length && await p.locator('#town svg').count() === 1, 'and back to the full Chidambaram guide');
+      await go(p, 'palani'); await p.waitForSelector('#tie h3'); ok((await p.locator('#tie').innerText()).includes('Its link with Sirkazhi'), 'a short entry shows a story from the second guide');
+      await go(p, 'govindaraja'); await p.waitForSelector('#tie h3'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('In the same court as Nataraja.'), 'link reads right from the other side: ' + t);
+      await p.context().close();
+    }
+  })(), (async () => {
+    // leaving before a slow guide has arrived
+    const p = await mk({ two: 1, slow: 900 }); await p.goto(U); await p.waitForSelector('#list .row');
+    await go(p, 'sirkazhi'); await p.waitForTimeout(80); await go(p, 'home'); await p.waitForTimeout(1300);
+    ok(await p.locator('#home').isVisible() && await p.locator('#page').isHidden() && await p.title() === 'Kovil Thunai', 'home stays when the guide arrives late');
+    await go(p, 'palani'); await p.waitForSelector('#page h1'); ok((await p.locator('#page h1').innerText()).includes('Dhandayuthapani') || (await p.title()).length > 14, 'next page is its own'); await p.context().close();
+  })(), (async () => {
+    // a guide that cannot be fetched says so, and works on the next try
+    const p = await mk({ fail: 1 }); await p.goto(U); await p.waitForSelector('#list .row'); await p.context().route('**/data/chidambaram.json', r => r.abort());
+    await go(p, 'chidambaram'); await p.waitForSelector('.err'); ok((await p.locator('.err').innerText()).includes('could not load'), 'message when it cannot load');
+    await go(p, 'home'); await p.context().unroute('**/data/chidambaram.json'); await go(p, 'chidambaram'); await p.waitForSelector('#plan svg'); ok(true, 'second try'); await p.context().close();
+  })(), (async () => {
+    // claude.hot: what was typed comes back after a new version
+    const init = d => { window.claude = { hot: { data: d, snapshot: f => { window.SNAP = f; }, ready: f => setTimeout(() => f(d), 30) } }; };
+    const p = await mk({ init, arg: null }); await p.goto(U); await p.waitForSelector('#list .row'); await p.click('#chips [data-c="bhoota"]'); await p.fill('#q', 'siva'); await p.selectOption('#from', 'Madurai'); await p.waitForTimeout(260);
+    const s = await p.evaluate(() => window.SNAP()); ok(s.q === 'siva' && s.from === 'Madurai' && s.circ === 'bhoota' && JSON.stringify(s) === JSON.stringify(JSON.parse(JSON.stringify(s))), 'state is kept ' + JSON.stringify(s)); await p.context().close();
+    const q = await mk({ init, arg: { q: 'murugan', from: 'Salem', circ: '' } }); await q.goto(U); await q.waitForSelector('#list .row'); ok(await q.inputValue('#q') === 'murugan' && await q.inputValue('#from') === 'Salem' && await q.locator('#list .row').count() < T.temples.length, 'state is put back'); await q.context().close();
+    const r = await mk({ init, arg: { circ: 'bhoota' } }); await r.goto(U); await r.waitForSelector('#list .row'); ok(await r.locator('#list .row').count() === T.circuits.find(c => c.id === 'bhoota').st.length, 'circuit is put back'); await r.context().close();
+  })()]);
+  console.log('second guide', n - bad, 'passed', bad, 'failed'); await b.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('CRASH', e.message.slice(0, 500)); process.exit(1); });

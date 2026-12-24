@@ -1,0 +1,16 @@
+{
+  "name": "Kovil Thunai: temples of Tamil Nadu",
+  "short_name": "Kovil Thunai",
+  "description": "A free Tamil and English guide to the temples of Tamil Nadu.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b02a18",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

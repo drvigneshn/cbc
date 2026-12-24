@@ -1,0 +1,61 @@
+// Checks the data files. Run after every change:  node tools/check.mjs
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+const D = new URL('..', import.meta.url).pathname, read = f => JSON.parse(readFileSync(D + f, 'utf8'));
+const bad = [], ok = (c, m) => c || bad.push(m);
+const isTa = s => /[\u0b80-\u0bff]/.test(s), str = v => typeof v === 'string';
+const list = read('data/temples.json'), html = readFileSync(D + 'index.html', 'utf8'), sw = readFileSync(D + 'sw.js', 'utf8');
+const ids = new Set(list.temples.map(t => t.id)), circ = new Set(list.circuits.map(c => c.id)), areas = new Set(list.areas.map(a => a.id));
+const keysOf = name => new Set([...html.match(new RegExp(`const ${name}=\\{(.*?)\\};`))[1].matchAll(/(\w+):\[/g)].map(m => m[1]));
+const deity = keysOf('DEITY'), type = keysOf('TYPE');
+
+const pair = (v, at) => ok(Array.isArray(v) && v.length === 2 && v.every(s => str(s) && s.trim()) && isTa(v[1]) && !isTa(v[0]), `${at}: needs [English, Tamil]`);
+// Every [English, Tamil] pair must have both, the right way round
+const TEXT = new Set('t x n a b c v k by cap alt lead opennote festlead festnote srcnote'.split(' '));
+function pairs(v, at) {
+  if (Array.isArray(v)) {
+    if (v.length === 2 && v.every(str) && (isTa(v[0]) || isTa(v[1]))) { ok(v[0].trim() && !isTa(v[0]), `${at}: the first text should be English: ${v[0]}`); ok(isTa(v[1]), `${at}: the second text should be Tamil: ${v[1]}`); }
+    v.forEach((x, i) => pairs(x, `${at}[${i}]`));
+  } else if (v && typeof v === 'object') for (const k in v) { if (TEXT.has(k) && Array.isArray(v[k]) && v[k].every(str)) pair(v[k], `${at}.${k}`); pairs(v[k], `${at}.${k}`); }
+  else if (str(v)) ok(!/TODO|\?\?\?|lorem/i.test(v), `${at}: unfinished text`);
+}
+const day = (d, at) => ok(/^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d)), `${at}: bad date ${d}`);
+
+pairs(list, 'temples.json');
+ok(ids.size === list.temples.length, 'two temples share an id');
+for (const t of list.temples) {
+  const at = `temple ${t.id}`;
+  ok(/^[a-z0-9-]+$/.test(t.id), `${at}: id must be small letters, digits and hyphens`);
+  for (const k of ['n', 'm', 's', 'dist']) pair(t[k], `${at}.${k}`);
+  ok(deity.has(t.d), `${at}: unknown deity ${t.d}`); ok(areas.has(t.a), `${at}: unknown area ${t.a}`);
+  ok(t.ll[0] > 7.9 && t.ll[0] < 14.2 && t.ll[1] > 76 && t.ll[1] < 80.6, `${at}: ${t.ll} is outside the map`);
+  ok(t.stn?.length === 4 && t.stn[3] >= 0, `${at}: station should be [English, Tamil, code, km]`);
+  ok(![...ids].some(o => o !== t.id && o.startsWith(t.id + '-')), `${at}: another id starts with it, so its links would clash`);
+}
+for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [...c.st.map(s => s[0]), ...c.path, ...(c.star ? [c.star] : [])]) ok(ids.has(i), `circuit ${c.id}: no temple ${i}`); }
+list.events.forEach((e, i) => { day(e.d, e.n[0]); if (e.d2) day(e.d2, e.n[0]); ok(!i || e.d >= list.events[i - 1].d, `events must be in date order: ${e.n[0]}`); ok(list.temples.find(t => t.id === e.t)?.guide, `event ${e.n[0]}: ${e.t} has no full guide to link to`); });
+
+const files = ['data/temples.json', 'data/map.json'];
+for (const t of list.temples.filter(t => t.guide)) {
+  const f = `data/${t.id}.json`; if (!existsSync(D + f)) { bad.push(`${f} is missing`); continue; }
+  const g = read(f), used = new Set(); files.push(f); pairs(g, t.id); ok(g.id === t.id, `${f}: id is ${g.id}`); day(g.checked, `${f}.checked`);
+  let plan; if (g.plan) { files.push(`data/${t.id}-plan.json`); plan = read(`data/${t.id}-plan.json`); pairs(plan, t.id + '-plan'); }
+  for (const k of ['gate', 'lead', 'photo', 'facts', 'open', 'openr', 'puja', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
+  // sources: each number on the page has one, and none is listed without being used
+  const src = (v, at) => { for (const k in v || {}) { const x = v[k]; if (['r', 'openr', 'festr', 'tr'].includes(k) && Array.isArray(x) && x.every(str)) x.forEach(r => { used.add(r); ok(g.refs[r], `${at}: no source called ${r}`); }); else if (x && typeof x === 'object' && k !== 'refs') src(x, at); } };
+  src(g, f); list.events.filter(e => e.t === t.id).forEach(e => src(e, `event ${e.n[0]}`));
+  for (const r in g.refs) { const [n, u, k] = g.refs[r]; ok(used.has(r), `${f}: source ${r} is never used`); ok(/^https:\/\//.test(u), `${f}: source ${r} needs an https link`); ok(n && type.has(k), `${f}: source ${r} has unknown type ${k}`); }
+  const need = (v, at) => v.forEach((s, i) => ok(s.r?.length, `${f}: ${at} ${i + 1} has no source`));
+  need(g.facts, 'fact'); need(g.special, 'special'); need(g.stories || [], 'story'); need(g.checks || [], 'check');
+  for (const s of g.stories || []) { ok(['legend', 'history'].includes(s.g) && ['trad', 'rec', 'diff'].includes(s.k), `${f}: story ${s.t[0]} needs g legend|history and k trad|rec|diff`); (s.go || []).forEach(i => ok(ids.has(i), `${f}: story links to ${i}`)); }
+  for (const l of g.links || []) { ok(l.c ? circ.has(l.c) : l.p?.length, `${f}: connected group ${l.id}`); (l.p || []).forEach(p => ok(ids.has(p[0]), `${f}: connected temple ${p[0]}`)); }
+  for (const s of g.walk?.s || []) ok(g.walk.path[s.i] && plan && (plan.b[s.b] || s.b === 'tank'), `${f}: walk stop ${s.n[0]}`);
+  for (const s of g.reach.rail.line) ok(!s[4] || ids.has(s[4]), `${f}: line stop ${s[0]}`);
+  (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { files.push(v[k].src); ok(existsSync(D + v[k].src), `${f}: ${v[k].src} is missing`); ok(v[k].alt && v[k].cap, `${f}: ${v[k].src} needs alt and cap`); } img(v[k]); } })(g);
+}
+list.temples.forEach(t => t.img && files.push(t.img.src));
+readdirSync(D + 'fonts').filter(f => f.endsWith('.woff2')).forEach(f => files.push('fonts/' + f));
+for (const f of files) ok(sw.includes(`'${f}'`), `sw.js: add ${f} to FILES, or it will not open offline`);
+for (const [, f] of sw.match(/FILES = \[([^\]]*)\]/)[1].matchAll(/'([\w./-]+\.\w+)'/g)) ok(existsSync(D + f), `sw.js lists ${f}, which is not there`);
+
+console.log(bad.length ? bad.map(m => '  ' + m).join('\n') + `\n${bad.length} to fix` : `All good: ${list.temples.length} temples, ${files.filter(f => /^data\/(?!temples|map)/.test(f) && !f.includes('-plan')).length} full guide(s), ${list.circuits.length} circuits, ${list.events.length} festival dates.`);
+process.exit(bad.length ? 1 : 0);
