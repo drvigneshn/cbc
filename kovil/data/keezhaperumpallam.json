@@ -1,0 +1,67 @@
+{
+"id":"keezhaperumpallam",
+"checked":"2026-12-25",
+"gate":[11.13501, 79.83555],
+"lead":["Ketu has the head of a snake and the body of a man. In other temples he is one of nine. Here he has a shrine to himself, and folds his hands to Shiva.", "பாம்புத் தலை, மனித உடல்: அவர்தான் கேது. மற்றக் கோயில்களில் ஒன்பது பேரில் ஒருவர். இங்கே அவருக்குத் தனிச் சன்னதி; சிவனை நோக்கிக் கைகூப்பி வணங்குகிறார்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Naganathar, Shiva under the snake’s name", "நாகநாதர்; நாகத்தின் பெயர் தாங்கிய சிவன்"], "r": ["dm"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Soundaranayaki", "சௌந்தரநாயகி"], "r": ["dm"]},
+{"k": ["Planet", "கிரகம்"], "v": ["Ketu, facing west to Shiva", "கேது; சிவனை நோக்கி, மேற்குப் பார்த்தவர்"], "r": ["dm", "wp"]},
+{"k": ["Ganesha", "விநாயகர்"], "v": ["Anugraha Vinayakar", "அனுக்கிரக விநாயகர்"], "r": ["dm", "wp"]},
+{"k": ["Tree", "தல மரம்"], "v": ["Bamboo", "மூங்கில்"], "r": ["dm"]},
+{"k": ["Tank", "தீர்த்தம்"], "v": ["Naga Theertham", "நாக தீர்த்தம்"], "r": ["dm"]},
+{"k": ["Thevaram", "தேவாரம்"], "v": ["Named by Appar, but without a hymn of its own", "அப்பர் பெயர் சொன்ன வைப்புத் தலம்; தனிப் பதிகம் இல்லை"], "r": ["wp"]},
+{"k": ["Looked after by", "நிர்வாகம்"], "v": ["The state’s HR&CE Department", "இந்து சமய அறநிலையத் துறை"], "r": ["wp"]}
+],
+"tips":[
+{"t": ["Share the rice here", "சாதத்தை இங்கேயே பகிருங்கள்"], "x": ["Ketu’s offering is rice with horse gram, salt and pepper, cooked at the temple. Give it out before you leave: it must not be taken home.", "கேதுவின் நிவேதனம் கொள்ளுப்பொடி, உப்பு, மிளகு கலந்த சாதம்; கோயிலிலேயே செய்து தருகிறார்கள். அங்கேயே பகிர்ந்துவிட வேண்டும், வீட்டுக்கு எடுத்துச் செல்லக் கூடாது."], "r": ["dm"]},
+{"t": ["Rahu kalam and Yamagandam", "ராகு காலமும் எமகண்டமும்"], "x": ["Ketu’s special bath and puja are held in these two spells of the day. Saturday, Monday and your own birth star are the favoured days.", "கேதுவுக்குச் சிறப்பு அபிஷேகமும் பூசையும் இந்த நேரங்களில்தான். சனி, திங்கள், உங்கள் ஜன்ம நட்சத்திர நாள் விசேஷம்."], "r": ["dm"]},
+{"t": ["Shiva first", "முதலில் சிவன்"], "x": ["Those who come because of their horoscope go to Naganathar first, and only then to Ketu, with red oleander and seven lamps.", "ஜாதகத்துக்காக வருபவர்கள் முதலில் நாகநாதரை வணங்குவர். பிறகே கேது; அவருக்குச் செவ்வரளி மலரும் ஏழு தீபமும்."], "r": ["dm"]}
+],
+"festlead":["Ketu goes out in procession only at the Vasuki festival, and when he changes sign.", "வாசுகி உற்சவத்தின்போதும் கேதுப் பெயர்ச்சியின்போதும் மட்டுமே வீதியுலா வருவார் கேது."],
+"festr":["dm"],
+"year":[
+{"k": ["March – April", "பங்குனி"], "v": ["The Vasuki festival. On the third day Shiva appears to Ketu.", "வாசுகி உற்சவம். மூன்றாம் நாள் கேதுவுக்குச் சிவன் காட்சி தருவார்."], "r": ["dm"]},
+{"k": ["When Ketu changes sign", "கேதுப் பெயர்ச்சி"], "v": ["A fire rite that anyone may join without paying, and a meal for thousands", "கட்டணமின்றி யாரும் பங்கேற்கும் ஹோமம்; பல ஆயிரம் பேருக்கு அன்னதானம்"], "r": ["dm"]},
+{"k": ["Also kept", "மேலும்"], "v": ["Shivaratri, Margazhi Thiruvathirai, Panguni Uthiram and Annabhishekam in Aippasi", "சிவராத்திரி, மார்கழித் திருவாதிரை, பங்குனி உத்திரம், ஐப்பசி அன்னாபிஷேகம்"], "r": ["dm", "wp"]}
+],
+"festnote":["The temple announces the dates.", "தேதிகளைக் கோயில் அறிவிக்கும்."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["Nothing to fear", "பயப்பட வேண்டாம்"], "x": ["Ketu is on a lion seat, his palms joined. He is called the giver of wisdom, and people say that no one need be afraid of him here.", "சிம்ம பீடத்தில், இரு கை கூப்பிய கோலம். ஞானம் தருபவர் என்பர்; இங்கே அவரைக் கண்டு யாரும் பயப்பட வேண்டியதில்லை."], "r": ["dm"]},
+{"t": ["Two Suns", "இரண்டு சூரியன்"], "x": ["There is no group of nine planets here. Near Ketu are Saturn and two Suns: one has his special puja from Thai to Aani, the other from Aadi to Margazhi.", "நவக்கிரகச் சன்னதி இங்கே இல்லை. கேதுவின் அருகே சனியும் இரண்டு சூரியன்களும்: தை முதல் ஆனி வரை ஒருவருக்கு விசேஷ பூசை, ஆடி முதல் மார்கழி வரை மற்றவருக்கு."], "r": ["dm"]},
+{"t": ["One grain, seven dishes", "ஒரே தானியம், ஏழு உணவு"], "x": ["Seven is Ketu’s number. When he changes sign, horse gram goes into the fire in seven ways: whole, powdered, and as rice, pongal, vadai, payasam and balls.", "கேதுவின் எண் ஏழு. பெயர்ச்சி நாளில் கொள்ளை ஏழு விதமாக ஹோமத்தில் இடுவர்: தானியம், பாயசம், சூரணம், வடை, சாதம், பொங்கல், உருண்டை."], "r": ["dm"]},
+{"t": ["A baby’s first rice", "குழந்தையின் முதல் சோறு"], "x": ["The temple is known for Annaprasanam, the rite in which a baby is given rice for the first time.", "குழந்தைக்கு முதன்முதலில் சோறு ஊட்டும் அன்னப்பிராசனச் சடங்குக்குப் பெயர் பெற்ற கோயில்."], "r": ["wp"]}
+],
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The rope that grieved", "வருந்திய கயிறு"], "x": ["The gods and the demons churned the sea of milk for nectar, with the great snake Vasuki for a rope. Worn out, the snake spat poison, and Shiva swallowed it to save them all. Vasuki grieved over it, and did penance here. Shiva came, praised what the snake had borne for others, and stayed under its name: Naganathar.", "அமுதம் பெறப் பாற்கடலைக் கடைந்தபோது, வாசுகிப் பாம்பே கயிறு. களைத்துப்போன பாம்பு விஷத்தைக் கக்கியது; சிவன் அதை விழுங்கி எல்லோரையும் காத்தார். தன்னால் இப்படி ஆயிற்றே என வருந்தி, இங்கே தவமிருந்தது வாசுகி. காட்சி தந்த சிவன் அதன் தியாகத்தைப் பாராட்டினார்; நாகத்தின் பெயரையே தாங்கி நாகநாதராக அமர்ந்தார்."], "r": ["dm", "wp"], "go": []},
+{"g": "legend", "k": "trad", "t": ["Two halves of a demon", "ஓர் அசுரனின் இரு பாதிகள்"], "x": ["Vishnu cut off the head of the demon Svarbhanu, but he could not die. His two halves became Rahu and Ketu. When the sun or the moon goes dark, the old story says that they have swallowed it. Rahu’s own temple is at Thirunageswaram.", "சுவர்பானு என்ற அசுரனின் தலையை வெட்டினார் திருமால்; அவனுக்கோ சாவு இல்லை. இரு பாதிகளும் ராகு, கேது ஆயின. சூரியனும் சந்திரனும் மறையும்போது இவர்களே விழுங்கினர் என்கிறது பழங்கதை. ராகுவுக்குரிய கோயில் திருநாகேஸ்வரம்."], "r": ["ketu", "nag"], "go": ["thirunageswaram"]},
+{"g": "history", "k": "rec", "t": ["A planet you cannot see", "கண்ணுக்குத் தெரியாத கிரகம்"], "x": ["There is no planet called Ketu in the sky. Rahu and Ketu are the two points where the paths of the sun and the moon cross, and eclipses come when both are at those points. The points go once round in 18.6 years: about a year and a half in each sign.", "வானில் கேது என்றொரு கிரகம் இல்லை. சூரியனின் பாதையும் சந்திரனின் பாதையும் வெட்டிக்கொள்ளும் இரு புள்ளிகளே ராகு, கேது. இருவரும் அங்கே வரும்போதுதான் கிரகணம். அப்புள்ளிகள் ஒரு சுற்று வர 18.6 ஆண்டு: ஒரு ராசிக்குச் சுமார் ஒன்றரை ஆண்டு."], "r": ["ketu"], "go": []},
+{"g": "history", "k": "rec", "t": ["Chola, Nayak, and now", "சோழர், நாயக்கர், இன்று"], "x": ["The first temple is thought to be the work of the Cholas. The building you see is from Nayak times, the 16th century, and the flat gateway is recent.", "முதல் கோயில் சோழர் பணி எனக் கருதப்படுகிறது. இன்றுள்ள கட்டடம் 16-ஆம் நூற்றாண்டு, நாயக்கர் காலம். தட்டையான நுழைவாயில் அண்மையில் கட்டியது."], "r": ["wp"], "go": []}
+],
+"links":[
+{"id": "graha", "n": ["Nine planets", "நவக்கிரகங்கள்"], "c": "graha"},
+{"id": "tale", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["thirukkadaiyur", "The nectar from the churning took root there as a linga.", "கடைந்த அமுதம் லிங்கமாக வேரூன்றிய இடம்.", "11.5"], ["thirunageswaram", "The temple of Rahu, the other half.", "மறுபாதியான ராகுவின் தலம்.", "55"]], "r": ["tmk", "nag", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["thiruvenkadu", "Mercury, Aghora and three tanks.", "புதன், அகோர மூர்த்தி, மூன்று குளங்கள்.", "6.5"], ["vaitheeswaran", "Shiva the doctor, and the Mars temple.", "வைத்தியராகச் சிவன்; செவ்வாய்த் தலம்.", "20"], ["sirkazhi", "Where the child Sambandar began to sing.", "ஞானசம்பந்தர் பாடத் தொடங்கிய இடம்.", "20"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["Four planets in a day", "ஒரே நாளில் நான்கு கிரகத் தலங்கள்"], "km": 92, "mode": "driving", "x": ["Mars, Mercury, Ketu and Saturn, with Abirami on the way. The town of Mayiladuthurai says that all nine can be seen in one day.", "செவ்வாய், புதன், கேது, சனி; வழியில் அபிராமி. ஒன்பதையுமே ஒரே நாளில் பார்க்கலாம் என்கிறது மயிலாடுதுறை நகராட்சி."], "r": ["osm", "utm"], "s": [["vaitheeswaran", 0], ["thiruvenkadu", 14], ["keezhaperumpallam", 7], ["thirukkadaiyur", 11], ["thirunallar", 22], ["vaitheeswaran", 38]]},
+{"n": ["Down the coast", "கடலோரமாகத் தெற்கே"], "km": 61, "mode": "driving", "x": ["One way, ending near Karaikal. The Danish fort at Tharangambadi was built in 1620; its museum is shut on Fridays.", "ஒரு வழிப் பயணம்; காரைக்கால் அருகே முடியும். தரங்கம்பாடியில் 1620-இல் கட்டிய டேனியர் கோட்டை; அதன் அருங்காட்சியகத்துக்கு வெள்ளிக்கிழமை விடுமுறை."], "r": ["osm", "mv"], "s": [["sirkazhi", 0], ["thiruvenkadu", 14], [["Poompuhar", "பூம்புகார்", 11.1441, 79.8551], 8], ["keezhaperumpallam", 4], ["thirukkadaiyur", 11], [["Tharangambadi fort", "தரங்கம்பாடி கோட்டை", 11.0247, 79.8556], 8], ["thirunallar", 16]]}
+],
+"reach":{"rail": {"x": ["Sirkazhi (SY), on the main line from Chennai Egmore, is about 22 km away by road.", "சென்னை எழும்பூர் முதன்மைப் பாதையிலுள்ள சீர்காழி (SY) நிலையத்திலிருந்து சாலை வழி சுமார் 22 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["Buses are few on ordinary days. More transport is arranged when Ketu changes sign.", "சாதாரண நாட்களில் பேருந்துகள் குறைவு. கேதுப் பெயர்ச்சியின்போது கூடுதல் வசதி உண்டு."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Poompuhar", "பூம்புகார்", 4, "Poompuhar, Tamil Nadu"], ["Tharangambadi", "தரங்கம்பாடி", 16, "Tharangambadi, Tamil Nadu"], ["Sirkazhi", "சீர்காழி", 20, "Sirkazhi, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 23, "Mayiladuthurai, Tamil Nadu"], ["Karaikal", "காரைக்கால்", 29, "Karaikal, Puducherry"], ["Chidambaram", "சிதம்பரம்", 40, "Chidambaram, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 59, "Kumbakonam, Tamil Nadu"], ["Chennai", "சென்னை", 260, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["A visit to the temple", "கோயில் தரிசனம்"], "u": "https://www.youtube.com/watch?v=VA80tOWGB5g"},
+{"k": "watch", "t": ["The temple of Ketu", "கேது தலம்"], "u": "https://www.youtube.com/watch?v=hAJfYpMddnE"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/கீழப்பெரும்பள்ளம்_நாகநாதர்_கோயில்"}
+],
+"refs":{
+"dm": ["Naganathaswamy Temple, Keezhaperumpallam, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=212", "press"],
+"wp": ["Nagannathaswamy Temple, Keelaperumpallam, Wikipedia", "https://en.wikipedia.org/wiki/Nagannathaswamy_Temple,_Keelaperumpallam", "ency"],
+"ketu": ["Ketu (mythology), Wikipedia", "https://en.wikipedia.org/wiki/Ketu_(mythology)", "ency"],
+"nag": ["Tirunageswaram Naganathar Temple, Wikipedia", "https://en.wikipedia.org/wiki/Tirunageswaram_Naganathar_Temple", "ency"],
+"tmk": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari (1961), Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_2/கடவூர்_கால_சம்ஹாரர்", "book"],
+"mv": ["Places of interest, Mayiladuthurai District", "https://mayiladuthurai.nic.in/place-of-interest/", "gov"],
+"utm": ["Places of interest, Mayiladuthurai Municipality", "https://www.tnurbantree.tn.gov.in/mayiladuthurai/places-of-interest/", "gov"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/11.13501/79.83555", "map"]
+}
+}

@@ -28,6 +28,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **What a person writes is theirs.** It stays on the device, and the app says so in plain words. A press that would lose it asks to be repeated. | The diary: one careless Escape would have thrown away a page of notes |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
+| **Not everyone can stand out.** On the map of the whole state only Chidambaram is drawn large. The other full guides are from five times closer, or inside a circuit. | `#map` with 16 full guides: their large towers were one red lump in the corner, and their names lay on it |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
 
 ## Colour
@@ -62,7 +63,12 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
 - Tamil is set at 97% with taller lines (`html[lang=ta]`), so that both languages look the same size.
 - A temple's name never breaks inside a word, and a long one steps down until it takes three lines. `fitted()` measures
   it, `.nm` sets the size: 24 px at the least on a phone of 360 px.
-- Names drawn on maps and plans stay in px. They belong to the drawing.
+- The card on the map holds to the same rule: there the name steps down first (15 px at the least), then the picture.
+- Names drawn on maps and plans stay in px. They belong to the drawing. A name that must cover another temple's sign takes
+  the side where it covers least of it.
+- A Tamil ending stays on the line of its number, as in 14-ஆவது: `tie()` sees to it. A long word that would be cut in the
+  narrow column of `.facts` is written another way.
+- A line of verse that has to wrap goes on a little further in, so that the poem's own lines can still be counted.
 
 ## Space, corners, depth
 - Space: `--s1` 4, `--s2` 8, `--s3` 12, `--s4` 18 (the page's side margin), `--s5` 28, `--s6` 48 px (between sections).
@@ -125,7 +131,11 @@ sight:
 A part opens at its top, or where it was left; pressed again, it goes to its top. "Back" leaves the guide, however many
 parts were opened. The jumps to the sections of a part scroll away on a phone; from 740 px they stand beside the parts, and
 the one in view is marked. White and tint take turns; red, turmeric and black grounds are for the verse, the bronze and the
-curtain only. The bronze of Chidambaram rises behind the name without a frame; other guides show a photo there.
+curtain, or the drawing that stands in its place, only. The bronze of Chidambaram rises behind the name without a frame; other guides show a photo there.
+
+A guide shows only what it has: no plan, no verse, no drawing is ever hinted at. A walk without a plan is a numbered list,
+the order of worship. A drawing that changes at a press tells one story, needs no words inside it, and stays in the
+colours above. A single trip fills the width of a phone; two or more slide, with the edge of the next in sight.
 
 ## States
 Every page has all of these, and `tools/tests/floor.cjs` looks at them.

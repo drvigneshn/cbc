@@ -1,7 +1,7 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. Chidambaram has the first full guide; the other temples are short entries.
+It grows area by area. The 16 temples of Chidambaram and Sirkazhi have full guides; the other 42 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -28,7 +28,8 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
    `ll` latitude and longitude, `stn` nearest main station and km, `o` the opening hours, `f` the big festivals, `src` the
    sources (all three below), `wiki` the exact article titles `[English, Tamil]` (one string if there is only an English article),
    `img` a photo (see below), `rk` which name wins when the map is crowded, `k` other spellings people type.
-2. **Full guide**: copy `data/chidambaram.json`, change `id`, and set `"guide": true` on its line in `temples.json`.
+2. **Full guide**: copy `data/thirunallar.json` (`data/chidambaram.json` has more in it than most temples need), change
+   `id`, and set `"guide": true` on its line in `temples.json`. Its `src` there is then no longer needed. See below.
    It needs `puja`, the times of the pujas, and `pujar`, their sources; its hours stay in `temples.json`.
    Leave out any part the temple does not need (`acts`, `verse`, `rahas`, `walk`, `stories`, `links`, `trips`,
    `checks`, `plan`): that section then simply does not appear.
@@ -37,6 +38,27 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Words after the second run only some parts: `hours`, `floor`
    (loading, double text, focus, names, first screen), `guide`, `phone`. Look at the page on a phone width in both languages.
+
+### Writing a full guide
+Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 or 3 `tips`, 3 to 6 `special`, 4 to 6 `stories`, 1 to 3
+`trips`. Say a thing once: what stands in `special` is not told again in a story.
+- `plan`: `true` for its own drawing, or the name of another temple in the same town, whose town map is then shown
+  (the four small temples of Chidambaram use `"plan": "chidambaram"`). Leave it out if the map data has no building there.
+- `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that
+  the temple's custom gives (Vadalur, Melakadambur, Thirunallar).
+- `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
+  in `index.html` (`seven`, `moon`, `nandi`). One in a guide at the most, and only where the temple is known for it.
+- `links` are groups of connected temples: `town`, a story trail, a circuit (`c`), those tied by a story, those nearby.
+  The first group that is not `town` is open. Each temple says in a few words what ties it.
+- `go` on a story leads to another temple. The text of the story must say why.
+- `verse`: `by` names the poet, the work and the number of the verse, and ends with "Translated for this guide." in English.
+- `events`: `d` is the day. With `d2` it is a span of days, or, one day apart and joined by "/", two days of which the temple
+  decides one. `big` is for the great ones. Dates worked out here and not announced by the temple are named as such in
+  `festnote`. `year` holds what comes every year, the small feasts together in one row, "Also kept".
+- `srcnote` says on what day the pages were read, and which could only be read through web search.
+- Healing is told as what people believe, never as a promise.
+- A label on a town map is `[x, y, name, anchor, dx, dy, dot]`: `x` and `y` in metres, `dx` and `dy` already in the drawing's
+  own units. Look at it in both languages: Tamil names are longer and cover the streets first.
 
 ### The diary
 A visitor's own notes and photos. They are kept in the browser (IndexedDB `kovil-thunai`, stores `visits` and `photos`) and
@@ -101,8 +123,9 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   person is the subject of a photo.
 
 ## Still to do
-- The Wikipedia articles, for the guide and for every short entry, were opened and read in full on 24 December 2026.
-  The other sources were read through web search summaries. Open them and correct the texts.
+- The Wikipedia articles, for the guides and for every short entry, were opened and read in full on 24 and 25 December
+  2026. So was every other page the 15 newer guides rest on, except those of the HR&CE Department. The guide to Chidambaram
+  itself is older: its other sources were read through web search summaries. Open them and correct the texts.
 - Opening hours: the HR&CE Department's site refuses automated visits, so its hours were read through web search. Open
   each page and compare. Twelve temples have no official source yet: thillai-kali, ilamaiyakkinar, thirunaraiyur,
   melakadambur, srimushnam, sirkazhi, thiruppunkur, keezhaperumpallam, suriyanar, kanjanur, avudaiyarkoil, kudumiyanmalai.
@@ -111,10 +134,17 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 - The Tamil needs a native reader's proofreading.
 - Festival dates from 2027 on were worked out from the star and moon positions. Replace them with the temple's own
   dates when they are announced.
+- Passenger trains came back to the Peralam – Karaikal line in 2026. Ask which of them stop at Thirunallar.
+- Five temples have no photo in the list, for no good free one was found: govindaraja, ilamaiyakkinar, anantheeswaran,
+  thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-Rest of Chidambaram and Sirkazhi, Kumbakonam and Thanjavur, Tiruchirappalli, Chennai with Kanchipuram and
-Tiruvannamalai, Madurai with Palani, Rameswaram and the far south, Coimbatore.
+Kumbakonam and Thanjavur, Tiruchirappalli, Chennai with Kanchipuram and Tiruvannamalai, Madurai with Palani, Rameswaram
+and the far south, Coimbatore.
+
+Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,
+the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdomlib.org (inscriptions), Project Madurai
+(hymns), DT Next's reports (trains). The HR&CE Department's site refuses automated visits.
 
 ## Credits that must stay
 - Map data © OpenStreetMap contributors and Overture Maps Foundation, under the Open Database License. The files made

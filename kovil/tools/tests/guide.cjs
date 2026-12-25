@@ -164,7 +164,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   }
 
   if (part === 'a11y') {
-    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#diary', '#chidambaram', '#chidambaram-at', '#chidambaram-tales', '#thanjavur'].map(u => [dark, l, u])));
+    const J = [0, 1].flatMap(dark => ['en', 'ta'].flatMap(l => ['', '#list', '#map', '#diary', '#chidambaram', '#chidambaram-at', '#chidambaram-tales', '#thirunallar', '#thirunallar-at', '#thirukkadaiyur-at', '#thanjavur'].map(u => [dark, l, u])));
     await Promise.all([0, 1, 2, 3, 4].map(async () => { while (J.length) {
       const [dark, l, u] = J.shift(), p = await mk({ dark, l, w: 390 }); if (u === '#diary') await p.addInitScript(require('./book.cjs')); await p.goto(U + u); await p.waitForSelector({ '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }[u] || '#page h1'); await p.waitForTimeout(300);
       const look = () => p.evaluate(() => {

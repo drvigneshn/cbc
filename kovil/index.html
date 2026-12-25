@@ -214,7 +214,11 @@ dialog::backdrop{background:#000a}
 .mz button+button{border-top:1px solid var(--line)}
 .mz svg{width:22px;height:22px}
 .peek{position:absolute;left:10px;right:10px;bottom:10px;max-width:460px;padding:var(--s3) 14px;border-radius:var(--r);background:var(--bg);box-shadow:0 2px 14px #0004}
-.peek h3{padding-right:44px}
+/* the name steps down until its longest word fits between the picture and the cross; on a narrow card the picture shrinks, then goes */
+.peek:not(.circ){container-type:inline-size}
+.peek h3{padding-right:44px;font-size:min(var(--t4),(100cqi - 132px)/var(--w,1))}
+@container (max-width:21rem){.peek .th{width:56px;height:56px}.peek h3{font-size:min(var(--t4),(100cqi - 112px)/var(--w,1))}}
+@container (max-width:18rem){.peek .th{display:none}.peek h3{font-size:min(var(--t4),(100cqi - 44px)/var(--w,1))}}
 .peek p{font-size:var(--t2);margin:2px 0 var(--s2)}
 .peek .th{float:inline-start;margin:0 12px 6px 0}
 .peek .btns{clear:both;margin:0}
@@ -829,16 +833,17 @@ function stateMap(box,{pick,ids}={}){
   box.classList.toggle('near',k>k0*1.9);box.classList.toggle('free',k>k0*rest*1.06);
   if(star)ln.innerHTML=pins.filter(i=>i!==star&&(!hot||hot.has(i))).map((i,n)=>{const a=scr(star),b=scr(i);return`<path pathLength="1" style="animation-delay:${n*90}ms" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}"/>`}).join('');
   else ln.innerHTML=path.length?`<path pathLength="1" d="M${path.map(i=>scr(i).map(v=>v.toFixed(1)).join(' ')).join('L')}"/>`:'';
-  const pr=i=>i===sel?1e4:(hot&&hot.has(i)?1e3:0)+(T[i].guide?500:0)+T[i].rk, vis=pins.map(i=>({i,p:scr(i),r:pr(i)})).filter(o=>o.p[0]>-30&&o.p[0]<W0+30&&o.p[1]>-10&&o.p[1]<H0+40).sort((a,b)=>b.r-a.r);
-  const z=k/k0,B=[[0,0,64,180]],P=vis.map(o=>{const s=(o.i===sel?1.500:T[o.i].guide?1.400:hot&&hot.has(o.i)?1.150:.8)*(z>3?1.150:1);o.s=s;return[o.p[0]-7*s,o.p[1]-18*s,o.p[0]+7*s,o.p[1]]});
-  const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];let labels='';
+  // a temple with a full guide stands out; on the whole state only Chidambaram does, for its corner is full of them
+  const z=k/k0,full=i=>T[i].guide&&(hot?hot.has(i):z>5||T[i].rk>90), pr=i=>i===sel?1e4:(hot&&hot.has(i)?1e3:0)+(full(i)?500:0)+T[i].rk, vis=pins.map(i=>({i,p:scr(i),r:pr(i)})).filter(o=>o.p[0]>-30&&o.p[0]<W0+30&&o.p[1]>-10&&o.p[1]<H0+40).sort((a,b)=>b.r-a.r);
+  const B=[[0,0,64,180]],P=vis.map(o=>{const s=(o.i===sel?1.500:full(o.i)?1.400:hot&&hot.has(o.i)?1.150:.8)*(z>3?1.150:1);o.s=s;return[o.p[0]-7*s,o.p[1]-18*s,o.p[0]+7*s,o.p[1]]});
+  const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],cover=(a,b)=>(Math.min(a[2],b[2])-Math.max(a[0],b[0]))*(Math.min(a[3],b[3])-Math.max(a[1],b[1]))/((b[2]-b[0])*(b[3]-b[1]));let labels='';
   if(!moving)vis.forEach((o,n)=>{
    const off=hot&&!hot.has(o.i)&&o.i!==sel;if(off||P[n][1]<-4||P[n][0]<-4||P[n][2]>W0+4||P[n][3]>H0+4)return;
-   const big=T[o.i].guide||o.i===sel,st=steps[o.i]?x(steps[o.i]):'',nm=x(T[o.i].m),h=big?19:17,s=o.s,[a,b]=o.p,force=o.r>=400;
+   const big=full(o.i)||o.i===sel,st=steps[o.i]?x(steps[o.i]):'',nm=x(T[o.i].m),h=big?19:17,s=o.s,[a,b]=o.p,force=o.r>=400;
    for(const[n1,n2]of st?[[nm,st],[nm,''],['',st]]:[[nm,'']]){
     const ww=(n1?cvw(n1,big?'800 16px':'600 13.5px'):0)+(n2?cvw((n1?' ':'')+n2,'500 13.5px'):0),y0=b-8*s-h/2;
     const C=[[a+8*s+2,y0],[a-8*s-2-ww,y0],[a-ww/2,b+2],[a-ww/2,b-19*s-h]];let best=null,bc=1e9;
-    for(const c of C){const r=[c[0]-2,c[1],c[0]+ww+2,c[1]+h];if(r[0]<3||r[2]>W0-3||r[1]<2||r[3]>H0-2)continue;let q=0;for(const e of B)if(hit(r,e))q+=50;P.forEach((e,j)=>{if(j===n)return;const dim=hot&&!hot.has(vis[j].i),gapj=Math.hypot(o.p[0]-vis[j].p[0],o.p[1]-vis[j].p[1]);if(hit(r,e))q+=vis[j].r>=400?8:dim?.1:gapj<16?2:3;else if(!dim&&gapj>12&&e[1]<r[3]-3&&e[3]>r[1]+3&&(Math.abs(r[0]-e[2])<9||Math.abs(e[0]-r[2])<9))q+=1.500});if(q<bc){bc=q;best=r}if(!q)break}
+    for(const c of C){const r=[c[0]-2,c[1],c[0]+ww+2,c[1]+h];if(r[0]<3||r[2]>W0-3||r[1]<2||r[3]>H0-2)continue;let q=0;for(const e of B)if(hit(r,e))q+=50;P.forEach((e,j)=>{if(j===n)return;const dim=hot&&!hot.has(vis[j].i),gapj=Math.hypot(o.p[0]-vis[j].p[0],o.p[1]-vis[j].p[1]);if(hit(r,e))q+=(vis[j].r>=400?8:dim?.1:gapj<16?2:3)-.05*(1-cover(r,e));else if(!dim&&gapj>12&&e[1]<r[3]-3&&e[3]>r[1]+3&&(Math.abs(r[0]-e[2])<9||Math.abs(e[0]-r[2])<9))q+=1.500});if(q<bc){bc=q;best=r}if(!q)break}
     if(best&&(bc===0||(force&&bc<50&&(big||bc<8))||(T[o.i].rk>49&&bc<=2))){B.push(best);labels+=`<text class="lbl${big?' big':''}" x="${(best[0]+2).toFixed(1)}" y="${(best[1]+h*.76).toFixed(1)}">${esc(n1)}${n2?`<tspan class="st">${n1?' ':''}${esc(n2)}</tspan>`:''}</text>`;break}}});
   let far='';if(!moving&&z<2.4)for(const q of SEAS){const[a,b]=pt([q[1],q[2]]),X0=a*k+tx,Y0=b*k+ty,h=cvw(x(q[0]),'600 14px')/2+3,r=[X0-h,Y0-14,X0+h,Y0+5];if(r[0]<4||r[2]>W0-4||r[1]<4||r[3]>H0-4||[...B,...P].some(e=>hit(r,e)))continue;far+=`<text class="sea" x="${X0.toFixed(1)}" y="${Y0.toFixed(1)}">${X(q[0])}</text>`}
   sea.innerHTML=far;
@@ -899,7 +904,7 @@ function apply(anim=true){$('.home').classList.toggle('q',!!$('#q').value.trim()
  $$('#chips .chip').forEach(b=>{const on=b.dataset.c===S.circ;b.setAttribute('aria-pressed',on);if(on)centre($('#chips'),b,anim)});
  M.show({pins:DATA.temples.map(t=>t.id),hot:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,path:c&&!q?c.path:[],star:c&&!q?c.star:null,steps:c?Object.fromEntries(c.st.filter(s=>s[1]).map(s=>[s[0],[s[1],s[2]]])):{},fit:c||q?[...A,...(c&&c.star?[c.star]:[])]:null,low:$('.peek')?.offsetHeight||0,anim})}
 function peek(i,focus){const old=$('.peek');S.sel=i;if(old){const f=old.contains(document.activeElement);old.remove();f&&!i&&$('#smap').focus({preventScroll:true})}if(!i){onCard();return M.select(null)}const t=T[i],o=origin(),d=document.createElement('div');d.className='peek';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(t.n));
- d.innerHTML=`<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>${t.img?thumb(t):''}<h3>${X(t.n)}</h3><p>${X(t.s)}${o?` <b>${kms(kmBetween(o,t.ll))}</b>`:''}</p><p>${mark(t)}</p><div class="btns"><a class="btn" href="#${t.id}" data-id="${t.id}">${t.guide?w('full'):w('open')}</a><a class="btn line" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a></div>`;
+ d.innerHTML=`<button class="x" type="button" aria-label="${esc(w('close'))}">×</button>${t.img?thumb(t):''}<h3 style="--w:${longest(x(t.n))}">${X(t.n)}</h3><p>${X(t.s)}${o?` <b>${kms(kmBetween(o,t.ll))}</b>`:''}</p><p>${mark(t)}</p><div class="btns"><a class="btn" href="#${t.id}" data-id="${t.id}">${t.guide?w('full'):w('open')}</a><a class="btn line" href="${esc(gmap(t.ll))}"${OUT}>${w('dir')}</a></div>`;
  $('#smap').append(d);M.select(i,focus&&d);focus&&d.focus({preventScroll:true})}
 // on a phone the map stands alone: a circuit brings its name, its list and its route on a card
 function onCard(){const c=DATA.circuits.find(c=>c.id===S.circ);if(!c||wide.matches)return;const d=document.createElement('div');d.className='peek circ';d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',x(c.n));
