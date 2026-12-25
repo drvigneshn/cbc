@@ -1,5 +1,5 @@
 // Offline copy of the guide. Change the number whenever any file changes, so installed phones pick up the update.
-const CACHE = 'kovil-v1.8.1';
+const CACHE = 'kovil-v1.8.2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
   'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/govindaraja.json', 'data/thillai-kali.json',

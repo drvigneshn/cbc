@@ -87,6 +87,7 @@ for (const t of list.temples.filter(t => t.guide)) {
   let plan; if (g.plan) { const q = `data/${g.plan === true ? t.id : g.plan}-plan.json`; if (existsSync(D + q)) { if (!files.includes(q)) files.push(q); plan = read(q); pairs(plan, q); (plan.town?.lab || []).forEach(l => { const i = l[7] || (str(l[2]) && l[2]); ok(!i || ids.has(i), `${q}: no temple ${i}`); }); if (g.plan !== true) ok(plan.town?.lab.some(l => (l[7] || l[2]) === t.id) || g.gate + '' === read(`data/${g.plan}.json`).gate + '' || t.id === 'govindaraja', `${f}: ${t.id} is not on the map it shares`); } else bad.push(`${q} is missing`); }
   for (const k of ['gate', 'lead', 'facts', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
   ok(!g.puja === !g.pujar, `${f}: puja times and their source (pujar) go together`); for (const p of g.puja || []) ok(/^([01]\d|2[0-3]):[0-5]\d$/.test(p), `${f}: puja time ${p}`);
+  for (const b of g.tips) if (b.w) { ok(b.w.length === 7, `${f}: ${b.t[0]}: seven spans, Sunday first`); b.w.forEach(h => span(h, `${f}: ${b.t[0]}`)); }
   for (const b of g.tips) if (b.d) b.d.forEach((d, i) => { day(d, `${f}: ${b.t[0]}`); ok(!i || d > b.d[i - 1], `${f}: ${b.t[0]}: dates in order`); });
   ok(!g.rahas?.k || scenes.has(g.rahas.k), `${f}: no drawing called ${g.rahas?.k}`);
   // sources: each number on the page has one, and none is listed without being used

@@ -368,6 +368,10 @@ dialog::backdrop{background:#000a}
 .facts dd a:not(.ref,.more){padding-block:4px}
 .fe{display:block;font-weight:400}
 .fe+.fe{margin-top:6px}
+.week{margin:var(--s2) 0 0}
+.week>div{padding:5px 0 6px}
+.week dt{flex-basis:5rem}
+.week dd{flex-basis:9rem}
 .gl{display:grid;gap:var(--s4)}
 .gl .facts{margin-top:var(--s1)}
 @media(min-width:740px){.gl{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 var(--s6);align-items:start}}
@@ -1005,7 +1009,9 @@ const partFor=s=>Object.keys(PARTS).find(k=>k===s||PARTS[k].includes(s))||'befor
 const inPart=k=>PARTS[k].filter(s=>!HAS[s]||GUIDE[HAS[s]]);
 // the next three of the days worked out beforehand for something that comes round, such as Pradosham
 const next3=D=>{const A=D.filter(d=>gap(ist().d,d)>=0).slice(0,3);return A.length?`<p class="times">${w('next')}: ${A.map(d=>`<span class="ib">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}).replace(', ',' '))}</span>`).join(' · ')}</p>`:''};
-const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${f.d?next3(f.d):''}${media(f.m)}</div>`).join('')}</div>`;
+// an hour that moves with the day of the week, such as Rahu kalam: seven spans, Sunday first, and today is marked
+const week=W=>{const n=new Date(utc(ist().d)).getUTCDay();return`<dl class="facts week">${W.map((h,i)=>`<div><dt>${esc(fmt('2026-02-0'+(i+1),{weekday:'long'}))}</dt><dd>${whole(range(spans(h)))}${i===n?` <span class="tag">${w('today')}</span>`:''}</dd></div>`).join('')}</dl>`};
+const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${f.d?next3(f.d):''}${f.w?week(f.w):''}${media(f.m)}</div>`).join('')}</div>`;
 const facts=A=>A.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('');
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
   <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
