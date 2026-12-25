@@ -1,0 +1,64 @@
+{
+"id":"srimushnam",
+"checked":"2026-12-25",
+"plan":true,
+"gate":[11.40187, 79.40593],
+"lead":["Vishnu as the boar who brought the earth up from under the sea. Each year he travels to the shore, and stops on the way at a Muslim saint’s shrine to exchange gifts.", "கடலுக்கடியிலிருந்து பூமியை மீட்ட வராகப் பெருமாள். ஆண்டுதோறும் கடற்கரைக்குச் செல்வார்; வழியில் ஒரு தர்காவில் நின்று காணிக்கைகளைப் பரிமாறிக்கொள்வார்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Bhu Varaha, of saligrama stone, two to three feet tall", "பூவராகர்; சாளக்கிராமத் திருமேனி, இரண்டு முதல் மூன்று அடி உயரம்"], "r": ["wp", "wt"]},
+{"k": ["Goddess", "தாயார்"], "v": ["Ambujavalli Thayar", "அம்புஜவல்லித் தாயார்"], "r": ["wp", "dm"]},
+{"k": ["Self-formed", "சுயம்பு"], "v": ["One of eight places where Vishnu is said to have appeared on his own", "பெருமாள் தானே தோன்றியதாகச் சொல்லப்படும் எட்டுத் தலங்களில் ஒன்று"], "r": ["dm", "wp"]},
+{"k": ["Tank", "தீர்த்தம்"], "v": ["Nithya Pushkarani", "நித்ய புஷ்கரணி"], "r": ["wp"]},
+{"k": ["Built", "கட்டியது"], "v": ["The present halls by Achyutappa Nayak (1560–1614). The god is older: a Chola gift to him is dated 1100.", "இன்றைய மண்டபங்கள் அச்சுதப்ப நாயக்கர் (1560–1614) கட்டியவை. பெருமாள் அதைவிடப் பழையவர்: 1100-இல் சோழர் அளித்த கொடை உள்ளது."], "r": ["wp", "srb"]}
+],
+"tips":[
+{"t": ["First, look up", "முதலில் மேலே பாருங்கள்"], "x": ["High on the inner side of the west gopuram is a small Venkateswara. By custom you greet him before you go in to Varaha.", "மேற்குக் கோபுரத்தின் உட்புறம், மேலே சிறிய வேங்கடவாணர். அவரைத் தரிசித்த பின்னரே வராகரிடம் செல்வது மரபு."], "r": ["wt", "wp"]},
+{"t": ["A boar’s laddu, after 10", "10 மணிக்குப் பின் கோரைக்கிழங்கு லட்டு"], "x": ["He is anointed about 10 every morning. Then they sell a laddu made with nutgrass tubers, the food a boar loves, for about ₹20.", "தினமும் காலை சுமார் 10 மணிக்குத் திருமஞ்சனம். பிறகு கோரைக்கிழங்கு லட்டு கிடைக்கும், சுமார் ₹20; வராகருக்குப் பிடித்த உணவு அது."], "r": ["dm"]},
+{"t": ["Dosai at six", "ஆறு மணிக்குத் தோசை"], "x": ["His meals through the day: pepper rice about 9, dosai about 6 in the evening, sweet pongal at 8.30.", "நாள் முழுதும் நைவேத்தியம்: காலை 9 மணிக்கு மிளகுச் சாதம், மாலை 6 மணிக்குத் தோசை, இரவு 8.30-க்குச் சர்க்கரைப் பொங்கல்."], "r": ["dm"]},
+{"t": ["A new car?", "புது வண்டியா?"], "x": ["People bring new vehicles here to be blessed, and repaired ones after an accident.", "புதிய வாகனங்களை இங்கே கொண்டுவந்து அர்ச்சனை செய்வர்; விபத்துக்குப் பின் பழுது பார்த்த வண்டிகளையும் கொண்டு வருவர்."], "r": ["dm"]}
+],
+"festlead":["For Masi Magam he goes to the sea at Killai, by way of the dargah.", "மாசி மகத்துக்குத் தர்கா வழியாகக் கிள்ளைக் கடலுக்குச் செல்வார்."],
+"festr":["wp", "dm"],
+"year":[
+{"k": ["February – March", "மாசி"], "v": ["Ten days from the Bharani star. The flag of the chariot is a gift of the Muslims of the area.", "பரணி நட்சத்திரத்தில் தொடங்கிப் பத்து நாள். தேர்க் கொடியை அப்பகுதி முஸ்லிம்கள் தருகின்றனர்."], "r": ["dm", "wp"]},
+{"k": ["April – May", "சித்திரை"], "v": ["Ten days in the town itself, with chariot and float. The holy bath is on the full moon, after noon.", "ஊரிலேயே பத்து நாள்; தேர், தெப்பம். சித்ரா பௌர்ணமி நண்பகலுக்கு மேல் தீர்த்தவாரி."], "r": ["dm"]},
+{"k": ["Every month", "மாதந்தோறும்"], "v": ["Yoga Narasimha goes round the courtyard on both Ekadasis and on the full and new moon", "இரு ஏகாதசி, பௌர்ணமி, அமாவாசையில் யோக நரசிம்மர் பிராகார உலா"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["Hands on his hips", "இடுப்பில் கை வைத்த கோலம்"], "x": ["He has just won. He stands with both hands on his hips, his body to the west and his face lifted to the south.", "இப்போதுதான் வென்றிருக்கிறார்: இரு கைகளையும் இடுப்பில் வைத்து, உடல் மேற்கு நோக்க, முகத்தைத் தெற்கே நிமிர்த்தி நிற்கிறார்."], "r": ["dm", "wt"]},
+{"t": ["Lotuses overhead", "மேலே தாமரைகள்"], "x": ["Look up in the halls. The builders carved the ceilings too, with lotuses and scrolls.", "மண்டபங்களில் மேலேயும் பாருங்கள். மேற்கூரையிலும் தாமரைகளும் கொடிகளும் செதுக்கியுள்ளனர்."], "r": ["wp"], "img": {"src": "photos/g-sm-ceiling.webp", "w": 900, "h": 675, "alt": ["A carved stone ceiling: a lotus in nested squares, with bands of birds and creepers", "செதுக்கிய கல் மேற்கூரை: சதுரங்களுக்குள் தாமரை; சுற்றிலும் பறவைகளும் கொடிகளும்"], "cap": ["A carved ceiling.", "செதுக்கிய மேற்கூரை."], "by": "Krishnan.viswanathan", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Srimushnam_bhuvarha_swami_temple_(34).jpg"}},
+{"t": ["The hall of sixteen pillars", "பதினாறு கால் மண்டபம்"], "x": ["Musicians and dancers climb the pillars. The king who built it stands here too, life-size, with his brothers. The Purusha Suktam is recited in this hall during the anointing.", "தூண்களில் இசைக் கலைஞர்களும் நடனப் பெண்களும். கட்டிய அரசர் அச்சுதப்ப நாயக்கரும் சகோதரர்களும் ஆளுயரச் சிலைகளாக. திருமஞ்சனத்தின்போது புருஷ சூக்தம் ஓதுவது இங்கேதான்."], "r": ["wp"], "img": {"src": "photos/g-sm-yali.webp", "w": 749, "h": 720, "alt": ["The base of a pillar cluster carved with lion-like beasts and standing figures", "சிங்கமுக யாளிகளும் நிற்கும் உருவங்களும் செதுக்கிய தூண்களின் அடிப்பகுதி"], "cap": ["At the foot of the pillars.", "தூண்களின் அடியில்."], "by": "Krishnan.viswanathan", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Srimushnam_bhuvarha_swami_temple_(12).jpg", "crop": 1}},
+{"t": ["One stone, 80 feet", "ஒரே கல், 80 அடி"], "x": ["The pillar outside the gate is a single stone. Garuda stands on top, facing the god.", "வாயிலுக்கு வெளியே உள்ள தூண் ஒரே கல்லால் ஆனது. உச்சியில், பெருமாளை நோக்கியபடி கருடன்."], "r": ["wp"]},
+{"t": ["The child goddess", "குழந்தை அம்மன்"], "x": ["On the north side is Kuzhandai Amman with the Seven Mothers around her. Couples who hope for a child pray here.", "வடபுறம் சப்த மாதர் சூழக் குழந்தை அம்மன். பிள்ளை வரம் வேண்டுவோர் இங்கே வழிபடுவர்."], "r": ["wt", "dm"]}
+],
+"stories":[
+{"g": "legend", "k": "trad", "t": ["A demon’s last wish", "அசுரனின் கடைசி ஆசை"], "x": ["Hiranyaksha stole the earth and hid her under the sea. Vishnu went down as a boar and killed him. Where his sweat fell the tank was made. The dying demon asked for one thing: look at me. So Varaha’s body faces us, and his face is turned to the south.", "இரண்யாட்சன் பூமியைக் கவர்ந்து கடலுக்கடியில் ஒளித்தான். திருமால் வராகமாகச் சென்று அவனை வென்றார். அவரது வியர்வை விழுந்த இடமே இத்திருக்குளம். இறக்கும்போது அசுரன் கேட்டது ஒன்றுதான்: என்னைப் பார். அதனால்தான் உடல் நம்மை நோக்க, முகம் தெற்கே திரும்பியிருக்கிறது."], "r": ["wp", "wt"], "go": []},
+{"g": "legend", "k": "trad", "t": ["The boar comes courting", "பெண் கேட்டு வந்த வராகர்"], "x": ["Varaha asked a sage for the hand of his daughter Ambujavalli. The father wished to see him in his own form. Out of the sage’s fire rose Vishnu himself, with conch and wheel. That is Yajna Varaha, the bronze who goes out in the processions.", "கார்த்தியாயன முனிவரின் மகள் அம்புஜவல்லியை மணக்க விரும்பினார் வராகர். உமது சொந்த உருவில் வாருங்கள் என்றார் முனிவர். அவர் வளர்த்த வேள்வியிலிருந்து திருமாலாகவே எழுந்தார். அவரே யக்ஞ வராகர்; வீதியுலா வரும் உற்சவர்."], "r": ["wt"], "go": []},
+{"g": "legend", "k": "trad", "t": ["The Nawab’s recovery", "குணமடைந்த நவாப்"], "x": ["A Nawab lay ill and his doctors had given up. A pilgrim passing on his way home gave him tulsi and holy water from Srimushnam, and he got well. He built a hall at Killai for the god to rest in, and gave land for the festival.", "ஒரு நவாப் நோயுற்றிருந்தார்; மருத்துவர்கள் கைவிட்டனர். ஊர் திரும்பும் யாத்திரிகர் ஒருவர் ஸ்ரீமுஷ்ணத்துத் தீர்த்தமும் துளசியும் தந்தார்; நோய் தீர்ந்தது. பெருமாள் தங்கக் கிள்ளையில் ஒரு மண்டபம் கட்டி, விழாவுக்கு நிலங்களும் அளித்தார் நவாப்."], "r": ["dm", "wp"], "go": []},
+{"g": "history", "k": "rec", "t": ["Tulsi for dried fruit", "துளசிக்கு உலர்பழம்"], "x": ["The dargah at Killai is that of the Sufi saint Syed Shah Rahmatullah Shuttari. When a revenue officer, Uppu Venkata Rao, helped to mark out its land, 26 acres of it were leased to the temple for good. At Masi Magam the temple brings tulsi and a silk shawl; the dargah gives rice, dried fruit and prayers.", "கிள்ளையிலுள்ள தர்கா சூஃபி ஞானி சையது ஷா ரஹ்மத்துல்லா சுத்தாரி உடையது. அதன் நிலத்தை அளந்து தர உதவினார் தாசில்தார் உப்பு வேங்கடராவ்; நன்றியாக 26 ஏக்கர் கோயிலுக்கு நிரந்தரக் குத்தகையாக வழங்கப்பட்டது. மாசி மகத்தில் கோயில் தருவது துளசியும் பட்டுச் சால்வையும்; தர்கா தருவது அரிசியும் உலர்பழமும் பிரார்த்தனையும்."], "r": ["wp"], "go": []},
+{"g": "history", "k": "rec", "t": ["Written on the neighbour’s wall", "அடுத்த கோயில் சுவரில் சான்று"], "x": ["The oldest record of Varaha is not in his own temple. On the west wall of the Shiva temple next door, an inscription of 1100 tells how Kulottunga Chola I gave one village to Shiva and one to Varaha.", "வராகர் பற்றிய பழைய சான்று அவர் கோயிலில் இல்லை. அருகிலுள்ள சிவன் கோயிலின் மேற்குச் சுவரில் உள்ள 1100-ஆம் ஆண்டுக் கல்வெட்டு, முதலாம் குலோத்துங்க சோழன் சிவனுக்கு ஓர் ஊரும் வராகருக்கு ஓர் ஊரும் அளித்ததைச் சொல்கிறது."], "r": ["srb"], "go": []}
+],
+"links":[
+{"id": "self", "n": ["He came by himself", "தானே தோன்றிய தலம்"], "p": [["srirangam", "First in the list of the eight. The others are Tirupati, Vanamamalai, Badrinath, Pushkar, Naimisaranya and Salagrama.", "எட்டில் முதலாவது. மற்றவை திருப்பதி, வானமாமலை, பத்ரிநாத், புஷ்கரம், நைமிசாரண்யம், சாளக்கிராமம்.", ""]], "r": ["dm", "wp"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["gangaikonda", "Rajendra Chola’s capital and temple.", "இராசேந்திர சோழனின் தலைநகரும் கோயிலும்.", "27"], ["melakadambur", "A shrine carved as a chariot.", "தேராகச் செதுக்கிய கருவறை.", "30"], ["vadalur", "Vallalar’s hall of light.", "வள்ளலாரின் ஞான சபை.", "33"], ["thirunaraiyur", "Nambi, who saved the Thevaram.", "தேவாரத்தை மீட்ட நம்பியின் ஊர்.", "35"], ["chidambaram", "Nataraja, and Vishnu beside him.", "நடராஜரும், அருகிலேயே கோவிந்தராஜரும்.", "37"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["A day to the north-west", "வடமேற்கே ஒரு நாள்"], "km": 99, "mode": "driving", "x": ["Srimushnam first, for the anointing about 10. Then Vadalur, where the noon meal is free for all.", "முதலில் ஸ்ரீமுஷ்ணம்: சுமார் 10 மணிக்குத் திருமஞ்சனம். பிறகு வடலூர்: நண்பகலில் அனைவருக்கும் இலவச உணவு."], "r": ["osm", "dm", "vd"], "s": [["chidambaram", 0], ["srimushnam", 37], ["vadalur", 33], ["chidambaram", 29]]}
+],
+"reach":{"rail": {"x": ["Vriddhachalam is the nearest station, about 26 km by road. Chidambaram (CDM) is about 37 km.", "அருகில் விருத்தாசலம் ரயில் நிலையம், சாலை வழி சுமார் 26 கி.மீ. சிதம்பரம் (CDM) சுமார் 37 கி.மீ."], "r": ["dm", "osm"]}, "bus": {"x": ["Town buses run from Vriddhachalam and from Chidambaram.", "விருத்தாசலம், சிதம்பரத்திலிருந்து நகரப் பேருந்துகள் உண்டு."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Vriddhachalam", "விருத்தாசலம்", 26, "Vriddhachalam, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 37, "Chidambaram, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 53, "Kumbakonam, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 130, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 225, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["A tour of the temple", "கோயில் சுற்றுலா"], "u": "https://www.youtube.com/watch?v=im5sXL22lE8"},
+{"k": "watch", "t": ["The history of the temple", "கோயில் வரலாறு"], "u": "https://www.youtube.com/watch?v=UYRUuLTQGbU"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/பூவராகசுவாமி_கோயில்"}
+],
+"refs":{
+"wp": ["Bhu Varaha Swamy temple, Wikipedia", "https://en.wikipedia.org/wiki/Bhu_Varaha_Swamy_temple", "ency"],
+"wt": ["Bhu Varaha Swamy temple, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/பூவராகசுவாமி_கோயில்", "ency"],
+"dm": ["Bhu Varaha Swamy Temple, Srimushnam, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=788", "press"],
+"srb": ["S. R. Balasubrahmanyam, Later Chola Temples", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc211968.html", "study"],
+"vd": ["Vallalar Temple, Vadalur, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=914", "press"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=17/11.40187/79.40593", "map"]
+}
+}

@@ -552,7 +552,7 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
 @container (max-width:14rem){.bars{grid-template-columns:minmax(0,1fr);gap:0}.bars div{margin-bottom:var(--s2)}}
 .trips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
 @media(max-width:1099px){.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:739.98px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}}
+@media(max-width:739.98px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}.trips>:only-child{flex-basis:100%}}
 .trip{padding:var(--s4) var(--s3) var(--s2);border-radius:var(--r);background:var(--bg)}
 /* large text: fewer side by side */
 .sec>.wrap{container-type:inline-size}
@@ -912,7 +912,7 @@ function home(){fromMenus();
  M=stateMap($('#smap'),{pick:i=>peek(i,true)});apply(false);edges($('#places'))}
 
 /* ---------- today ---------- */
-const when=e=>`<time datetime="${e.d}"><b>${+e.d.slice(8)}${e.d2?'/'+ +e.d2.slice(8):''}</b>${MON[L][+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</time>`;
+const when=e=>`<time datetime="${e.d}"><b>${+e.d.slice(8)}${e.d2?(gap(e.d,e.d2)>1?'–':'/')+ +e.d2.slice(8):''}</b>${MON[L][+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</time>`;
 // five temples: near by, the open ones first; while no town is chosen, the best known
 function near(){const o=origin(),A=DATA.temples.map(t=>({t,on:isOpen(t),d:o?kmBetween(o,t.ll):100-t.rk})),up=a=>+(a.on&&(!o||a.d<=50)),n=A.filter(a=>a.on).length;tick.on=openIds();
  $('#nT').textContent=S.from==='me'?w('nearme'):o?w('near',x(DATA.start.find(s=>s.n[0]===S.from).n)):w(n?'opennow':'opennext');

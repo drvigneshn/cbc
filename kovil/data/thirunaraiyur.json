@@ -1,0 +1,60 @@
+{
+"id":"thirunaraiyur",
+"checked":"2026-12-25",
+"gate":[11.29677, 79.59774],
+"lead":["A boy begged Ganesha to eat, and Ganesha ate. That boy was Nambi, who later saved the Thevaram hymns. This is his village.", "‘சாப்பிடு’ என்று அழுத சிறுவனுக்காகப் பிள்ளையார் சாப்பிட்டார். பின்னாளில் தேவாரத்தை மீட்டுத் தந்த நம்பியாண்டார் நம்பிதான் அந்தச் சிறுவன். இது அவர் ஊர்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Soundareswarar, self-formed; also called Swayamprakasar", "சௌந்தரேஸ்வரர் (சுயம்பிரகாசர்), சுயம்பு லிங்கம்"], "r": ["wt"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Tripurasundari", "திரிபுரசுந்தரி"], "r": ["dm", "wp"]},
+{"k": ["Ganesha", "விநாயகர்"], "v": ["Polla Pillaiyar, self-formed. He is counted as the sixth of Ganesha’s six homes.", "பொல்லாப் பிள்ளையார், சுயம்பு. விநாயகரின் ஆறாவது படைவீடு என்பர்."], "r": ["dm"]},
+{"k": ["Tree", "தல மரம்"], "v": ["Punnai", "புன்னை"], "r": ["dm"]},
+{"k": ["Sung by", "பாடியவர்கள்"], "v": ["Sambandar and Appar", "சம்பந்தர், அப்பர்"], "r": ["wt"]},
+{"k": ["Thevaram temple", "தேவாரத் தலம்"], "v": ["The 33rd on the north bank of the Kaveri", "காவிரி வடகரையில் 33-ஆவது தலம்"], "r": ["wt", "dm"]}
+],
+"tips":[
+{"t": ["Nambi’s Ganesha", "நம்பியின் பிள்ளையார்"], "x": ["Polla Pillaiyar has his shrine on the left side of the temple.", "கோயிலில் இடது பக்கம் பொல்லாப் பிள்ளையார் சன்னதி."], "r": ["dm"]},
+{"t": ["Where Nambi lived", "நம்பி வாழ்ந்த இடம்"], "x": ["A small hall a little way outside the temple marks the place where he was born and lived. His image is there.", "கோயிலுக்கு வெளியே சற்றுத் தூரத்தில், அவர் பிறந்து வாழ்ந்த இடத்தில் ஒரு சிறு மண்டபம். உள்ளே அவர் சிலை."], "r": ["dm"]},
+{"t": ["Then, in Chidambaram", "பிறகு சிதம்பரத்தில்"], "x": ["Look in the inner west corridor of the Nataraja temple for the Ganesha who showed where the hymns lay.", "நடராஜர் கோயிலின் உள் மேற்குப் பிராகாரத்தில், திருமுறை காட்டிய விநாயகரைத் தேடிப் பாருங்கள்."], "r": ["dm"]}
+],
+"festlead":["The day Nambi reached God, Punarpoosam in Vaikasi, is kept here as a festival of the hymns.", "நம்பி முக்தி பெற்ற வைகாசிப் புனர்பூசம் இங்கே திருமுறைத் திருவிழா."],
+"festr":["dm"],
+"year":[
+{"k": ["May – June", "வைகாசி"], "v": ["The Thiruvathirai festival, and 13 days in honour of Rajaraja Chola", "திருவாதிரை விழா; இராசராச சோழனுக்கு 13 நாள் விழா"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["Eleven books", "பதினொரு திருமுறைகள்"], "x": ["Nambi put the hymns of the Shaiva saints in order, in eleven books. Ten works of his own stand in the last. One of them is for this Ganesha.", "சைவ அடியார்களின் பாடல்களைப் பதினொரு திருமுறைகளாகத் தொகுத்தவர் நம்பி. அவர் இயற்றிய பத்து நூல்கள் பதினோராம் திருமுறையில் உள்ளன. அவற்றில் ஒன்று இந்தப் பிள்ளையார் மீது."], "r": ["dm", "t11"]},
+{"t": ["Repaired by many hands", "பலர் கைகொடுத்த திருப்பணி"], "x": ["The repairs began in 2008, 23 years after the last ones. The State gave ₹7.75 lakh; devotees gave the rest of about ₹40 lakh. The temple was consecrated on 6 September 2009.", "23 ஆண்டுகளுக்குப் பின் 2008-இல் திருப்பணி தொடங்கியது. அரசு தந்தது ₹7.75 லட்சம்; சுமார் ₹40 லட்சத்தில் மீதியைப் பக்தர்கள் தந்தனர். 2009 செப்டம்பர் 6 அன்று குடமுழுக்கு."], "r": ["wt"]}
+],
+"verse":{"ta": "என்னை நினைந்தடிமை கொண்டென் இடர்கெடுத்துத்\nதன்னை நினையத் தருகின்றான் - புன்னை\nவிரசுமகிழ் சோலை வியன்நாரை யூர்முக்கண்\nஅரசுமகிழ் அத்திமுகத் தான்.", "en": "He thought of me, took me as his own, ended my troubles, and lets me think of him: the elephant-faced one, joy of the three-eyed king of wide Naraiyur, where the punnai groves grow thick.", "by": ["Nambiyandar Nambi, to the Ganesha of this temple. Eleventh Thirumurai. Translated for this guide.", "நம்பியாண்டார் நம்பி, திருநாரையூர் விநாயகர் திருஇரட்டைமணிமாலை 1. பதினோராம் திருமுறை."], "r": ["t11"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The boy who fed Ganesha", "பிள்ளையாருக்கு ஊட்டிய சிறுவன்"], "x": ["Nambi’s father set food before Ganesha every day, and the boy wondered if he really ate it. Then it was Nambi’s turn to do the puja. He set down the food and coaxed him, but Ganesha did not move. Nambi beat his head on Ganesha’s lap and wept. And Ganesha ate.", "நம்பியின் தந்தை நாள்தோறும் பிள்ளையாருக்கு உணவு படைப்பார்; அவர் உண்மையில் சாப்பிடுகிறாரா என்ற ஐயம் நம்பிக்கு. பூசை செய்யும் முறை அவனுக்கு வந்தது. உணவை வைத்துக் கெஞ்சினான்; பிள்ளையார் அசையவில்லை. அவர் மடியில் முட்டி அழுதான். பிள்ளையார் சாப்பிட்டார்."], "r": ["dm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["A king comes to ask", "கேட்க வந்த அரசன்"], "x": ["Rajaraja Chola was looking for the lost hymns, and came here to ask Nambi’s Ganesha. A voice said: the leaves lie in the south-west hall of the Nataraja temple. The room was opened before images of the three poets. White ants had buried the leaves. What was left, Nambi put in order.", "மறைந்த திருமுறைகளைத் தேடிய இராசராச சோழன், நம்பியின் பிள்ளையாரிடம் கேட்க இங்கே வந்தான். நடராஜர் கோயிலின் தென்மேற்கு மண்டபத்தில் ஏடுகள் உள்ளன என்றது ஒரு தெய்வக்குரல். மூவர் சிலைகளின் முன் அந்த அறையைத் திறந்தனர்; ஏடுகளைப் புற்று மூடியிருந்தது. எஞ்சியவற்றை நம்பி தொகுத்தார்."], "r": ["dm", "namb"], "go": ["chidambaram", "thanjavur"]},
+{"g": "legend", "k": "trad", "t": ["The woman who found the tunes", "பண்களைத் தந்த பெண்"], "x": ["The words were saved, but nobody knew the tunes. A voice sent them to a woman of the line of Tiruneelakanta Yazhpanar, who had played the lute for Sambandar. She had never been able to speak. Shiva gave her a voice, and in the golden hall at Chidambaram she set the tunes.", "பாடல்கள் கிடைத்தன; பண்கள் தெரியவில்லை. சம்பந்தருக்கு யாழ் வாசித்த திருநீலகண்ட யாழ்ப்பாணர் மரபில் வந்த ஒரு பெண்ணைத் தேடிச் செல்லுங்கள் என்றது தெய்வக்குரல். அவள் பிறவியிலேயே பேசாதவள். இறைவன் அருளால் குரல் பெற்று, தில்லைக் கனகசபையில் பண்களை அமைத்துத் தந்தாள்."], "r": ["dm", "tev"], "go": ["chidambaram", "sirkazhi"]},
+{"g": "legend", "k": "trad", "t": ["The crane that crawled home", "தவழ்ந்து வந்த நாரை"], "x": ["A gandharva flying over let fruit stones fall on the sage Durvasa, who turned him into a crane. To be free he had to bathe the linga here with Ganga water from Kasi. One day a storm tore off his wings. He crawled the rest of the way, and was freed. Naarai is Tamil for crane. The place where the wings fell, 1 km away, is Siragizhantha Nallur, the good village of the lost wings.", "வானில் சென்ற கந்தர்வன் போட்ட பழக்கொட்டைகள் துர்வாசர் மேல் விழுந்தன; அவனை நாரையாகச் சபித்தார். காசியிலிருந்து கங்கை நீர் கொணர்ந்து இங்கே அபிஷேகம் செய்தால் சாபம் தீரும். ஒருநாள் புயலில் சிறகுகள் பிய்ந்து விழுந்தன. தவழ்ந்தே வந்து வழிபட்டு முக்தி பெற்றது நாரை. அதனால் இது நாரையூர்; சிறகுகள் விழுந்த இடம், 1 கி.மீ. தொலைவில், சிறகிழந்த நல்லூர்."], "r": ["wt", "dm"], "go": []}
+],
+"links":[
+{"id": "story", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["chidambaram", "Where the leaves lay hidden.", "ஏடுகள் கிடைத்த இடம்.", "17.5"], ["sirkazhi", "Home of Sambandar, whose hymns come first in Nambi’s order.", "நம்பி முதலில் வைத்த பதிகங்களைப் பாடிய சம்பந்தர் ஊர்.", "28"], ["thanjavur", "The great temple of Rajaraja, who sent for the hymns.", "திருமுறை தேடிய இராசராசனின் பெரிய கோயில்.", ""]], "r": ["dm", "namb", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["melakadambur", "A shrine carved as a chariot.", "தேராகச் செதுக்கிய கருவறை.", "13"], ["gangaikonda", "The capital of Rajaraja’s son, Rajendra.", "இராசராசன் மகன் இராசேந்திரனின் தலைநகர்.", "24"], ["srimushnam", "Vishnu as the boar.", "வராகப் பெருமாள்.", "35"]], "r": ["osm"]},
+{"id": "stories", "n": ["Story trail", "கதைத் தடம்"], "c": "stories"}
+],
+"trips":[
+{"n": ["Half a day to the west", "மேற்கே அரை நாள்"], "km": 82, "mode": "driving", "x": ["Nambi’s village, the stone chariot, and Rajendra Chola’s capital. Melakadambur shuts at 10 in the morning and opens again at 5.30.", "நம்பியின் ஊர், கல் தேர், இராசேந்திர சோழனின் தலைநகர். மேலக்கடம்பூர் காலை 10 மணிக்கு நடை சாத்தி, மாலை 5.30-க்குத் திறக்கும்."], "r": ["osm"], "s": [["chidambaram", 0], ["thirunaraiyur", 18], ["melakadambur", 13], ["gangaikonda", 11], ["chidambaram", 40]]}
+],
+"reach":{"rail": {"x": ["Chidambaram (CDM) is the nearest station, about 20 km by road. It is on the main line from Chennai Egmore to Tiruchirappalli.", "அருகில் சிதம்பரம் (CDM) ரயில் நிலையம், சாலை வழி சுமார் 20 கி.மீ. சென்னை எழும்பூர் – திருச்சி முதன்மைப் பாதையில் உள்ளது."], "r": ["dm", "osm"], "line": "main"}, "bus": {"x": ["It is on the road from Chidambaram to Kattumannarkoil, 18 km from Chidambaram. Buses run.", "சிதம்பரம் – காட்டுமன்னார்கோயில் சாலையில், சிதம்பரத்திலிருந்து 18 கி.மீ. பேருந்துகள் உண்டு."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Kattumannarkoil", "காட்டுமன்னார்கோயில்", 8, "Kattumannarkoil, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 18, "Chidambaram, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 30, "Mayiladuthurai, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 51, "Kumbakonam, Tamil Nadu"], ["Chennai", "சென்னை", 230, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["Polla Pillaiyar temple", "பொல்லாப் பிள்ளையார் கோயில்"], "u": "https://www.youtube.com/watch?v=gOC8vLIKYB4"},
+{"k": "watch", "t": ["Nambi’s story", "நம்பியாண்டார் நம்பி கதை"], "u": "https://www.youtube.com/watch?v=xFvUM6aLS0M"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/திருநாரையூர்_சௌந்தரநாதர்_கோயில்"}
+],
+"refs":{
+"dm": ["Soundareswarar Temple, Thirunaraiyur, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=848", "press"],
+"wp": ["Tirunaarayur Soundaryeswarar Temple, Wikipedia", "https://en.wikipedia.org/wiki/Tirunaarayur_Soundaryeswarar_Temple", "ency"],
+"wt": ["Soundaranathar Temple, Thirunaraiyur, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/திருநாரையூர்_சௌந்தரநாதர்_கோயில்", "ency"],
+"t11": ["Eleventh Thirumurai, second part, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0127_02.html", "book"],
+"namb": ["Nambiyandar Nambi, Wikipedia", "https://en.wikipedia.org/wiki/Nambiyandar_Nambi", "ency"],
+"tev": ["Tevaram, Wikipedia", "https://en.wikipedia.org/wiki/Tevaram", "ency"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/11.29677/79.59774", "map"]
+}
+}

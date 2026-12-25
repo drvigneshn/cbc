@@ -1,0 +1,69 @@
+{
+"id":"vadalur",
+"checked":"2026-12-25",
+"plan":true,
+"gate":[11.54843, 79.54584],
+"lead":["There is no statue: only a flame behind seven curtains, and a kitchen fire that has fed all comers since 1867. Both are the work of one man, Vallalar.", "இங்கே சிலை இல்லை. ஏழு திரைகளுக்குப் பின்னே ஒரு ஜோதி; 1867 முதல் அணையாமல் எரிந்து, வருவோர் அனைவருக்கும் உணவு தரும் ஓர் அடுப்பு. இரண்டும் வள்ளலார் ஏற்றியவை."],
+"facts":[
+{"k": ["Worshipped here", "இங்கே வணங்குவது"], "v": ["Light, as Arutperunjothi, the great flame of grace", "அருட்பெருஞ்ஜோதி"], "r": ["wr"]},
+{"k": ["Founder", "நிறுவியவர்"], "v": ["Vallalar, also called Ramalinga Swamigal (1823–1874)", "வள்ளலார் இராமலிங்க அடிகள் (1823–1874)"], "r": ["wr"]},
+{"k": ["Opened", "திறந்தது"], "v": ["25 January 1872, on the star Poosam", "1872 சனவரி 25, பூச நாள்"], "r": ["wr", "wt"]},
+{"k": ["Shape", "வடிவம்"], "v": ["Eight-sided, like an open lotus", "எண்கோணம்; மலர்ந்த தாமரை போல"], "r": ["dm"]},
+{"k": ["Kitchen", "தருமச்சாலை"], "v": ["Lit on 23 May 1867. Meals are free.", "1867 மே 23-இல் ஏற்றிய அடுப்பு. உணவு இலவசம்."], "r": ["dm"]}
+],
+"puja":["11:30", "19:30"],
+"pujar":["dm"],
+"tips":[
+{"t": ["The rule at the door", "வாயிலில் ஒரு விதி"], "x": ["A line there asks only those who have given up killing and meat to come in. Others worship from outside.", "‘புலை கொலை தவிர்த்தோர் மட்டுமே உள்ளே புகுதல் வேண்டும்’ என்று எழுதியுள்ளது. மற்றவர்கள் வெளியே நின்று வழிபடலாம்."], "r": ["dm", "wp"]},
+{"t": ["Eat here", "இங்கே சாப்பிடுங்கள்"], "x": ["The kitchen serves everyone at 6 and 8 in the morning, at noon, and at 5 and 8 in the evening. Crows are fed first.", "காலை 6, 8, நண்பகல் 12, மாலை 5, இரவு 8 மணிக்கு அனைவருக்கும் உணவு. முதலில் காகங்களுக்கு வைப்பர்."], "r": ["dm"]},
+{"t": ["Every month, on Poosam", "மாதந்தோறும் பூசத்தில்"], "x": ["At 8 in the evening six of the curtains are drawn, three times over. Ask the temple for the date.", "இரவு 8 மணிக்கு ஆறு திரைகளை விலக்கி, மூன்று முறை ஜோதி காட்டுவர். தேதியைக் கோயிலில் கேளுங்கள்."], "r": ["dm"]}
+],
+"festlead":["Thai Poosam is the one day when all seven curtains are drawn.", "ஏழு திரைகளும் விலகுவது தைப்பூசத்தன்று மட்டுமே."],
+"festr":["dm"],
+"year":[
+{"k": ["Thai Poosam", "தைப்பூசம்"], "v": ["The flame is shown six times: at 6.30 and 10 in the morning, at 1, at 7 and 10 at night, and at 5.30 the next morning", "ஆறு முறை ஜோதி தரிசனம்: காலை 6.30, 10, மதியம் 1, இரவு 7, 10, மறுநாள் காலை 5.30"], "r": ["dm"]},
+{"k": ["Two days later", "இரண்டாம் நாள்"], "v": ["The closed room at Mettukuppam is opened from noon to 6. You look in through a window.", "மேட்டுக்குப்பத்தில் திருக்காப்பிட்ட அறை நண்பகல் 12 முதல் மாலை 6 வரை திறப்பு; ஜன்னல் வழியே தரிசிக்கலாம்."], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"rahas":{"k": "seven", "nav": ["Curtains", "திரைகள்"], "t": ["Seven curtains", "ஏழு திரைகள்"], "x": ["Black, blue, green, red, gold, white, and the last of every colour mixed. In his great poem Vallalar calls them the veils that keep us from seeing. When they are gone, there is the light.", "கருப்பு, நீலம், பச்சை, சிவப்பு, பொன், வெள்ளை, கடைசியில் எல்லாம் கலந்த நிறம். நம் பார்வையை மறைக்கும் திரைகள் இவை என்கிறார் வள்ளலார் தம் அகவலில். அவை விலகினால் ஜோதி."], "b": ["Draw the curtains", "திரைகளை விலக்குங்கள்"], "c": ["Close the curtains", "திரைகளை மூடுங்கள்"], "n": ["A drawing. The order of the colours is the poem’s.", "இது ஓவியம். நிறங்களின் வரிசை அகவலில் உள்ளபடி."], "r": ["agav", "dt"]},
+"walk":{"nav": ["His places", "அவர் இடங்கள்"], "t": ["Vallalar’s five places", "வள்ளலாரின் ஐந்து இடங்கள்"], "x": ["From the hall of light outwards.", "ஞான சபையிலிருந்து தொடங்கி."], "r": ["dm"], "s": [{"n": ["Sathya Gnana Sabai", "சத்திய ஞான சபை"], "x": ["The hall of light, which he opened in 1872.", "1872-இல் அவர் திறந்த ஞான சபை."], "r": ["wr"]}, {"n": ["Sathya Dharma Salai", "சத்திய தருமச்சாலை"], "x": ["The kitchen. His copy of the Agaval, written in gallnut ink, is kept here.", "உணவு வழங்கும் சாலை. கடுக்காய் மையில் அவர் எழுதிய அகவல் இங்கே உள்ளது."], "r": ["dm"]}, {"n": ["Karunguzhi, 4 km", "கருங்குழி, 4 கி.மீ."], "x": ["He lived nine years in a friend’s house here, and brought out the first four books of his songs.", "இங்கே ஓர் அன்பர் வீட்டில் ஒன்பது ஆண்டுகள் தங்கி, திருவருட்பாவின் முதல் நான்கு திருமுறைகளை வெளியிட்டார்."], "r": ["dm"]}, {"n": ["Mettukuppam, 1 km beyond", "மேட்டுக்குப்பம், அங்கிருந்து 1 கி.மீ."], "x": ["Siddhi Valagam, the house with the closed room.", "சித்தி வளாகம்; திருக்காப்பிட்ட அறை இங்கே."], "r": ["dm"]}, {"n": ["Marudur, 14 km", "மருதூர், 14 கி.மீ."], "x": ["His birthplace. His life is painted on the walls, and ears of grain hang in the hall for the birds.", "அவர் பிறந்த ஊர். வாழ்க்கை நிகழ்ச்சிகள் ஓவியங்களாக; பறவைகளுக்காக நெற்கதிர்களும் தானியங்களும் தொங்கும்."], "r": ["dm"]}]},
+"special":[
+{"t": ["Behind the gold doors", "பொற்கதவுகளுக்குப் பின்னே"], "x": ["There are three halls in one. Chitsabai stands for the moon and our left eye. Porsabai, the golden hall, is the sun and our right eye. Gnana Sabai, the hall of wisdom, is the third eye.", "மூன்று சபைகள் ஒன்றாக. சிற்சபை சந்திரன், நம் இடக்கண். பொற்சபை சூரியன், வலக்கண். ஞான சபை மூன்றாம் கண்."], "r": ["wp"], "img": {"src": "photos/g-vd-door.webp", "w": 900, "h": 600, "alt": ["The gold and black doors of the hall behind a steel rail, with a clock and a sign asking for silence", "ஞான சபையின் பொன்னிறக் கதவுகள், முன்னே கம்பித் தடுப்பு; கடிகாரமும், அமைதி காக்கச் சொல்லும் பலகையும்"], "cap": ["The doors of the hall.", "ஞான சபையின் கதவுகள்."], "by": "Pottukadalai", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Vadalur_sabai.JPG"}},
+{"t": ["A link for every breath", "மூச்சுக்கு ஒரு கண்ணி"], "x": ["The chain round the hall has 21,600 links, as many as the breaths we take in a day.", "ஞான சபையைச் சுற்றியுள்ள சங்கிலியில் 21,600 கண்ணிகள்; ஒரு நாளில் நாம் விடும் மூச்சின் எண்ணிக்கை."], "r": ["dm", "wr"]},
+{"t": ["A kitchen without matches", "தீப்பெட்டி இல்லாத சமையலறை"], "x": ["The stove, 21 feet long, must never go out. Someone feeds it wood all night, and no matches are bought.", "21 அடி நீள அடுப்பு அணையவே கூடாது. இரவிலும் ஒருவர் விறகிடுவார்; தீப்பெட்டியே வாங்குவதில்லை."], "r": ["dm"]},
+{"t": ["Chidambaram on the horizon", "தொடுவானில் சிதம்பரம்"], "x": ["The four gopurams of Nataraja’s temple, 29 km away, are said to be visible from here.", "29 கி.மீ. தொலைவிலுள்ள நடராஜர் கோயிலின் நான்கு கோபுரங்களும் இங்கிருந்து தெரியும் என்பர்."], "r": ["wp", "osm"]}
+],
+"verse":{"ta": "வாடிய பயிரைக் கண்டபோ தெல்லாம்\nவாடினேன் பசியினால் இளைத்தே\nவீடுதோ றிரந்தும் பசியறா தயர்ந்த\nவெற்றரைக் கண்டுளம் பதைத்தேன்\nநீடிய பிணியால் வருந்துகின் றோர்என்\nநேர்உறக் கண்டுளந் துடித்தேன்\nஈடின்மா னிகளாய் ஏழைக ளாய்நெஞ்\nசிளைத்தவர் தமைக்கண்டே இளைத்தேன்.", "en": "Whenever I saw a withering crop, I withered. I trembled to see the poor who, thin with hunger, beg from house to house and still go hungry. My heart throbbed to see before me those who suffer long illness. Seeing people of matchless honour made poor and faint at heart, I grew faint.", "by": ["Vallalar, Thiruvarutpa 3471. Translated for this guide.", "வள்ளலார், திருவருட்பா 3471."], "r": ["arut"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The baby and the lamp", "குழந்தையும் தீபமும்"], "x": ["His parents carried him to the Nataraja temple when he was five months old. When the priest waved the lamp, the baby was full of joy. He wrote of it years later: happiness came the moment he saw that light.", "ஐந்து மாதக் குழந்தையாக இருந்தபோது பெற்றோர் அவரை நடராஜர் கோயிலுக்குத் தூக்கிச் சென்றனர். தீபாராதனையைக் கண்டதும் குழந்தை மகிழ்ந்தது. அந்த ஜோதியைக் கண்ட கணமே இன்பம் எழுந்ததாகப் பின்னாளில் அவரே எழுதினார்."], "r": ["wr"], "go": ["chidambaram"]},
+{"g": "history", "k": "trad", "t": ["One guest before each meal", "உண்ணும் முன் ஒரு விருந்தினர்"], "x": ["His mother Chinnammai never ate until she had fed one devotee. The boy learnt it from her. That is where the kitchen began.", "ஓர் அடியாருக்கு உணவளித்த பிறகே சாப்பிடுவார் அவர் தாய் சின்னம்மை. அந்தக் குணம் மகனுக்கும் வந்தது. தருமச்சாலையின் தொடக்கம் அதுவே."], "r": ["dm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["A lamp filled with water", "தண்ணீரில் எரிந்த விளக்கு"], "x": ["He wrote late into the night. Once, at Karunguzhi, a pot of water had been left beside him in place of the oil. He poured it into the lamp without looking, and it went on burning.", "இரவு நெடுநேரம் எழுதுவார். கருங்குழியில் ஒருமுறை எண்ணெய்க் கலயத்துக்குப் பதில் தண்ணீர்க் கலயம் அருகில் இருந்தது. கவனியாமல் அதையே விளக்கில் ஊற்றினார்; விளக்கு அணையாமல் எரிந்தது."], "r": ["dm"], "go": []},
+{"g": "history", "k": "rec", "t": ["The closed room", "திருக்காப்பிட்ட அறை"], "x": ["On 30 January 1874 he went into his room at Mettukuppam and told his followers not to open it: they would find nothing. In May the government had the door forced. The room was empty. His followers believe that he became one with the light.", "1874 சனவரி 30 அன்று மேட்டுக்குப்பத்தில் தம் அறைக்குள் சென்றார்; திறக்க வேண்டாம், திறந்தால் எதுவும் இராது என்றார். மே மாதம் அரசு கதவைத் திறக்க வைத்தது. அறை வெறுமையாக இருந்தது. அவர் ஜோதியில் கலந்தார் என்பது அடியார் நம்பிக்கை."], "r": ["wr", "dm"], "go": []}
+],
+"links":[
+{"id": "story", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["chidambaram", "Where the baby saw the lamp.", "குழந்தை தீபம் கண்ட இடம்.", "29"], ["tiruttani", "Among the temples where he worshipped.", "அவர் வழிபட்ட கோயில்களில் ஒன்று.", ""]], "r": ["wr", "dm", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["srimushnam", "Vishnu as the boar.", "வராகப் பெருமாள்.", "33"], ["thirunaraiyur", "Nambi, who saved the Thevaram.", "தேவாரத்தை மீட்ட நம்பியின் ஊர்.", "37"]], "r": ["osm"]},
+{"id": "stories", "n": ["Story trail", "கதைத் தடம்"], "c": "stories"}
+],
+"trips":[
+{"n": ["A day to the north-west", "வடமேற்கே ஒரு நாள்"], "km": 99, "mode": "driving", "x": ["Srimushnam first, for the anointing about 10. Then Vadalur, where the noon meal is free for all.", "முதலில் ஸ்ரீமுஷ்ணம்: சுமார் 10 மணிக்குத் திருமஞ்சனம். பிறகு வடலூர்: நண்பகலில் அனைவருக்கும் இலவச உணவு."], "r": ["osm", "dm", "sm"], "s": [["chidambaram", 0], ["srimushnam", 37], ["vadalur", 33], ["chidambaram", 29]]}
+],
+"reach":{"rail": {"x": ["Vadalur (VLU) has its own station, about 1.5 km on foot from the hall. Vriddhachalam, about 26 km by road, has many more trains.", "வடலூரிலேயே ரயில் நிலையம் (VLU) உண்டு; ஞான சபை நடந்து சுமார் 1.5 கி.மீ. அதிக ரயில்களுக்கு விருத்தாசலம், சாலை வழி சுமார் 26 கி.மீ."], "r": ["osm", "dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Neyveli", "நெய்வேலி", 14, "Neyveli, Tamil Nadu"], ["Vriddhachalam", "விருத்தாசலம்", 26, "Vriddhachalam, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 29, "Chidambaram, Tamil Nadu"], ["Cuddalore", "கடலூர்", 34, "Cuddalore, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 155, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 195, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["Thai Poosam: the flame", "தைப்பூச ஜோதி தரிசனம்"], "u": "https://www.youtube.com/watch?v=0rqFPNrhhM4"},
+{"k": "watch", "t": ["Thai Poosam at Vadalur", "வடலூரில் தைப்பூசம்"], "u": "https://www.youtube.com/watch?v=SLPVYfIuEzs"},
+{"k": "read", "t": ["Vallalar’s Agaval, in Tamil", "அருட்பெருஞ்ஜோதி அகவல், முழுப் பாடல்"], "u": "https://projectmadurai.org/pm_etexts/utf8/pmuni0031.html"}
+],
+"refs":{
+"wr": ["Ramalinga Swamigal, Wikipedia", "https://en.wikipedia.org/wiki/Ramalinga_Swamigal", "ency"],
+"wt": ["Satya Gnana Sabha, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/சத்ய_ஞான_சபை", "ency"],
+"dm": ["Vallalar Temple, Vadalur, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=914", "press"],
+"wp": ["Satyagnana Sabha, Vadalur, Wikipedia", "https://en.wikipedia.org/wiki/Satyagnana_Sabha,_Vadalur", "ency"],
+"dt": ["Thousands witness Jyothi Darshan at Sathya Gnana Sabha, DT Next, 11 February 2025", "https://www.dtnext.in/news/tamilnadu/thai-poosam-festival-thousands-witness-jyothi-darshan-at-sathya-gnana-sabha-in-cuddalore-822572", "news"],
+"agav": ["Vallalar, Arutperunjothi Agaval, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0031.html", "book"],
+"arut": ["Vallalar, Thiruvarutpa, sixth book, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0130.html", "book"],
+"sm": ["Bhu Varaha Swamy Temple, Srimushnam, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=788", "press"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=15/11.5525/79.5487", "map"]
+}
+}
