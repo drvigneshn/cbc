@@ -37,7 +37,7 @@ const T2 = JSON.parse(JSON.stringify(T)); (T2.ties.palani ??= []).push(M.id); Ob
       const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 0, w + ' overflow ' + over);
       await go(p, 'chidambaram-sources'); await p.waitForFunction(n => document.querySelectorAll('.refs li').length === n, Object.keys(G.refs).length); await go(p, 'chidambaram-reach'); await p.waitForSelector('#town svg'); ok(true, 'and back to the full Chidambaram guide');
       await go(p, 'palani'); await p.waitForSelector('#tie h2'); ok((await p.locator('#tie').innerText()).includes('Its link with ' + M.m[0]), 'a short entry shows a story from the second guide');
-      await go(p, 'govindaraja'); await p.waitForSelector('#tie h2'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('In the same court as Nataraja.'), 'link reads right from the other side: ' + t);
+      await go(p, 'kudumiyanmalai'); await p.waitForSelector('#tie h2'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('Nataraja was hidden here.'), 'link reads right from the other side: ' + t);
       await p.context().close();
     }
   })(), (async () => {

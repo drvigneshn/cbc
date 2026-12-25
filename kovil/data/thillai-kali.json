@@ -1,0 +1,59 @@
+{
+"id":"thillai-kali",
+"checked":"2026-12-25",
+"plan":"chidambaram",
+"gate":[11.40648, 79.69474],
+"lead":["Kali lost the dance to Shiva, says the story, and came to live at the edge of the town. She is here twice: fierce on one side, calm on the other.", "சிவனிடம் நடனத்தில் தோற்ற காளி, ஊர் எல்லையில் வந்து தங்கினாள் என்பது கதை. இங்கே அவளுக்கு இரண்டு வடிவம்: ஒருபுறம் உக்கிரம், மறுபுறம் சாந்தம்."],
+"view":{"src": "photos/g-tk-front.webp", "w": 900, "h": 632, "alt": ["The front of the temple: a pillared porch with painted figures above it and a red and white striped wall", "கோயிலின் முகப்பு: தூண் மண்டபம், மேலே சுதை உருவங்கள், சிவப்பு வெள்ளைச் சுவர்"], "cap": ["The front of the temple.", "கோயிலின் முகப்பு."], "by": "Ssriram mt", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Thillaikali_(12).jpg", "crop": 1},
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Thillai Kali, seated, fierce, facing east", "தில்லைக் காளி: அமர்ந்த உக்கிரக் கோலம், கிழக்கு நோக்கி"], "r": ["dm"]},
+{"k": ["Her calm form", "சாந்த வடிவம்"], "v": ["Brahma Chamundeeswari, or Thillaiyamman: four faces, standing, facing west", "பிரம்ம சாமுண்டீஸ்வரி (தில்லையம்மன்): நான்கு முகம், நின்ற கோலம், மேற்கு நோக்கி"], "r": ["dm", "wp"]},
+{"k": ["Also called", "வேறு பெயர்"], "v": ["Ellai Kali, Kali of the boundary", "எல்லைக் காளி"], "r": ["dm"]},
+{"k": ["Built by", "கட்டியவர்"], "v": ["Kopperunchinga, a chieftain of the 13th century. Jatavarman Sundara Pandya repaired it.", "கோப்பெருஞ்சிங்கன், 13-ஆம் நூற்றாண்டு. திருப்பணி செய்தவர் சடாவர்மன் சுந்தர பாண்டியன்."], "r": ["wp", "wt"]},
+{"k": ["Offerings", "காணிக்கை"], "v": ["Gingelly oil, white cloth, kumkum", "நல்லெண்ணெய், வெள்ளைப் புடவை, குங்குமம்"], "r": ["dm"]}
+],
+"tips":[
+{"t": ["Sunday, 4:30 to 6 pm", "ஞாயிறு மாலை 4:30 – 6"], "x": ["Rahu Kalam on Sunday is her special hour.", "ஞாயிற்றுக்கிழமை ராகு காலம் இவளுக்கு உரிய நேரம்."], "r": ["dm"]},
+{"t": ["Full moon and new moon", "பௌர்ணமியும் அமாவாசையும்"], "x": ["Both bring a special puja.", "இரு நாட்களிலும் சிறப்புப் பூசை."], "r": ["dm"], "d": ["2027-01-07", "2027-01-22", "2027-02-06", "2027-02-20", "2027-03-08", "2027-03-21", "2027-04-06", "2027-04-20", "2027-05-06", "2027-05-19", "2027-06-04", "2027-06-18", "2027-07-03", "2027-07-18", "2027-08-02", "2027-08-16", "2027-08-31", "2027-09-15", "2027-09-29", "2027-10-15", "2027-10-29", "2027-11-13", "2027-11-27", "2027-12-13", "2027-12-27", "2028-01-11", "2028-01-26"]},
+{"t": ["Thursday, for studies", "கல்விக்கு வியாழக்கிழமை"], "x": ["On Thursdays people light lamps to Saraswati as Veena Vidyambika, and to a Dakshinamurti in the form of a woman, and pray to do well in their studies.", "வியாழக்கிழமைகளில் வீணா வித்யாம்பிகையாகிய சரஸ்வதிக்கும், பெண் வடிவ தட்சிணாமூர்த்திக்கும் கல்வி சிறக்க விளக்கேற்றுவர்."], "r": ["dm"]},
+{"t": ["Come here last", "கடைசியாக இங்கே"], "x": ["After Nataraja, come here. A visit to Chidambaram is complete only when you have seen her too, people say.", "நடராஜரைத் தரிசித்த பின் இங்கே வாருங்கள். இவளையும் கண்டால்தான் தில்லைத் தரிசனம் நிறைவாகும் என்பர்."], "r": ["dm"]}
+],
+"festlead":["Two festivals bring the crowds.", "கூட்டம் கூடும் விழாக்கள் இரண்டு."],
+"festr":["wp", "dm"],
+"year":[
+{"k": ["Vaikasi (May–June)", "வைகாசி (மே–ஜூன்)"], "v": ["Thirteen days, a different vehicle each evening, the chariot on the ninth. It ends with a turmeric bath, a pearl palanquin, a float and a swing.", "பதின்மூன்று நாள்; ஒவ்வொரு மாலையும் ஒரு வாகனம், ஒன்பதாம் நாள் தேர். மஞ்சள் நீராட்டு, முத்துப் பல்லக்கு, தெப்பம், ஊஞ்சலுடன் நிறைவு."], "r": ["wp"]},
+{"k": ["Navaratri (September–October)", "நவராத்திரி (செப்டம்பர்–அக்டோபர்)"], "v": ["Nine nights, kept with special care here", "ஒன்பது இரவுகள்; இங்கே சிறப்பாக நடைபெறும்"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. The temple pages were opened and read on 24 December 2026. The one on road distances was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். கோயில் பற்றிய பக்கங்களை 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம். சாலைத் தூரம் குறித்ததை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்."],
+"special":[
+{"t": ["Two shrines, two directions", "இரு சன்னதிகள், இரு திசைகள்"], "x": ["Kali in her anger looks east. The calm mother with four faces looks west, and is bathed every day.", "உக்கிரக் காளி கிழக்கே பார்க்கிறாள். நான்முகத் தில்லையம்மன் மேற்கே பார்க்கிறாள்; அவளுக்கு நாள்தோறும் அபிஷேகம்."], "r": ["dm", "wp"], "img": {"src": "photos/g-tk-court.webp", "w": 797, "h": 640, "alt": ["The Karthikeya shrine with painted figures on its roof, beside an arched corridor, the gopuram behind", "வளைவுகள் கொண்ட திருச்சுற்றின் அருகே கார்த்திகேயர் சன்னதி; மேலே சுதை உருவங்கள், பின்னே கோபுரம்"], "cap": ["In the court: the Karthikeya shrine.", "திருச்சுற்றில் கார்த்திகேயர் சன்னதி."], "by": "Ssriram mt", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Thillaikali_(5).jpg", "crop": 1}},
+{"t": ["Why four faces", "ஏன் நான்கு முகம்"], "x": ["Brahma calmed Kali by chanting the Vedas and praising her. Pleased, she showed herself gentle, with four faces like his, one for each Veda.", "வேதம் ஓதியும் புகழ்ந்தும் காளியின் கோபத்தைத் தணித்தார் பிரம்மா. மகிழ்ந்த அவள், நான்கு வேதங்களைக் குறிக்கும் நான்கு முகங்களுடன், அவரைப் போலவே சாந்தமாகத் தோன்றினாள்."], "r": ["dm", "wp"]},
+{"t": ["A teacher who is a woman", "பெண் வடிவில் குரு"], "x": ["Dakshinamurti, Shiva as the teacher, is shown here as a woman, Kadambavana Dakshina Rupini.", "குருவாகிய தட்சிணாமூர்த்தி இங்கே பெண் வடிவம்: கடம்பவன தட்சிண ரூபிணி."], "r": ["wp", "dm"]}
+],
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The one step she would not dance", "அவள் ஆட மறுத்த ஒரு நிலை"], "x": ["Shiva and Parvati danced to see who was greater, with Vishnu and Brahma watching. Shiva was about to lose. He raised one leg above his head. Parvati, out of modesty, would not do the same, and accepted defeat. In anger she became Kali and left for the edge of the town.", "யார் பெரியவர் என்று சிவனும் பார்வதியும் ஆடினர்; திருமாலும் பிரம்மாவும் பார்த்திருந்தனர். தோற்கும் நிலையில் சிவன் ஒரு காலைத் தலைக்கு மேல் தூக்கினார். நாணத்தால் பார்வதி அப்படி ஆடாமல் தோல்வியை ஏற்றாள். கோபத்தில் காளியாகி ஊர் எல்லைக்குச் சென்றாள்."], "r": ["wp"], "go": ["chidambaram", "govindaraja"]},
+{"g": "legend", "k": "trad", "t": ["How Kali became Sivakami", "காளி சிவகாமி ஆன கதை"], "x": ["Another telling. The two argued over who was mightier, and Shiva cursed Parvati to become fierce Kali. When she grieved, he told her the way back: destroy the demons as Kali, then do penance here in Thillai. When he danced for Patanjali and Vyaghrapada, she would join him again as Sivakami.", "இன்னொரு கதை: யார் வலியவர் என்ற வாதத்தில், உக்கிரக் காளியாகும்படி பார்வதியைச் சபித்தார் சிவன். அவள் வருந்தவே, மீளும் வழியும் சொன்னார்: காளியாக அசுரரை அழித்து, பிறகு தில்லையில் தவம் செய். பதஞ்சலிக்கும் வியாக்கிரபாதருக்கும் நான் ஆடும்போது சிவகாமியாக வந்து சேர்வாய்."], "r": ["dm"], "go": ["chidambaram", "anantheeswaran", "ilamaiyakkinar"]},
+{"g": "history", "k": "rec", "t": ["What the walls call her", "சுவர்கள் சொல்லும் பெயர்"], "x": ["The inscriptions name her Pidariyar, and Thillai Thiruchitrambala Mahakali. From them the present temple is dated to the 13th century, when Kopperunchinga ruled here.", "கல்வெட்டுகள் இவளைப் பிடாரியார் என்றும், தில்லைத் திருச்சிற்றம்பல மாகாளி என்றும் குறிக்கின்றன. கோப்பெருஞ்சிங்கன் ஆண்ட 13-ஆம் நூற்றாண்டில் கட்டியது இப்போதைய கோயில் என்பதும் அவற்றிலிருந்தே தெரிகிறது."], "r": ["wp"], "go": []}
+],
+"links":[
+{"id": "town", "n": ["In town", "ஊருக்குள்"], "p": [["chidambaram", "Nataraja, who won the contest.", "போட்டியில் வென்ற நடராஜர்.", "1.0"], ["govindaraja", "Vishnu, who judged it.", "நடுவராக இருந்த பெருமாள்.", "1.0"], ["ilamaiyakkinar", "The potter saint’s tank.", "திருநீலகண்டர் மூழ்கிய குளம்.", ""], ["anantheeswaran", "Patanjali’s linga.", "பதஞ்சலி வழிபட்ட லிங்கம்.", "2.0"]], "r": ["osm"]},
+{"id": "dance", "n": ["The same contest", "இதே போட்டி"], "p": [["thiruvalangadu", "Here too Shiva outdances Kali, by lifting his leg to the sky.", "இங்கும் காலைத் தூக்கி ஆடிக் காளியை வென்றார் சிவன் என்பது மரபு.", ""]], "r": ["govi"]}
+],
+"trips":[
+{"n": ["Half a day in town", "ஊருக்குள் அரை நாள்"], "km": 5, "mode": "walking", "x": ["The big temple and the three around it. Walk it, or take an auto.", "பெரிய கோயிலும் சுற்றியுள்ள மூன்றும். நடக்கலாம், ஆட்டோவிலும் போகலாம்."], "r": ["osm"], "s": [["thillai-kali", 0], ["chidambaram", 1], ["ilamaiyakkinar", 1.3], ["anantheeswaran", 0.8], ["thillai-kali", 2]]}
+],
+"reach":{"rail": {"x": ["Chidambaram (CDM) is on the main line from Chennai Egmore to Tiruchirappalli. From the station it is 1.7 km on foot to the big temple, and 1 km more to Thillai Kali.", "சென்னை எழும்பூர் – திருச்சி முதன்மை ரயில் பாதையில் சிதம்பரம் (CDM). நிலையத்திலிருந்து பெரிய கோயில் 1.7 கி.மீ.; அங்கிருந்து தில்லைக் காளி இன்னும் 1 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["The bus stand is 0.9 km on foot from the east gopuram of the big temple.", "பேருந்து நிலையத்திலிருந்து பெரிய கோயிலின் கிழக்குக் கோபுரம் 0.9 கி.மீ."], "r": ["osm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm", "road"], "d": [["Kumbakonam", "கும்பகோணம்", 68, "Kumbakonam, Tamil Nadu"], ["Puducherry", "புதுச்சேரி", 70, "Puducherry"], ["Thanjavur", "தஞ்சாவூர்", 110, "Thanjavur, Tamil Nadu"], ["Tiruvannamalai", "திருவண்ணாமலை", 150, "Tiruvannamalai, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 155, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 220, "Chennai, Tamil Nadu"], ["Madurai", "மதுரை", 285, "Madurai, Tamil Nadu"]]}, "air": {"x": ["Puducherry airport is the nearest, about 70 km by road; check which flights are running. Tiruchirappalli is about 165 km, Chennai about 215 km.", "அருகில் புதுச்சேரி விமான நிலையம், சாலை வழி சுமார் 70 கி.மீ.; விமானங்கள் உள்ளனவா என்று பாருங்கள். திருச்சி சுமார் 165 கி.மீ., சென்னை சுமார் 215 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["Thillai Kali, a video", "தில்லைக் காளி, காணொளி"], "u": "https://www.youtube.com/watch?v=t6ICKynrRgg"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/தில்லை_காளி_கோயில்"}
+],
+"refs":{
+"dm": ["Thillai Kali Temple, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=61", "press"],
+"wp": ["Thillai Kali Temple, Wikipedia", "https://en.wikipedia.org/wiki/Thillai_Kali_Temple,_Chidambaram", "ency"],
+"wt": ["Thillai Kali Temple, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/தில்லை_காளி_கோயில்", "ency"],
+"govi": ["Govindaraja Perumal Temple, Wikipedia", "https://en.wikipedia.org/wiki/Govindaraja_Perumal_Temple", "ency"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=17/11.3993/79.6936", "map"],
+"road": ["Chidambaram distances, jayankondam.in", "https://jayankondam.in/chidambaram/distance", "list"]
+}
+}

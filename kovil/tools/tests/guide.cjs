@@ -85,7 +85,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.locator('#rows .row[data-id="palani"]').scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
     await p.click('#rows .row[data-id="palani"]'); await p.waitForSelector('#page h1'); ok(await p.evaluate(() => scrollY) === 0, 'temple page opens at the top');
     await p.goBack(); await p.waitForSelector('#rows .row', { state: 'visible' }); await p.waitForTimeout(250); ok(Math.abs(await p.evaluate(() => scrollY) - y) < 5, 'back returns to the same place');
-    for (const [at, txt] of [['2026-12-25T05:00:00Z', 'Next: Masi'], ['2027-03-05T03:00:00Z', 'Maha Shivaratri'], ['2027-03-05T20:00:00Z', 'Today: Maha Shivaratri'], ['2027-04-29T05:00:00Z', 'Today: Chithirai']]) {
+    for (const at of ['2026-12-25T05:00:00Z', '2027-03-05T03:00:00Z', '2027-03-05T20:00:00Z', '2027-04-29T05:00:00Z']) {
+      const d = new Date(Date.parse(at) + 198e5).toISOString().slice(0, 10), e = T.events.find(e => (e.d2 || e.d) >= d), txt = (e.d <= d ? 'Today: ' : 'Next: ') + e.n[0]; // the day in India
       const q = await mk({ at }); await q.goto(U); await q.waitForSelector('#near .row'); const f = await q.locator('#fest').innerText(); ok(f.includes(txt), `${at}: ${f}`); await q.context().close();
     }
   }
@@ -137,7 +138,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       await p.click('.parts [data-k=at]');
       if (G.acts) { for (let i = 0; i < G.acts.p.length; i++) { await p.click(`.chip[data-a="${i}"]`); ok((await p.locator('#act').innerText()).includes(G.acts.p[i].n[L]), 'act ' + i); } await p.click('.dot[data-a="2"]'); ok((await p.locator('#act').innerText()).includes(G.acts.p[2].n[L]), 'tap the bronze'); }
       if (G.rahas) { await p.click('#cu'); ok(await p.locator('#stage.open').count() === 1, 'curtain opens'); await p.click('.parts [data-k=before]'); await p.click('.parts [data-k=at]'); ok(await p.locator('#stage.open').count() === 1, 'and stays open while another part is read'); await p.click('#stage'); ok(await p.locator('#stage.open').count() === 0, 'curtain closes'); }
-      if (G.walk) {
+      if (G.walk && !G.walk.path) { const o = await p.$$eval('#s-walk .stops.all > li', e => e.map(q => q.innerText.replace(/\s+/g, ' '))); ok(o.length === G.walk.s.length && G.walk.s.every((q, i) => o[i].includes(q.n[L].replace(/\s+/g, ' '))), `${tag} the order of worship: ${o.length}`); }
+      if (G.walk?.path) {
         for (let i = 0; i < G.walk.s.length; i++) { ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[i].n[L]), `${tag} walk stop ${i}`); ok(await p.locator('#plan .on').count() === 1, `${tag} plan highlight ${i}`); await p.click('#wn'); }
         ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), tag + ' walk wraps'); const s = G.walk.s[2]; await p.click(`#plan [data-b="${s.b}"]`); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(q => q.b === s.b).n[L]), `${tag} tap ${s.b} on the plan`);
       }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kovil Thunai</title>
-<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Each temple shows its opening hours, whether it is open now, and the sources for them. Chidambaram has a full guide with festival dates, a walk drawn to scale, stories, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
+<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Each temple shows its opening hours, whether it is open now, and the sources for them. Chidambaram, Sirkazhi and the temples around them have full guides with festival dates, maps drawn to scale, stories, hymns, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="A free Tamil and English guide to the temples of Tamil Nadu: map, circuits, opening hours, stories, sources and how to get there.">
 <meta name="theme-color" content="#b02a18">
@@ -514,7 +514,9 @@ p.been{margin:var(--s2) 0 0}
 @container (max-width:20rem){.sto img{float:none;display:block;margin:0 0 var(--s2)}}
 .verse{background:var(--wall);color:#fff}
 .verse blockquote{margin:0;max-width:900px}
-.verse .t{font:var(--t5)/1.75 "Tiro Tamil","Noto Serif Tamil",serif;white-space:pre-line;max-width:none}
+.verse .t{font:var(--t5)/1.75 "Tiro Tamil","Noto Serif Tamil",serif;max-width:none}
+/* a line that does not fit goes on a little further in, so that the lines of the hymn can still be told apart */
+.verse .t span{display:block;padding-inline-start:1.2em;text-indent:-1.2em}
 .verse a{color:#fff}
 .verse .more svg rect{fill:#fff}.verse .more svg path{fill:var(--wall)}
 @media(max-width:480px){.verse .t{font-size:min(var(--t4),4.75vw);line-height:1.7}}
@@ -706,7 +708,7 @@ const W={
 const NAV={special:['Special','சிறப்பு'],linked:['Connected','இணைந்தவை'],trips:['Trips','பயணங்கள்'],glance:['Glance','சுருக்கம்'],when:['When','எப்போது'],reach:['Getting there','செல்லும் வழி']};
 const SEAS=[[['Bay of Bengal','வங்காள விரிகுடா'],11.55,80.95],[['Sri Lanka','இலங்கை'],8.35,80.45],[['Kerala','கேரளா'],10.55,76.35],[['Karnataka','கர்நாடகா'],12.85,76.9],[['Andhra Pradesh','ஆந்திரப் பிரதேசம்'],13.72,78.55]];
 const DEITY={siva:['Shiva','சிவன்'],vishnu:['Vishnu','பெருமாள்'],murugan:['Murugan','முருகன்'],amman:['Goddess','அம்மன்'],ganesha:['Ganesha','விநாயகர்'],navagraha:['The Sun','சூரியன்'],light:['Jothi, the light','ஜோதி']};
-const TYPE={gov:['Government page','அரசுப் பக்கம்'],court:['Court judgment','நீதிமன்றத் தீர்ப்பு'],news:['News report','செய்தி'],study:['Scholarly work','ஆய்வு நூல்'],museum:['Museum record','அருங்காட்சியகப் பதிவு'],inst:['Institution','நிறுவனப் பக்கம்'],ency:['Encyclopedia','கலைக்களஞ்சியம்'],press:['Newspaper temple directory','நாளிதழ் கோயில் பட்டியல்'],blog:['Blog or guide site','வலைப்பதிவு'],list:['Listing site','பட்டியல் தளம்'],map:['Map measurement','வரைபட அளவீடு']};
+const TYPE={gov:['Government page','அரசுப் பக்கம்'],court:['Court judgment','நீதிமன்றத் தீர்ப்பு'],news:['News report','செய்தி'],study:['Scholarly work','ஆய்வு நூல்'],museum:['Museum record','அருங்காட்சியகப் பதிவு'],inst:['Institution','நிறுவனப் பக்கம்'],ency:['Encyclopedia','கலைக்களஞ்சியம்'],press:['Newspaper temple directory','நாளிதழ் கோயில் பட்டியல்'],blog:['Blog or guide site','வலைப்பதிவு'],list:['Listing site','பட்டியல் தளம்'],map:['Map measurement','வரைபட அளவீடு'],book:['Book or text','நூல்']};
 let L=(store.get('kt-lang')||((navigator.language||'').startsWith('ta')?'ta':'en'))==='ta'?1:0;
 const x=o=>o==null?'':Array.isArray(o)?(o[L]||o[0]):o, X=o=>esc(x(o));
 const w=(k,v)=>{let s=W[k][L];if(v!=null)s=s.replace(/\{\w\}/,v);return s};
@@ -795,7 +797,7 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 /* A full guide is data/<id>.json. "plan":true in it adds data/<id>-plan.json, the scale drawings; "plan":"<id>" shares the town map of another temple. */
 const kept={},load=id=>kept[id]??=get(`data/${id}.json`).then(async g=>[g,g.plan?await get(`data/${g.plan===true?id:g.plan}-plan.json`):null]).catch(e=>{delete kept[id];throw e});
 // a guide opened once is there without a signal, its photos too (the service worker keeps what is fetched)
-const keepPhotos=G=>navigator.serviceWorker?.controller&&!navigator.connection?.saveData&&setTimeout(()=>(function img(v){for(const q of Object.values(v))if(q&&typeof q==='object'){q.src&&fetch(q.src).catch(()=>{});img(q)}})(G),3e3);
+const keepPhotos=G=>!framed&&navigator.serviceWorker?.controller&&!navigator.connection?.saveData&&setTimeout(()=>(function img(v){for(const q of Object.values(v))if(q&&typeof q==='object'){q.src&&fetch(q.src).catch(()=>{});img(q)}})(G),3e3);
 
 const cv=document.createElement('canvas').getContext('2d');
 /* How wide a line a name needs, in ems: its longest word, or more if it takes that much to fit three lines. */
@@ -990,7 +992,7 @@ const GROUND={acts:'gold read',secret:'dark',verse:'verse'};
 const partFor=s=>Object.keys(PARTS).find(k=>k===s||PARTS[k].includes(s))||'before';
 const inPart=k=>PARTS[k].filter(s=>!HAS[s]||GUIDE[HAS[s]]);
 // the next three of the days worked out beforehand for something that comes round, such as Pradosham
-const next3=D=>{const A=D.filter(d=>gap(ist().d,d)>=0).slice(0,3);return A.length?`<p class="times">${w('next')}: ${A.map(d=>`<span class="ib">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</span>`).join(', ')}</p>`:''};
+const next3=D=>{const A=D.filter(d=>gap(ist().d,d)>=0).slice(0,3);return A.length?`<p class="times">${w('next')}: ${A.map(d=>`<span class="ib">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}).replace(', ',' '))}</span>`).join(' · ')}</p>`:''};
 const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${f.d?next3(f.d):''}${media(f.m)}</div>`).join('')}</div>`;
 const facts=A=>A.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('');
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
@@ -1032,7 +1034,7 @@ const PART={
  // a walk drawn on the plan, or where there is no plan the order of worship as a list
  walk:(t,{walk:K})=>`<h2>${X(K.t)}</h2><p>${cite(K.x,K.r)}</p>`+(K.path?`<div class="walk"><div id="plan"></div><div><div class="step2"><button class="btn line" type="button" id="wp">${w('prev')}</button><button class="btn" type="button" id="wn">${w('nxt')}</button></div>
   <ol class="stops" id="stops"></ol>${media(K.m)}</div></div>`:`<ol class="stops all">${K.s.map((s,i)=>`<li><h3><i>${i+1}</i><span>${X(s.n)}</span></h3><div>${shot(s.img)}<p>${cite(s.x,s.r)}</p></div></li>`).join('')}</ol>${media(K.m)}`),
- verse:(t,{verse:v})=>`<blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote>`,
+ verse:(t,{verse:v})=>`<blockquote><p class="t" lang="ta">${v.ta.split('\n').map(l=>`<span>${esc(l)}</span>`).join('')}</p><p lang="en">${esc(v.en)}</p><p class="small">${cite(v.by,v.r)}</p>${media(v.m)}</blockquote>`,
  stories:(t,G)=>`<h2>${w('stories')}</h2><div class="cols2">${['legend','history'].map(g=>[g,G.stories.filter(s=>s.g===g)]).filter(a=>a[1].length).map(([g,A])=>`<div><h3>${w(g==='legend'?'legends':g)}</h3>${A.map(story).join('')}</div>`).join('')}</div>`,
  linked:(t,G)=>`<h2>${w('linked')}</h2><div class="chips scroll" id="lc">${G.links.map(l=>`<button class="chip" type="button" data-l="${l.id}">${X(l.n)}</button>`).join('')}</div>
   <div class="con"><div id="ll" aria-live="polite"></div><div class="map" id="lmap"></div></div>`,
@@ -1047,7 +1049,7 @@ const coming=t=>DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);
 function fullPage(t,sec){const G=GUIDE,face=G.photo||t.img,pic=G.acts?`<img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">`:face?shot(face,1):'<div class="map" id="pmap"></div>';NUM={};
  // the numbers follow the order in which the sources first appear, part after part
  const R=G.reach,r=A=>(A||[]).map(f=>f.r);
- [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),...r(G.year),R.rail.r,R.rail.tr,R.bus?.r,R.car.r,R.air?.r,...r(G.trips),G.walk?.r,...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo?.r,G.rahas?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
+ [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),...r(G.year),R.rail.r,R.rail.tr,R.bus?.r,R.car.r,R.air?.r,...r(G.trips),G.walk?.r,...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo?.r,G.rahas?.r,G.verse?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
  document.title=x(t.n)+' | Kovil Thunai';actBar(t,G.gate);
  $('#page').innerHTML=`<div class="hero gold${G.acts?' cut':''}"><div class="view">${pic}</div>
   <div class="txt">${backTo()}${nameOf(t)}<p class="alt">${other(t.n)}</p>
@@ -1100,7 +1102,7 @@ function theWalk(){const K=GUIDE.walk,B=PLAN.b,gate=PLAN.gates,V=PLAN.view,P=K.p
 
 function theLinks(t){const m=stateMap($('#lmap'),{pick:i=>i&&i!==t.id&&(location.hash=i)});
  const set=(id,anim)=>{const l=GUIDE.links.find(l=>l.id===id),c=l.c&&DATA.circuits.find(c=>c.id===l.c),A=c?c.st.filter(s=>s[0]!==t.id).map(s=>[s[0],'','','',[s[1],s[2]]]):l.p;$$('#lc .chip').forEach(b=>{const on=b.dataset.l===id;b.setAttribute('aria-pressed',on);if(on)centre($('#lc'),b,anim)});
-  $('#ll').innerHTML=`${c?`<p>${X(c.x)}</p>`:''}<ul class="list">${A.map(p=>{const q=T[p[0]],k=p[3]==='0'?w('inside'):p[3]?w('km',p[3]):'~'+kms(kmBetween(t.ll,q.ll));return row(q,{st:p[4]?x(p[4])+':':'',km:k,why:p[4]?X(q.s):esc(x([p[1],p[2]]))})}).join('')}</ul>${refs(l.r)}`;
+  $('#ll').innerHTML=`${c?`<p>${X(c.x)}</p>`:''}<ul class="list">${A.map(p=>{const q=T[p[0]],k=p[3]==='0'?w('inside'):p[3]?w('km',p[3]):'~'+kms(kmBetween(t.ll,q.ll));return row(q,{st:p[4]&&x(p[4])?x(p[4])+':':'',km:k,why:p[4]?X(q.s):esc(x([p[1],p[2]]))})}).join('')}</ul>${refs(l.r)}`;
   const ids=[t.id,...A.filter(p=>p[3]!=='0').map(p=>p[0])],inn=i=>i!==t.id&&kmBetween(t.ll,T[i].ll)<.15;m.show({pins:id==='town'?ids:DATA.temples.map(q=>q.id).filter(i=>!inn(i)||ids.includes(i)),hot:ids,star:t.id,steps:c?Object.fromEntries(c.st.map(s=>[s[0],[s[1],s[2]]])):{},fit:ids,anim})};
  $('#lc').onclick=e=>{const b=e.target.closest('[data-l]');b&&set(b.dataset.l,true)};set((GUIDE.links.find(l=>l.id!=='town')||GUIDE.links[0]).id,false)}
 

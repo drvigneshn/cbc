@@ -1,8 +1,9 @@
 // Offline copy of the guide. Change the number whenever any file changes, so installed phones pick up the update.
-const CACHE = 'kovil-v1.5.4';
+const CACHE = 'kovil-v1.6.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
-  'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/chidambaram-plan.json',
+  'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/govindaraja.json', 'data/thillai-kali.json',
+  'data/ilamaiyakkinar.json', 'data/anantheeswaran.json', 'data/chidambaram-plan.json',
   'fonts/anek-tamil-la.woff2', 'fonts/anek-tamil-ta.woff2', 'fonts/tiro-tamil-la.woff2', 'fonts/tiro-tamil-ta.woff2',
   'photos/nataraja.webp', 'photos/g-tank.webp', 'photos/g-night.webp', 'photos/g-roof.webp', 'photos/g-dancers.webp',
   'photos/g-mangrove.webp', 'photos/g-north.webp', 'photos/g-morning.webp', 'photos/g-elephant.webp',

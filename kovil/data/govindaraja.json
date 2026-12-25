@@ -1,0 +1,63 @@
+{
+"id":"govindaraja",
+"checked":"2026-12-25",
+"plan":"chidambaram",
+"gate":[11.39956, 79.6949],
+"lead":["Vishnu lies on the serpent a few steps from Nataraja. From one spot in the hall in front you can see both, and Brahma too.", "நடராஜரிலிருந்து சில அடிகளில், பாம்பணையில் பள்ளிகொண்ட பெருமாள். முன் மண்டபத்தில் ஓரிடத்தில் நின்றால் இருவரையும், பிரம்மாவையும் ஒருசேரக் காணலாம்."],
+"photo":{"src": "photos/g-tank.webp", "w": 960, "h": 720, "alt": ["The Sivaganga tank in soft light, a stone bull on the near bank and the north gopuram beyond", "மெல்லிய ஒளியில் சிவகங்கைத் தீர்த்தம்; இக்கரையில் கல் நந்தி, அக்கரையில் வடக்குக் கோபுரம்"], "cap": ["The Nataraja temple. The shrine of Govindaraja is inside it.", "நடராஜர் கோயில். இதன் உள்ளே கோவிந்தராஜர் சன்னதி."], "by": "Raghavendran", "lic": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Natraja_Temple.jpg", "r": ["wp"]},
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Govindaraja, lying on the serpent Adisesha", "கோவிந்தராஜப் பெருமாள், ஆதிசேஷன் மேல் பள்ளிகொண்ட கோலம்"], "r": ["wp", "dm"]},
+{"k": ["Goddess", "தாயார்"], "v": ["Pundarikavalli", "புண்டரீகவல்லித் தாயார்"], "r": ["wp"]},
+{"k": ["Old name", "பழைய பெயர்"], "v": ["Thiruchitrakoodam", "திருச்சித்திரகூடம்"], "r": ["wp"]},
+{"k": ["Divya Desam", "திவ்ய தேசம்"], "v": ["One of the 108, and one of only two that stand inside a Shiva temple", "108-இல் ஒன்று; சிவன் கோயிலுக்குள் உள்ள இரண்டே இரண்டில் ஒன்று"], "r": ["wp"]},
+{"k": ["Sung by", "பாடியவர்கள்"], "v": ["Kulasekara Alwar and Thirumangai Alwar", "குலசேகர ஆழ்வார், திருமங்கை ஆழ்வார்"], "r": ["kula", "manga"]},
+{"k": ["Worship", "வழிபாடு"], "v": ["Six pujas a day", "நாள்தோறும் ஆறு காலப் பூசை"], "r": ["wp"]}
+],
+"tips":[
+{"t": ["Where to stand", "எங்கே நிற்பது"], "x": ["Ask in the front hall for the spot from which Nataraja, Govindaraja and Brahma are all in view.", "நடராஜர், கோவிந்தராஜர், பிரம்மா மூவரும் ஒருசேரத் தெரியும் இடம் எது என்று முன் மண்டபத்தில் கேளுங்கள்."], "r": ["dm"]},
+{"t": ["It has its own hours", "இதற்கென்று தனி நேரம்"], "x": ["The shrine is inside the Nataraja temple but does not open and close with it. Check both before you come.", "நடராஜர் கோயிலுக்குள் இருந்தாலும், திறப்பதும் மூடுவதும் வேறு நேரத்தில். வருமுன் இரண்டையும் பாருங்கள்."], "r": ["dm"]},
+{"t": ["Dress and phone", "உடையும் கைபேசியும்"], "x": ["Men are often asked to take off the shirt near the inner hall, so a veshti helps. Take no photos inside. Ask before you shoot in the outer court, because reports differ.", "உட்சபைக்கு அருகே ஆண்கள் சட்டையைக் கழற்றச் சொல்வது வழக்கம்; வேட்டி நல்லது. உள்ளே படம் எடுக்க வேண்டாம். வெளிப் பிராகாரத்திலும் கேட்டுவிட்டு எடுங்கள்; இது பற்றித் தகவல்கள் வேறுபடுகின்றன."], "r": ["rules"]}
+],
+"festlead":["The great days of Nataraja fill the whole temple. Vishnu has two festivals of his own.", "நடராஜரின் பெருவிழாக்கள் கோயில் முழுவதுக்கும். பெருமாளுக்கென்று தனியாக இரண்டு விழாக்கள்."],
+"festr":["dm", "wp"],
+"year":[
+{"k": ["Chithirai (April–May)", "சித்திரை (ஏப்ரல்–மே)"], "v": ["Vasantha Utsavam, the spring festival, ten days", "வசந்த உற்சவம், பத்து நாள்"], "r": ["dm"]},
+{"k": ["Gajendra Moksham", "கஜேந்திர மோட்சம்"], "v": ["Vishnu saves the elephant Gajendra. Ask the temple for the date.", "கஜேந்திரன் என்னும் யானையைப் பெருமாள் காத்த விழா. தேதியைக் கோயிலில் கேளுங்கள்."], "r": ["dm"]}
+],
+"srcnote":["{n} sources, in the order they appear. The Dinamalar, Wikipedia, DT Next and Project Madurai pages were opened and read on 24 December 2026. The two on dress and road distances were read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். தினமலர், விக்கிப்பீடியா, டிடி நெக்ஸ்ட், மதுரைத் திட்டம் பக்கங்களை 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம். உடை, சாலைத் தூரம் குறித்த இரண்டை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்."],
+"special":[
+{"t": ["A Brahma who stands", "நின்ற கோலத்தில் பிரம்மா"], "x": ["On the lotus that grows from Vishnu’s navel, Brahma usually sits. Here he stands, out of respect, because Vishnu is judging the dance.", "திருமாலின் நாபிக் கமலத்தில் பிரம்மா வழக்கமாக அமர்ந்திருப்பார். இங்கே நடனத்துக்குப் பெருமாள் நடுவர்; அந்த மரியாதைக்காக நிற்கிறார்."], "r": ["dm"]},
+{"t": ["Eyes on the sky", "வானை நோக்கிய பார்வை"], "x": ["Lying on the serpent, Vishnu looks up. Two festival images stay near him: Devadhidevan, seated with his consorts, and Chitrakootathullan at his feet.", "பள்ளிகொண்ட பெருமாளின் பார்வை மேல் நோக்கி இருக்கிறது. உற்சவர் இருவர்: தேவியருடன் அமர்ந்த தேவாதிதேவன், திருவடி அருகே சித்திரகூடத்துள்ளான்."], "r": ["dm"]},
+{"t": ["Patanjali at his feet", "திருவடி எதிரே பதஞ்சலி"], "x": ["Opposite the Lord’s feet are a shrine of Patanjali and one of the footprints. Look also for Garuda carrying Gajendra Varadar, and for Narasimha, Venugopala and Andal.", "பெருமாள் திருவடிக்கு எதிரே பதஞ்சலிக்கும் பாதங்களுக்கும் சன்னதிகள். கஜேந்திர வரதரைச் சுமக்கும் கருடன், நரசிம்மர், வேணுகோபாலர், ஆண்டாள் சன்னதிகளும் உண்டு."], "r": ["dm"]},
+{"t": ["Its own flagpole", "தனிக் கொடிமரம்"], "x": ["Shiva’s temple outside, and inside it a Vishnu shrine with a flagpole of its own.", "வெளியே சிவன் கோயில்; அதன் உள்ளே தனிக் கொடிமரத்துடன் பெருமாள் சன்னதி."], "r": ["dm"]}
+],
+"verse":{"ta": "அங்கணெடு மதிள்புடைசூ ழயோத்தி யென்னும்\nஅணிநகரத் துலகனைத்தும் விளக்கும் சோதி\nவெங்கதிரோன் குலத்துக்கோர் விளக்காய்த் தோன்றி\nவிண்முழுது முயக்கொண்ட வீரன் றன்னை,\nசெங்கணெடுங் கருமுகிலை யிராமன் றன்னைத்\nதில்லைநகர்த் திருச்சித்ர கூடந் தன்னுள்\nஎங்கள்தனி முதல்வனையெம் பெருமான் றன்னை\nஎன்றுகொலோ கண்குளிரக் காணு நாளே", "en": "Light of the whole world, born in the fair, high-walled city of Ayodhya as the lamp of the Sun’s line, the hero who saved all heaven: Rama, dark as a cloud, our one first Lord. When will the day come that I see him in Thiruchitrakoodam of Thillai, until my eyes are cool?", "by": ["Kulasekara Alwar, Perumal Thirumozhi 10.1. Translated for this guide.", "குலசேகர ஆழ்வார், பெருமாள் திருமொழி 10.1."], "r": ["kula"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The judge of the dance", "நடனத்துக்கு நடுவர்"], "x": ["Shiva and Parvati each claimed to dance better, and Brahma could not decide. They asked Vishnu, who had a hall built here for the contest. At the end Shiva raised one leg high above his head, and Parvati could not follow. Vishnu named him the winner. Shiva stayed on here as Nataraja, and asked Vishnu to stay too.", "யார் நன்றாக ஆடுவது என்று சிவனுக்கும் பார்வதிக்கும் போட்டி; பிரம்மாவால் தீர்ப்புச் சொல்ல முடியவில்லை. திருமாலைக் கேட்டனர்; அவர் இங்கே ஒரு சபை அமைத்துப் போட்டியை நடத்தினார். இறுதியில் சிவன் ஒரு காலைத் தலைக்கு மேல் தூக்கினார்; பார்வதியால் அப்படி ஆட முடியவில்லை. சிவனே வென்றார் என்றார் திருமால். சிவன் இங்கேயே நடராஜராகத் தங்கி, திருமாலையும் தங்கச் சொன்னார்."], "r": ["dm", "wp"], "go": ["chidambaram", "thillai-kali"]},
+{"g": "history", "k": "diff", "t": ["Taken out, and brought back", "அகற்றியதும், திரும்ப வைத்ததும்"], "x": ["The image is believed to have been uprooted under Kulothunga Chola II in the 12th century, and Ramanuja is said to have fled to Tirupati with the festival image. King Krishnappa Nayak (1564–72) set Govindaraja up here again, against much resistance.", "12-ஆம் நூற்றாண்டில் இரண்டாம் குலோத்துங்கன் காலத்தில் மூலவர் அகற்றப்பட்டதாக நம்பப்படுகிறது. உற்சவருடன் இராமானுஜர் திருப்பதிக்குச் சென்றார் என்பர். பலத்த எதிர்ப்புக்கு இடையே கிருஷ்ணப்ப நாயக்கர் (1564–72) கோவிந்தராஜரை மீண்டும் இங்கே நிறுவினார்."], "r": ["wp"], "go": []},
+{"g": "history", "k": "rec", "t": ["The festival that is not held", "நடைபெறாத பிரம்மோற்சவம்"], "x": ["In 1849 there was a dispute over rights in this shrine; the district court upheld the Vaishnavas. In May 2024 the Madras High Court heard a case about holding a brahmotsavam. One side said there had been none for 400 years, the other none since 1849. We found no report of a final order.", "இச்சன்னதியின் உரிமை குறித்து 1849-இல் வழக்கு; மாவட்ட நீதிமன்றம் வைணவர்களின் நிலையை ஏற்றது. பிரம்மோற்சவம் நடத்துவது குறித்த வழக்கைச் சென்னை உயர் நீதிமன்றம் 2024 மே மாதம் விசாரித்தது. 400 ஆண்டுகளாக நடக்கவில்லை என்றது ஒரு தரப்பு; 1849 முதல் நடக்கவில்லை என்றது மறு தரப்பு. இறுதி உத்தரவு பற்றிய செய்தி கிடைக்கவில்லை."], "r": ["wp", "dt"], "go": []}
+],
+"links":[
+{"id": "town", "n": ["In town", "ஊருக்குள்"], "p": [["chidambaram", "The same temple. Nataraja is a few steps away.", "அதே கோயில். சில அடிகளில் நடராஜர்.", "0"], ["thillai-kali", "Where Kali went after the contest that Vishnu judged.", "பெருமாள் நடுவராக இருந்த போட்டிக்குப் பின் காளி சென்ற இடம்.", "1.0"], ["ilamaiyakkinar", "The linga of Vyaghrapada, the tiger-footed sage.", "புலிக்கால் முனிவர் வியாக்கிரபாதர் வழிபட்ட லிங்கம்.", "1.3"], ["anantheeswaran", "The linga of Patanjali, who has a shrine at Vishnu’s feet here.", "இங்கே பெருமாள் திருவடி எதிரே சன்னதி கொண்ட பதஞ்சலி வழிபட்ட லிங்கம்.", "1.6"]], "r": ["osm", "dm"]},
+{"id": "divya", "n": ["Divya Desams", "திவ்ய தேசங்கள்"], "c": "divya"},
+{"id": "vishnu", "n": ["Vishnu nearby", "அருகில் பெருமாள்"], "p": [["srimushnam", "Vishnu as the boar who lifted the earth.", "பூமியைத் தூக்கிய வராகப் பெருமாள்.", "37"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["Half a day in town", "ஊருக்குள் அரை நாள்"], "km": 5, "mode": "walking", "x": ["The big temple and the three around it. Walk it, or take an auto.", "பெரிய கோயிலும் சுற்றியுள்ள மூன்றும். நடக்கலாம், ஆட்டோவிலும் போகலாம்."], "r": ["osm"], "s": [["govindaraja", 0], ["ilamaiyakkinar", 1.3], ["anantheeswaran", 0.8], ["thillai-kali", 2], ["govindaraja", 1]]}
+],
+"reach":{"rail": {"x": ["Chidambaram (CDM) is on the main line from Chennai Egmore to Tiruchirappalli. From the station it is 1.7 km on foot to the east gopuram, and the shrine is inside.", "சென்னை எழும்பூர் – திருச்சி முதன்மை ரயில் பாதையில் சிதம்பரம் (CDM). நிலையத்திலிருந்து கிழக்குக் கோபுரம் 1.7 கி.மீ.; அதன் உள்ளே சன்னதி."], "r": ["osm"], "line": "main"}, "bus": {"x": ["The bus stand is 0.9 km on foot from the east gopuram of the big temple.", "பேருந்து நிலையத்திலிருந்து பெரிய கோயிலின் கிழக்குக் கோபுரம் 0.9 கி.மீ."], "r": ["osm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm", "road"], "d": [["Kumbakonam", "கும்பகோணம்", 68, "Kumbakonam, Tamil Nadu"], ["Puducherry", "புதுச்சேரி", 70, "Puducherry"], ["Thanjavur", "தஞ்சாவூர்", 110, "Thanjavur, Tamil Nadu"], ["Tiruvannamalai", "திருவண்ணாமலை", 150, "Tiruvannamalai, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 155, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 220, "Chennai, Tamil Nadu"], ["Madurai", "மதுரை", 285, "Madurai, Tamil Nadu"]]}, "air": {"x": ["Puducherry airport is the nearest, about 70 km by road; check which flights are running. Tiruchirappalli is about 165 km, Chennai about 215 km.", "அருகில் புதுச்சேரி விமான நிலையம், சாலை வழி சுமார் 70 கி.மீ.; விமானங்கள் உள்ளனவா என்று பாருங்கள். திருச்சி சுமார் 165 கி.மீ., சென்னை சுமார் 215 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["Nataraja and Govindaraja, a video", "நடராஜர், கோவிந்தராஜர் கோயில், காணொளி"], "u": "https://www.youtube.com/watch?v=tebK9ANWD9g"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/சிதம்பரம்_திருச்சித்ரகூடம்_கோவிந்தராஜன்_கோயில்"}
+],
+"refs":{
+"wp": ["Govindaraja Perumal Temple, Wikipedia", "https://en.wikipedia.org/wiki/Govindaraja_Perumal_Temple", "ency"],
+"dm": ["Govindaraja Perumal Temple, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=443", "press"],
+"kula": ["Kulasekara Alwar, Perumal Thirumozhi, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0005_02.html", "book"],
+"manga": ["Thirumangai Alwar, Periya Thirumozhi, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0006_01.html", "book"],
+"rules": ["Chidambaram Nataraja Temple guide, HinduTone", "https://hindutone.com/temples/chidambaram-nataraja-temple-guide/", "blog"],
+"dt": ["Madras High Court on the brahmotsavam, DT Next, 10 May 2024", "https://www.dtnext.in/news/tamilnadu/what-is-the-problem-in-conducting-brahmotsavam-to-thillai-govindaraja-perumal-mhc-asks-litigant-784119", "news"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=17/11.3993/79.6936", "map"],
+"road": ["Chidambaram distances, jayankondam.in", "https://jayankondam.in/chidambaram/distance", "list"]
+}
+}

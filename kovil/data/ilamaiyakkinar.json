@@ -1,0 +1,57 @@
+{
+"id":"ilamaiyakkinar",
+"checked":"2026-12-25",
+"plan":"chidambaram",
+"gate":[11.39843, 79.68858],
+"lead":["A quiet temple with a big tank. In it, says the story, an old potter and his wife dipped together and came up young.", "பெரிய குளத்துடன் ஓர் அமைதியான கோயில். வயதான குயவரும் மனைவியும் இந்தக் குளத்தில் சேர்ந்து மூழ்கி இளமையுடன் எழுந்தனர் என்பது கதை."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Tiruppuleeswarar, also called Ilamaiyakkinar, “he who gave youth”", "திருப்புலீஸ்வரர்; இளமை தந்ததால் இளமையாக்கினார்"], "r": ["dm"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Tirupurasundari", "திரிபுரசுந்தரி"], "r": ["dm"]},
+{"k": ["Tree and tank", "தலமரம், தீர்த்தம்"], "v": ["Thillai. Ilamai Theertham, also Vyaghrapada’s tank.", "தில்லை மரம். இளமை தீர்த்தம் (வியாக்கிரபாத தீர்த்தம்)."], "r": ["dm"]},
+{"k": ["Worshipped by", "வழிபட்டவர்"], "v": ["Vyaghrapada, the sage with a tiger’s feet", "புலிக்கால் முனிவர் வியாக்கிரபாதர்"], "r": ["dm"]},
+{"k": ["Address", "முகவரி"], "v": ["11 Ilamaiyakkinar Koil Street, off West Car Street", "இளமையாக்கினார் கோயில் தெரு 11, மேலவீதி அருகே"], "r": ["dm"]}
+],
+"tips":[
+{"t": ["For couples", "தம்பதியருக்கு"], "x": ["Couples come here to pray for a life in harmony, and light a ghee lamp.", "ஒற்றுமையான வாழ்வு வேண்டித் தம்பதியர் இங்கே நெய் விளக்கேற்றி வழிபடுவர்."], "r": ["dm"]},
+{"t": ["Three figures to find", "தேடிக் காண வேண்டிய மூவர்"], "x": ["Vyaghrapada, praying beside Nandi. In the court, the potter Tiruneelakantar with his wife, and Kanampullar of the grass lamp.", "நந்தி அருகே வணங்கி நிற்கும் வியாக்கிரபாதர். பிராகாரத்தில் மனைவியுடன் திருநீலகண்டர், புல் விளக்கேற்றிய கணம்புல்லர்."], "r": ["dm"]},
+{"t": ["Every month", "மாதந்தோறும்"], "x": ["The potter saint is anointed on the Visakam star, Kanampullar on Kiruthigai.", "விசாகத்தில் திருநீலகண்டருக்கும், கிருத்திகையில் கணம்புல்லருக்கும் சிறப்புத் திருமஞ்சனம்."], "r": ["dm"]}
+],
+"festlead":["Come on Thai Visakam if you can. The potter’s story is acted out: the yogi, the bowl, and the oath at the tank.", "முடிந்தால் தை விசாகத்தில் வாருங்கள். யோகி, திருவோடு, குளத்தில் சத்தியம் என்று திருநீலகண்டர் கதை நடத்திக் காட்டப்படும்."],
+"festr":["dm"],
+"year":[
+{"k": ["Thai Poosam (January–February)", "தைப்பூசம் (ஜனவரி–பிப்ரவரி)"], "v": ["Vyaghrapada’s day: his image goes to the tank", "வியாக்கிரபாதர் நாள்: அவர் குளத்துக்கு எழுந்தருள்வார்"], "r": ["dm"]},
+{"k": ["Also kept", "மேலும்"], "v": ["Maha Shivaratri, Navaratri, the bath of rice in Aippasi, Karthigai Deepam", "மகா சிவராத்திரி, நவராத்திரி, ஐப்பசி அன்னாபிஷேகம், திருக்கார்த்திகை"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. The temple and saint pages were opened and read on 24 December 2026. The one on road distances was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். கோயில், அடியார் பற்றிய பக்கங்களை 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம். சாலைத் தூரம் குறித்ததை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்."],
+"special":[
+{"t": ["The tank of the story", "கதை நிகழ்ந்த குளம்"], "x": ["On the map the tank is four times the size of the temple, with a small building in the middle of the water.", "வரைபடத்தில் கோயிலை விட நான்கு மடங்கு பெரியது இந்தக் குளம்; நீரின் நடுவே ஒரு சிறு கட்டடம்."], "r": ["osm"]},
+{"t": ["The sage with tiger’s feet", "புலிக்கால் முனிவர்"], "x": ["Vyaghrapada made the linga beside this tank and worshipped it, before Shiva danced for him in Thillai.", "வியாக்கிரபாதர் இந்தக் குளக்கரையில் லிங்கம் அமைத்து வழிபட்டார்; பிறகே தில்லையில் அவருக்காகச் சிவன் ஆடினார்."], "r": ["dm"]},
+{"t": ["The saint of the grass lamp", "புல் விளக்கின் அடியார்"], "x": ["Kanampullar sold all he had to keep lamps burning for Shiva. When nothing was left he burned bundles of kanampul grass. He has a shrine here.", "சிவனுக்கு விளக்கெரிக்கத் தம்மிடம் இருந்த எல்லாவற்றையும் விற்றவர் கணம்புல்லர். ஒன்றும் இல்லாதபோது கணம்புல்லை எரித்தார். அவருக்கு இங்கே சன்னதி உண்டு."], "r": ["dm"]}
+],
+"verse":{"ta": "மூண்ட அப் புலவி தீர்க்க அன்பனார் முன்பு சென்று\nபூண்டயங்கு இளமென் சாயல் பொன் கொடி அனையார் தம்மை\nவேண்டுவ இரந்து கூறி மெய்யுற அணையும் போதில்\nதீண்டுவீர் ஆயின் எம்மைத் திரு நீல கண்டம் என்றார்", "en": "To end the quarrel that had flared, he went to her, soft and slender as a golden vine, and pleaded. As he drew near to hold her, she said: “If you touch us, in the name of the Blue Throat!”", "by": ["Sekkizhar, Periya Puranam, on Tiruneelakantar. She said “us”, so he vowed never to touch any woman. Translated for this guide.", "சேக்கிழார், பெரிய புராணம், திருநீலகண்ட நாயனார். ‘எம்மை’ என்றதால், எந்தப் பெண்ணையும் தீண்டுவதில்லை என்று அவர் உறுதி பூண்டார்."], "r": ["pp"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The potter, his wife and the bamboo stick", "குயவரும் மனைவியும் மூங்கில் கழியும்"], "x": ["Tiruneelakantar made clay bowls for Shiva’s devotees. He went to another woman; his wife swore by the Blue Throat that he should not touch her. They lived on in one house, untouching, and grew old. Shiva came as a yogi, left a bowl in his care and made it vanish. “Hold your wife’s hand, dip in the tank and swear you did not steal it.” They held the two ends of a bamboo stick, dipped, and came up young.", "சிவனடியாருக்குத் திருவோடு செய்தளித்தவர் திருநீலகண்டர். அவர் பரத்தை வீடு சென்றதால், ‘தீண்டக்கூடாது’ என்று திருநீலகண்டத்தின் மேல் ஆணையிட்டார் மனைவி. ஒரே வீட்டில், தீண்டாமல் வாழ்ந்து முதுமை அடைந்தனர். யோகியாக வந்த சிவன் ஓர் ஓட்டை அவரிடம் கொடுத்துவைத்து, அதை மறையச் செய்தார். ‘மனைவியின் கைபற்றிக் குளத்தில் மூழ்கிச் சத்தியம் செய்’ என்றார். மூங்கில் கழியின் இரு முனைகளைப் பிடித்து மூழ்கிய இருவரும் இளமையுடன் எழுந்தனர்."], "r": ["sh", "dm"], "go": ["chidambaram"], "m": [{"k": "watch", "t": ["The story in Tamil", "தமிழில் இக்கதை"], "u": "https://www.youtube.com/watch?v=57GG71nBqIA"}]},
+{"g": "legend", "k": "trad", "t": ["Flowers no bee had touched", "வண்டு தீண்டாத மலர்கள்"], "x": ["The sage gathered flowers for Shiva before even a bee had touched them, and thorns and stones cut his feet. Shiva gave him the feet of a tiger, so that he could climb the roughest tree. Vyaghrapada means “tiger-footed”.", "வண்டு கூடத் தீண்டாத மலர்களைச் சிவனுக்காகப் பறித்தார் முனிவர்; முள்ளும் கல்லும் காலைக் கிழித்தன. எந்த மரத்திலும் ஏறப் புலியின் கால்களைத் தந்தார் சிவன். வியாக்கிரபாதர் என்றால் ‘புலிக்கால் உடையவர்’."], "r": ["vyag"], "go": ["chidambaram", "anantheeswaran"]}
+],
+"links":[
+{"id": "town", "n": ["In town", "ஊருக்குள்"], "p": [["anantheeswaran", "Patanjali’s linga. He and Vyaghrapada saw the dance together.", "பதஞ்சலி வழிபட்ட லிங்கம். அவரும் வியாக்கிரபாதரும் சேர்ந்தே நடனம் கண்டனர்.", "0.8"], ["chidambaram", "Where Shiva danced for the two sages.", "இரு முனிவர்களுக்காகச் சிவன் ஆடிய இடம்.", "1.3"], ["govindaraja", "Vishnu, inside the big temple.", "பெரிய கோயிலுக்குள் பெருமாள்.", "1.3"], ["thillai-kali", "Kali at the edge of the town.", "ஊர் எல்லையில் காளி.", ""]], "r": ["osm", "dm"]},
+{"id": "stories", "n": ["Story trail", "கதைத் தடம்"], "c": "stories"}
+],
+"trips":[
+{"n": ["Half a day in town", "ஊருக்குள் அரை நாள்"], "km": 5, "mode": "walking", "x": ["The big temple and the three around it. Walk it, or take an auto.", "பெரிய கோயிலும் சுற்றியுள்ள மூன்றும். நடக்கலாம், ஆட்டோவிலும் போகலாம்."], "r": ["osm"], "s": [["ilamaiyakkinar", 0], ["anantheeswaran", 0.8], ["thillai-kali", 2], ["chidambaram", 1], ["ilamaiyakkinar", 1.3]]}
+],
+"reach":{"rail": {"x": ["Chidambaram (CDM) is on the main line from Chennai Egmore to Tiruchirappalli. From the station it is 1.7 km on foot to the big temple, and about 1 km more, past its west gate.", "சென்னை எழும்பூர் – திருச்சி முதன்மை ரயில் பாதையில் சிதம்பரம் (CDM). நிலையத்திலிருந்து பெரிய கோயில் 1.7 கி.மீ.; மேற்கு வாயில் வழியே இன்னும் சுமார் 1 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["The bus stand is 0.9 km on foot from the east gopuram of the big temple.", "பேருந்து நிலையத்திலிருந்து பெரிய கோயிலின் கிழக்குக் கோபுரம் 0.9 கி.மீ."], "r": ["osm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm", "road"], "d": [["Kumbakonam", "கும்பகோணம்", 68, "Kumbakonam, Tamil Nadu"], ["Puducherry", "புதுச்சேரி", 70, "Puducherry"], ["Thanjavur", "தஞ்சாவூர்", 110, "Thanjavur, Tamil Nadu"], ["Tiruvannamalai", "திருவண்ணாமலை", 150, "Tiruvannamalai, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 155, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 220, "Chennai, Tamil Nadu"], ["Madurai", "மதுரை", 285, "Madurai, Tamil Nadu"]]}, "air": {"x": ["Puducherry airport is the nearest, about 70 km by road; check which flights are running. Tiruchirappalli is about 165 km, Chennai about 215 km.", "அருகில் புதுச்சேரி விமான நிலையம், சாலை வழி சுமார் 70 கி.மீ.; விமானங்கள் உள்ளனவா என்று பாருங்கள். திருச்சி சுமார் 165 கி.மீ., சென்னை சுமார் 215 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["Tiruneelakantar and this temple, a video in Tamil", "திருநீலகண்டரும் இக்கோயிலும், தமிழ்க் காணொளி"], "u": "https://www.youtube.com/watch?v=57GG71nBqIA"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/சிதம்பரம்_இளமையாக்கினார்_கோயில்"}
+],
+"refs":{
+"dm": ["Ilamaiyakkinar Temple, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=1138", "press"],
+"sh": ["Tiruneelakanta Nayanar, shaivam.org", "https://shaivam.org/devotees/the-history-of-thiruneelakanta-nayanar", "inst"],
+"vyag": ["Vyaghrapada, Wikipedia", "https://en.wikipedia.org/wiki/Vyaghrapada", "ency"],
+"pp": ["Sekkizhar, Periya Puranam, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0209.html", "book"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=17/11.3993/79.6936", "map"],
+"road": ["Chidambaram distances, jayankondam.in", "https://jayankondam.in/chidambaram/distance", "list"]
+}
+}
