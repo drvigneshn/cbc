@@ -1,0 +1,74 @@
+{
+"id":"thingalur",
+"checked":"2026-12-25",
+"view":{"src": "photos/g-tg-court.webp", "w": 706, "h": 556, "alt": ["A small pale blue shrine with a brightly painted tower in a sunny court, with the temple office and trees behind it", "வெயில் படர்ந்த முற்றத்தில் வண்ணக் கோபுரம் கொண்ட வெளிர் நீலச் சிறு சன்னதி; பின்னால் கோயில் அலுவலகமும் மரங்களும்"], "cap": ["Inside the wall.", "மதிலுக்குள்."], "by": "Ssriram mt", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kailasanathar_Temple_Panorama,_Thingalur_(2).jpg", "crop": 1},
+"gate":[10.88667, 79.12555],
+"lead":["The Moon’s own village: thingal is Tamil for moon. Appoothi lived here, who gave both his sons the name of a saint he had never seen. And parents bring their babies here for the first mouthful of rice.", "திங்கள் என்றால் நிலவு; இது சந்திரனின் ஊர். நேரில் கண்டிராத திருநாவுக்கரசரின் பெயரைத் தம் இரு மகன்களுக்கும் வைத்த அப்பூதி அடிகள் வாழ்ந்ததும் இங்கே. குழந்தைகளுக்கு முதல் சோறு ஊட்டப் பெற்றோர் வருவதும் இங்கேதான்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Kailasanathar", "கைலாசநாதர்"], "r": ["dm"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Periyanayaki", "பெரியநாயகி"], "r": ["dm"]},
+{"k": ["Planet", "கிரகம்"], "v": ["The Moon (Chandran). He faces south-east.", "சந்திரன்; தென்கிழக்கு நோக்கி இருக்கிறார்"], "r": ["wt"]},
+{"k": ["Tree", "தல மரம்"], "v": ["Bilva", "வில்வம்"], "r": ["dm"]},
+{"k": ["Tank", "தீர்த்தம்"], "v": ["Chandra Pushkarani", "சந்திர புஷ்கரணி"], "r": ["dm"]},
+{"k": ["Thevaram", "தேவாரம்"], "v": ["The hymns name the village, but none is to this temple itself", "வைப்புத்தலம்: பாடல்களில் ஊர்ப் பெயர் உண்டு, தனிப் பதிகம் இல்லை"], "r": ["wt", "wp"]},
+{"k": ["Builders", "கட்டியவர்கள்"], "v": ["The Cholas. What stands today is Nayak work of the 16th century.", "சோழர். இன்றுள்ள கட்டடம் 16-ஆம் நூற்றாண்டு நாயக்கர் பணி."], "r": ["wp"]}
+],
+"tips":[
+{"t": ["The first rice", "முதல் சோறு"], "x": ["The favoured stars for annaprasanam are Asvini, Mrigasirisha, Uthiram, Swathi, Thiruvonam, Sathayam and Revathi. The baby is shown the moon and a cow, and is fed from a silver bowl.", "அன்னப்பிராசனத்துக்கு உகந்த நட்சத்திரங்கள்: அசுவினி, மிருகசீரிடம், உத்திரம், சுவாதி, திருவோணம், சதயம், ரேவதி. குழந்தைக்குச் சந்திரனையும் பசுவையும் காட்டி, வெள்ளிக் கிண்ணத்தில் ஊட்டுவர்."], "r": ["dm"]},
+{"t": ["No honey before the first birthday", "ஒரு வயதுக்கு முன் தேன் வேண்டாம்"], "x": ["By old custom the rice is mixed with milk, ghee and honey. Leave the honey out until the child is one: it can carry bacteria that cause infant botulism, a very serious illness.", "பால், நெய், தேன் கலந்த சாதம் ஊட்டுவது பழைய வழக்கம். ஒரு வயது நிறையும்வரை தேனை மட்டும் தவிர்த்துவிடுங்கள்: அதிலிருக்கக்கூடிய பாக்டீரியாவால் கைக்குழந்தைகளுக்கு ‘போட்டுலிசம்’ என்ற மிகக் கடுமையான நோய் வரலாம்."], "r": ["dm", "nhs"]}
+],
+"walk":{"nav": ["The round", "வலம்"], "t": ["Round the court", "முற்றத்தில் ஒரு வலம்"], "x": ["The way in is from the south. Shiva’s shrine faces east.", "உள்ளே வரும் வழி தெற்கே; சிவன் சன்னதி கிழக்கு நோக்கியது."], "r": ["wp"], "s": [{"n": ["Kailasanathar", "கைலாசநாதர்"], "x": ["Shiva first. The Moon himself, they say, came here to pray to him.", "முதலில் சிவன். சந்திரனே வந்து வழிபட்டது இவரைத்தான் என்பர்."], "r": ["wp"]}, {"n": ["The Moon", "சந்திரன்"], "x": ["In the first court, cut from black granite and dressed in white.", "முதல் பிராகாரத்தில்; கருங்கல் திருமேனி, வெள்ளை ஆடை."], "r": ["wp"]}, {"n": ["Appoothi’s family", "அப்பூதி அடிகள் குடும்பம்"], "x": ["Appoothi, his wife Arulmozhi and their two boys stand here as statues. In no other temple will you see those boys.", "அப்பூதி அடிகள், மனைவி அருள்மொழி, இரு மகன்கள்: எல்லோரும் சிலை வடிவில். அந்தச் சிறுவர்களை வேறெந்தக் கோயிலிலும் காண முடியாது."], "r": ["dm"]}, {"img": {"src": "photos/g-tg-shrine.webp", "w": 922, "h": 640, "alt": ["A small shrine painted in green, blue and red beside a blue stone wall, in the shade of a tree", "மர நிழலில் நீலக் கல் சுவரை ஒட்டிப் பச்சை, நீலம், சிவப்பு வண்ணத்தில் ஒரு சிறு சன்னதி"], "cap": ["A small shrine in the court.", "முற்றத்தில் ஒரு சிறு சன்னதி."], "by": "Ssriram mt", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kailasanathar_Temple,_Thingalur_(4).jpg", "crop": 1}, "n": ["The small shrines", "சிறு சன்னதிகள்"], "x": ["Murugan, Gajalakshmi and Bhairava.", "முருகன், கஜலட்சுமி, பைரவர்."], "r": ["wp"]}]},
+"festlead":["The festivals here are Shiva’s. One star in Thai, Sathayam, is Appoothi’s own day.", "விழாக்கள் சிவனுக்கு உரியவை. தை மாதச் சதய நட்சத்திரம் அப்பூதி அடிகளின் நாள்."],
+"festr":["dm", "ap"],
+"year":[
+{"k": ["January – February", "தை"], "v": ["Sathayam, the day of Appoothi Adigal", "சதயம்: அப்பூதி அடிகள் குருபூசை"], "r": ["ap"]},
+{"k": ["February – March", "மாசி"], "v": ["Maha Shivaratri", "மகா சிவராத்திரி"], "r": ["dm"]},
+{"k": ["March – April", "பங்குனி"], "v": ["Panguni Uthiram", "பங்குனி உத்திரம்"], "r": ["dm"]},
+{"k": ["November – December", "கார்த்திகை"], "v": ["Karthigai, the feast of lamps", "திருக்கார்த்திகை"], "r": ["dm"]},
+{"k": ["December – January", "மார்கழி"], "v": ["Thiruvathirai", "திருவாதிரை"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 25 December 2026, except the one of the NHS, the health service of the United Kingdom: it was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். பிரிட்டன் சுகாதாரத் துறையான NHS-இன் பக்கத்தை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்; மற்ற ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 25 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["Moonlight on the linga", "லிங்கத்தின் மேல் நிலவொளி"], "x": ["The temple is so built that in two months of the year, Purattasi and Panguni, moonlight falls on the linga.", "புரட்டாசி, பங்குனி ஆகிய இரு மாதங்களில் சந்திர ஒளி லிங்கத்தின் மேல் விழுமாறு அமைந்த கோயில் இது."], "r": ["wt", "wp"]},
+{"t": ["White cloth, paddy, curd rice", "வெள்ளை ஆடை, நெல், தயிர் சாதம்"], "x": ["These are the things of the Moon. His flower is white oleander and his day is Monday.", "சந்திரனுக்கு உரியவை இவை. மலர் வெள்ளை அரளி, நாள் திங்கட்கிழமை."], "r": ["wt", "ch"]},
+{"t": ["The poem that begins with the Moon", "நிலவில் தொடங்கும் காப்பியம்"], "x": ["“Praise the Moon, praise the Moon!” are the first words of the Silappathikaram, even before the Sun. In Poompuhar, where its story begins, the Moon had a temple.", "‘திங்களைப் போற்றுதும் திங்களைப் போற்றுதும்’: சூரியனுக்கும் முன்பே நிலவை வாழ்த்தித் தொடங்குகிறது சிலப்பதிகாரம். அக்கதை தொடங்கும் பூம்புகாரில் சந்திரனுக்கு நிலாக்கோட்டம் என்ற கோயிலும் இருந்தது."], "r": ["sil"]}
+],
+"verse":{"ta": "ஒன்றுகொ லாமவர் சிந்தை யுயர்வரை\nஒன்றுகொ லாமுய ரும்மதி சூடுவர்\nஒன்றுகொ லாமிடு வெண்டலை கையது\nஒன்றுகொ லாமவர் ஊர்வது தானே.", "en": "One is the high mountain he loves. One is the moon he wears, on its way up. One is the white skull in his hand, for alms. One is the beast he rides.", "by": ["Appar, Thevaram 4.18.1. The hymn counts from one to ten. Tradition says he sang it for Appoothi’s son. Translated for this guide.", "அப்பர், தேவாரம் 4.18.1. ஒன்று முதல் பத்து வரை எண்ணும் பதிகம்; அப்பூதி அடிகளின் மகனுக்காகப் பாடியது என்பது மரபு."], "r": ["pm"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The stranger at the water stall", "தண்ணீர்ப் பந்தலில் ஒரு புதியவர்"], "x": ["Appoothi had only heard of the saint Appar. He gave his name to both his sons, to a school, a rest house, and a stall that gave travellers water. One day a stranger asked why he did not use his own name. Appoothi told him who Appar was, and why a servant of God is to be loved even more than God. “I am he,” said the stranger.", "திருநாவுக்கரசரைக் கேள்விப்பட்டு மட்டுமே இருந்தார் அப்பூதி அடிகள். அவர் பெயரையே இரு மகன்களுக்கும், கல்விக்கூடம், அன்ன சத்திரம், தண்ணீர்ப் பந்தல் எல்லாவற்றுக்கும் வைத்தார். ஒருநாள் வந்த புதியவர் கேட்டார்: ‘ஏன் உங்கள் பெயரை வைக்கவில்லை?’ நாவுக்கரசர் யார், இறைவனை விடவும் அடியாரிடம் அன்பு செய்வது ஏன் சிறந்தது என்று விளக்கினார் அப்பூதி. ‘நானே அவன்’ என்றார் வந்தவர்."], "r": ["ap", "dm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["The banana leaf", "வாழை இலை"], "x": ["Appar was asked to stay for a meal, and the son went to cut a banana leaf. A snake bit him, and he died. His parents hid it, so that their guest would eat. But Appar asked for the boy, and they had to tell him. He took the child to this temple, laid him before Shiva and sang ten verses. The boy sat up.", "உணவருந்த அழைத்தனர்; வாழை இலை பறிக்கச் சென்றான் மகன். பாம்பு கடித்து இறந்தான். விருந்தினர் உண்ணாமல் போய்விடக் கூடாதென்று பெற்றோர் அதை மறைத்தனர். ‘மகனையும் அழையுங்கள்’ என்றார் நாவுக்கரசர்; சொல்ல வேண்டியதாயிற்று. குழந்தையை இக்கோயிலுக்கு எடுத்து வந்து, சிவன் முன் கிடத்திப் பத்துப் பாடல்கள் பாடினார். எழுந்தான் சிறுவன்."], "r": ["wt", "ap"], "go": []},
+{"g": "legend", "k": "trad", "t": ["Why the moon grows thin", "நிலவு தேய்வது ஏன்?"], "x": ["The Moon married the daughters of Daksha, who are the stars, and loved only one of them. Their father cursed him to waste away. When the gods pleaded, he softened it: for half of every month the Moon is well. It was here, they say, that he prayed to Kailasanathar and got his light back.", "தட்சனின் மகள்களான நட்சத்திரங்களை மணந்த சந்திரன், ஒருத்தியிடம் மட்டுமே அன்பு காட்டினார். தேய்ந்து போகச் சபித்தார் தட்சன். தேவர்கள் வேண்டவே, மாதத்தில் பாதி நாள் வளர்வாய் என்று தணித்தார். கைலாசநாதரை வழிபட்டு அவர் ஒளியைத் திரும்பப் பெற்றது இங்கே என்பர்."], "r": ["ch", "wp"], "go": []},
+{"g": "legend", "k": "trad", "t": ["He rose with the nectar", "அமுதத்தோடு எழுந்தவர்"], "x": ["When the sea of milk was churned, poison came up first. Shiva drank it, yet the gods fainted from its power. Then the Moon rose with the nectar and woke them.", "பாற்கடலைக் கடைந்தபோது முதலில் வந்தது விஷம். அதைச் சிவன் உண்டார்; ஆனாலும் அதன் வேகத்தில் தேவர்கள் மயங்கினர். அப்போது அமிர்தத்துடன் எழுந்த சந்திரன் அவர்களின் மயக்கத்தைத் தெளிவித்தார்."], "r": ["wt"], "go": []}
+],
+"checks":[
+{"c": ["“The chief god of this temple is the Moon.”", "“இக்கோயிலின் மூலவர் சந்திரன்.”"], "v": ["It is Shiva", "சிவனே மூலவர்"], "k": "no", "x": ["Kailasanathar is in the sanctum. The Moon has his own shrine in the court round it.", "கருவறையில் இருப்பவர் கைலாசநாதர். சுற்றியுள்ள பிராகாரத்தில் சந்திரனுக்குத் தனிச் சன்னதி."], "r": ["wp"]}
+],
+"links":[
+{"id": "graha", "n": ["Nine planets", "நவக்கிரகங்கள்"], "c": "graha"},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["thanjavur", "The Big Temple.", "பெரிய கோயில்.", "15"], ["swamimalai", "Murugan, on a hill that people built.", "மனிதர் கட்டிய மலையில் முருகன்.", "24"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["From Thanjavur to Kumbakonam", "தஞ்சையிலிருந்து கும்பகோணம் வரை"], "km": 47, "mode": "driving", "x": ["One way, through the rice country of the Kaveri: the Moon, Murugan and the stone chariot.", "ஒரு வழி; காவிரியின் நெல் வயல்கள் வழியே சந்திரன், முருகன், கல் தேர்."], "r": ["osm"], "s": [["thanjavur", 0], ["thingalur", 15], ["swamimalai", 24], ["darasuram", 5], ["kumbeswarar", 3]]},
+{"n": ["Five planets in a day", "ஒரே நாளில் ஐந்து கிரகத் தலங்கள்"], "km": 128, "mode": "driving", "x": ["Moon, Jupiter, Rahu, Sun and Venus. In 2024 the state buses began a day tour from Kumbakonam to all nine; ask TNSTC which days it runs.", "சந்திரன், குரு, ராகு, சூரியன், சுக்கிரன். கும்பகோணத்திலிருந்து ஒன்பது தலங்களுக்கும் ஒரு நாள் சுற்றுலாப் பேருந்தை 2024-இல் தொடங்கியது அரசுப் போக்குவரத்துக் கழகம்; எந்த நாட்களில் என்று கேளுங்கள்."], "r": ["osm", "tour"], "s": [["kumbeswarar", 0], ["thingalur", 30], ["alangudi", 41], ["thirunageswaram", 19], ["suriyanar", 11], ["kanjanur", 6], ["kumbeswarar", 21]]}
+],
+"reach":{"rail": {"x": ["Thanjavur Junction (TJ), on the main line from Chennai Egmore, is about 17 km away by road.", "சென்னை எழும்பூர் முதன்மைப் பாதையிலுள்ள தஞ்சாவூர் சந்திப்பு (TJ) சாலை வழி சுமார் 17 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["The village is about 3 km from Thiruvaiyaru, on the road to Kumbakonam.", "திருவையாற்றிலிருந்து கும்பகோணம் செல்லும் சாலையில், சுமார் 3 கி.மீ."], "r": ["wt", "dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Thanjavur", "தஞ்சாவூர்", 15, "Thanjavur, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 31, "Kumbakonam, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 54, "Tiruchirappalli, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 66, "Mayiladuthurai, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 92, "Chidambaram, Tamil Nadu"], ["Chennai", "சென்னை", 290, "Chennai, Tamil Nadu"]]}, "air": {"x": ["Tiruchirappalli airport is about 53 km by road.", "திருச்சி விமான நிலையம் சாலை வழி சுமார் 53 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["A visit to the temple", "கோயில் தரிசனம்"], "u": "https://www.youtube.com/watch?v=7rGCdvFsQmU"},
+{"k": "watch", "t": ["The Moon’s temple, in Tamil", "சந்திரன் தலம்"], "u": "https://www.youtube.com/watch?v=CChoMfqetkY"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/திங்களூர்_கைலாசநாதர்_கோயில்"},
+{"k": "read", "t": ["Appoothi Adigal on Tamil Wikipedia", "அப்பூதி அடிகள், தமிழ் விக்கிப்பீடியா"], "u": "https://ta.wikipedia.org/wiki/அப்பூதியடிகள்_நாயனார்"}
+],
+"refs":{
+"dm": ["Kailasanathar Temple, Thingalur, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=897", "press"],
+"wt": ["Kailasanathar Temple, Thingalur, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/திங்களூர்_கைலாசநாதர்_கோயில்", "ency"],
+"wp": ["Kailasanathar Temple, Thingalur, Wikipedia", "https://en.wikipedia.org/wiki/Kailasanathar_Temple,_Thingalur", "ency"],
+"ap": ["Appoothi Adigal, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/அப்பூதியடிகள்_நாயனார்", "ency"],
+"nhs": ["Food and drinks to avoid, Best Start in Life, NHS (United Kingdom)", "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/food-and-drinks-to-avoid/", "gov"],
+"ch": ["Chandra, Wikipedia", "https://en.wikipedia.org/wiki/Chandra", "ency"],
+"sil": ["Ilango Adigal, Silappathikaram, book of Pukar, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0046.html", "book"],
+"pm": ["Appar, fourth Thirumurai, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0181.html", "book"],
+"tour": ["Navagraha temples package tour utilised by 22,000 devotees in one year, DT Next, 25 February 2025", "https://www.dtnext.in/news/tamilnadu/navagraha-temples-package-tour-utilised-by-22000-devotees-in-one-year-824217", "news"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/10.88667/79.12555", "map"]
+}
+}
