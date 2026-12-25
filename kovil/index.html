@@ -510,7 +510,8 @@ p.been{margin:var(--s2) 0 0}
 .sto{border-top:1px solid var(--line)}
 .sto summary{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-items:center;align-content:center;justify-content:space-between;min-height:58px;padding:10px 0;list-style:none;font-size:var(--t4);font-weight:700;line-height:calc(var(--lhh) + .18)}
 .sto summary::-webkit-details-marker{display:none}
-.sto summary>:first-child{flex:1 1 max(60%,9em)}
+/* --w: the longest word of the title in ems, as in .row. If it does not fit beside the mark, the mark goes under the title. */
+.sto summary>:first-child{flex:1 1 max(60%,9em,var(--w)*1em)}
 .kind{flex:none;font-size:var(--t1);font-weight:600;line-height:1.3;color:var(--mute)}
 .kind.rec{color:var(--link)}
 .sto .in{padding:0 0 var(--s4);display:flow-root}
@@ -553,7 +554,8 @@ td:nth-child(n+2){font-weight:700;white-space:nowrap}
 .bars{display:grid;grid-template-columns:minmax(0,max-content) minmax(max-content,1fr);gap:6px 12px;align-items:center;margin:10px 0}
 .bars a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .bars div{min-width:max-content;padding:5px 8px;border-radius:var(--rs);background:var(--wall);color:#fff;font-size:var(--t2);font-weight:700;line-height:1.2;white-space:nowrap}
-@container (max-width:14rem){.bars{grid-template-columns:minmax(0,1fr);gap:0}.bars div{margin-bottom:var(--s2)}}
+/* where the names would leave the bars no room, each bar goes under its name */
+@container (max-width:18.5rem){.bars{grid-template-columns:minmax(0,1fr);gap:0}.bars a{align-items:flex-end;padding-bottom:4px}}
 .trips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
 @media(max-width:1099px){.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:739.98px){.trips{display:flex;gap:var(--s3);margin:14px calc(var(--s4)*-1) 0;padding:0 var(--s4) 4px;scroll-snap-type:x mandatory;scroll-padding:var(--s4)}.trips>*{flex:0 0 min(310px,86%);scroll-snap-align:start}.trips>:only-child{flex-basis:100%}}
@@ -1005,7 +1007,7 @@ const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${
 const facts=A=>A.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('');
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
   <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
-const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span>${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
+const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span style="--w:${longest(x(s.t))}">${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
   <div class="in">${s.img?`<img src="${esc(s.img.src)}" width="${s.img.w}" height="${s.img.h}" alt="${X(s.img.alt)}" loading="lazy">`:''}<p>${cite(s.x,s.r)}</p>${s.img?`<p class="cap">${X(s.img.cap)} ${credit(s.img)}</p>`:''}${media(s.m)}
   ${s.go.length?`<div class="chips">${s.go.map(i=>`<a class="chip go" href="#${i}">${gop()}${X(T[i].m)}</a>`).join('')}</div>`:''}</div></details>`;
 const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos=s=>Array.isArray(s)?[s[2],s[3]]:T[s].ll;return`<div class="trip"><h3>${X(r.n)}</h3><p>${cite(r.x,r.r)}</p>

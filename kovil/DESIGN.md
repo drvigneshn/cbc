@@ -64,6 +64,8 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
 - A temple's name never breaks inside a word, and a long one steps down until it takes three lines. `fitted()` measures
   it, `.nm` sets the size: 24 px at the least on a phone of 360 px.
 - The card on the map holds to the same rule: there the name steps down first (15 px at the least), then the picture.
+- No word of a guide is cut at 320 px. The mark of a story goes under its title, and a distance bar under the name of its
+  town, where there is no room beside them.
 - Names drawn on maps and plans stay in px. They belong to the drawing. A name that must cover another temple's sign takes
   the side where it covers least of it.
 - A Tamil ending stays on the line of its number, as in 14-ஆவது: `tie()` sees to it. A long word that would be cut in the
@@ -172,4 +174,4 @@ Raise `CACHE` in `sw.js` afterwards.
 
 ## Checks
 `node tools/check.mjs` also reads the styles: a type size, a corner or a breakpoint that is not on the lists above is an
-error. `node tools/test.cjs` runs the rest in under a minute. Then look at the page yourself, in Tamil, on a phone.
+error. `node tools/test.cjs` runs the rest in about four minutes. Then look at the page yourself, in Tamil, on a phone.

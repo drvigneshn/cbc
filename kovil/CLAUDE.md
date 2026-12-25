@@ -40,8 +40,8 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
    (loading, double text, focus, names, first screen), `guide`, `phone`. Look at the page on a phone width in both languages.
 
 ### Writing a full guide
-Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 or 3 `tips`, 3 to 6 `special`, 4 to 6 `stories`, 1 to 3
-`trips`. Say a thing once: what stands in `special` is not told again in a story.
+Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2 to 6 `special`, 2 to 6 `stories`, 1 to 3
+`trips`. Only Chidambaram has more. Say a thing once: what stands in `special` is not told again in a story.
 - `plan`: `true` for its own drawing, or the name of another temple in the same town, whose town map is then shown
   (the four small temples of Chidambaram use `"plan": "chidambaram"`). Leave it out if the map data has no building there.
 - `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that

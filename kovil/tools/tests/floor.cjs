@@ -26,6 +26,8 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     R.sort((a, c) => a.y - c.y).forEach((a, i) => { for (let j = i + 1; j < R.length && R[j].y < a.b - 2; j++) { const c = R[j], f = a.e.closest('.pick'); if (!a.e.contains(c.e) && !c.e.contains(a.e) && !(f && f === c.e.closest('.pick')) && Math.min(a.z, c.z) - Math.max(a.x, c.x) > 2 && Math.min(a.b, c.b) - c.y > 2) over.push(a.s + ' × ' + c.s); } });
     return [over, cut];
   };
+  // the words of a text that a line break cuts in two
+  const broken = () => { window.broken = t => [...t.data.matchAll(/[^\s\u2060–-]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); };
   const PLACE = { '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }, PAGES = [...Object.keys(PLACE), '#thanjavur', '#kudumiyanmalai', '#chidambaram', '#chidambaram-at', '#chidambaram-tales'], ready = u => PLACE[u] || '#page h1';
 
   if (part === 'shift') await Promise.all([[390, 844, 'en'], [390, 844, 'ta'], [820, 1180, 'en'], [1440, 900, 'en']].map(async ([w, h, l]) => { for (const u of PAGES) {
@@ -66,14 +68,24 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 
   // a temple's name never breaks inside a word, in either language, on a narrow phone, a phone, and where two and four columns are narrowest
   if (part === 'names') await Promise.all([320, 390, 744, 1024, 1100].flatMap(w => ['en', 'ta'].map(async (l, L) => {
-    const p = await mk({ w, l }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => document.fonts.ready); const bad = [];
+    const p = await mk({ w, l, init: broken }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => document.fonts.ready); const bad = [];
     for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, t.n[L]);
-      const k = await p.$eval('#page h1', e => { const t = e.firstChild; return [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); }); if (k.length) bad.push(k[0]); }
+      const k = await p.$eval('#page h1', e => broken(e.firstChild)); if (k.length) bad.push(k[0]); }
     // the names in lists, in trips and along the railway
     for (const u of ['list', 'today', 'suriyanar', 'chidambaram']) { await p.evaluate(h => { location.hash = h; }, u); await p.waitForSelector(u === 'list' ? '#rows .row' : u === 'today' ? '#near .row' : u === 'chidambaram' ? '#town svg' : '#page .con .row'); if (u === 'list') await p.selectOption('#from', 'Chennai'); await p.waitForTimeout(120);
-      bad.push(...await p.evaluate(() => [...document.querySelectorAll('.row .n,.rail a,.rail b,.rail .me')].filter(e => e.getClientRects().length).flatMap(e => [...e.childNodes].filter(t => t.nodeType === 3).flatMap(t => [...t.data.matchAll(/[^\s]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]))))); }
+      bad.push(...await p.evaluate(() => [...document.querySelectorAll('.row .n,.rail a,.rail b,.rail .me')].filter(e => e.getClientRects().length).flatMap(e => [...e.childNodes].filter(t => t.nodeType === 3).flatMap(broken)))); }
+    // the name on the card of the map
+    await p.evaluate(() => { location.hash = 'map'; }); await p.waitForSelector('#smap svg .pin');
+    bad.push(...await p.evaluate(ids => ids.flatMap(i => { peek(i); const d = document.querySelector('.peek'); return [...broken(d.querySelector('h3').firstChild), ...(d.scrollWidth > d.clientWidth + 1 ? [i + ' is wider than its card'] : [])]; }), T.temples.map(t => t.id)));
     ok(!bad.length, `${w} ${l}: broken names ${bad.slice(0, 4)}`); await p.context().close();
   })));
+
+  // no word of a full guide is cut on the narrowest phone, stories and sources opened
+  if (part === 'words') { const J = ['en', 'ta'].flatMap(l => T.temples.filter(t => t.guide).map(t => [l, t.id]));
+    await Promise.all([1, 2, 3, 4].map(async () => { for (let j; j = J.shift();) { const [l, i] = j, p = await mk({ w: 320, l, init: broken }), bad = [];
+      for (const k of ['before', 'at', 'tales']) { await p.goto(`${U}#${i}-${k}`); await p.waitForSelector(`.parts [aria-current][data-k=${k}]`); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); await p.waitForTimeout(80);
+        bad.push(...await p.evaluate(() => { const W = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), o = []; for (let t; t = W.nextNode();) if (!t.parentElement.closest('svg,script,style') && t.parentElement.offsetParent) o.push(...broken(t)); return o; })); }
+      ok(!bad.length, `320 ${l} ${i}: cut words ${bad.slice(0, 4)}`); await p.context().close(); } })); }
 
   // the answer is on the first screen of a small phone (360 x 640 is what a browser leaves of one), for every temple, in both languages, open or closed
   if (part === 'first') await Promise.all(['2026-12-26T10:00', '2027-02-10T15:30', '2027-02-10T23:00'].flatMap(at => ['en', 'ta'].map(async (l, L) => {
