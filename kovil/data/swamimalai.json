@@ -1,0 +1,79 @@
+{
+"id":"swamimalai",
+"checked":"2026-12-25",
+"plan":true,
+"gate":[10.95628, 79.32601],
+"lead":["Shiva wanted to hear the meaning of Om from his small son. You be the teacher, he said, and I will be the pupil. This is where father and son changed places. There is no hill in this country of rivers, so people built him one of stone.", "ஓம் என்பதன் பொருளை மகனிடமே கேட்க விரும்பினார் சிவன். ‘நீ குருவாக இரு, நான் சீடனாகக் கேட்கிறேன்’ என்றார். தந்தைக்கே பிள்ளை பாடம் சொன்ன இடம் இது. ஆறு பாயும் இந்த நாட்டில் மலை இல்லை; அவனுக்காகக் கல்லால் ஒரு மலையையே கட்டினர்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Swaminathan, Murugan standing, some 6 feet tall, with a staff in his right hand", "சுவாமிநாதன்; சுமார் 6 அடி உயரம், வலக் கையில் தண்டம், நின்ற கோலம்"], "r": ["dm", "tm"]},
+{"k": ["Home of Murugan", "படைவீடு"], "v": ["The fourth of the six", "ஆறில் நான்காவது"], "r": ["dm"]},
+{"k": ["At the foot of the hill", "மலையடியில்"], "v": ["Shiva and Meenakshi", "சிவனும் மீனாட்சியும்"], "r": ["tm", "wp"]},
+{"k": ["Tree", "தல மரம்"], "v": ["Nelli, the Indian gooseberry", "நெல்லி"], "r": ["dm"]},
+{"k": ["Old name", "பழைய பெயர்"], "v": ["Thiruveragam", "திருவேரகம்"], "r": ["dm"]},
+{"k": ["Steps", "படிகள்"], "v": ["60, one for each year of the Tamil cycle", "60; தமிழ் ஆண்டுகள் அறுபதுக்கும் ஒவ்வொன்று"], "r": ["dm"]}
+],
+"puja":["06:00", "09:00", "12:00", "17:00", "19:00", "21:00"],
+"pujar":["hr"],
+"tips":[
+{"t": ["First his elder brother", "முதலில் அண்ணன்"], "x": ["On the road from Kumbakonam, at Thiruvalanchuzhi, sits the white Ganesha. The old custom is to greet him first. The one time Murugan forgot to, his wooing of Valli went wrong.", "கும்பகோணத்திலிருந்து வரும் வழியில், திருவலஞ்சுழியில் வெள்ளை விநாயகர். முதலில் அவரை வணங்குவது பழைய வழக்கம். வள்ளியைத் தேடிப் போனபோது அண்ணனை மறந்ததால்தான் முருகனுக்கே சிக்கல் வந்தது."], "r": ["tm"]},
+{"t": ["Steps or lift", "படியா, லிஃப்டா?"], "x": ["There are 60 steps, with an open court halfway to rest. In June 2025 the minister said a lift would run from that September. Ask at the temple whether it does.", "60 படிகள்; பாதியில் இளைப்பாறத் திறந்த வெளி. 2025 செப்டம்பர் முதல் லிஃப்ட் இயங்கும் என்று அவ்வாண்டு ஜூனில் அமைச்சர் சொன்னார். இப்போது இயங்குகிறதா என்று கோயிலில் கேளுங்கள்."], "r": ["dtl", "tm", "dm"]},
+{"t": ["On Krittikai days", "கிருத்திகை நாட்களில்"], "x": ["Every month, on Murugan’s star, the temple stays open through the afternoon.", "மாதந்தோறும் முருகனின் நட்சத்திரத்தன்று நண்பகலிலும் நடை சாத்துவதில்லை."], "r": ["hr"]}
+],
+"festlead":["The ten days of Karthigai are the greatest here.", "கார்த்திகைப் பத்து நாள் விழாவே இங்கே மிகப் பெரியது."],
+"festr":["dm"],
+"year":[
+{"k": ["1 January and 14 April", "ஜனவரி 1, ஏப்ரல் 14"], "v": ["Each of the 60 steps is worshipped with a cloth, a coconut and fruit", "60 படிகளுக்கும் வஸ்திரம், தேங்காய், பழம் வைத்துப் படி பூசை"], "r": ["dm"]},
+{"k": ["January – February", "தை"], "v": ["Thai Poosam", "தைப்பூசம்"], "r": ["dm"]},
+{"k": ["March – April", "பங்குனி"], "v": ["The wedding with Valli", "வள்ளி திருக்கல்யாணம்"], "r": ["dm"]},
+{"k": ["April – May", "சித்திரை"], "v": ["Ten days", "பத்து நாள் விழா"], "r": ["dm"]},
+{"k": ["May – June", "வைகாசி"], "v": ["Vaikasi Visakam, his birth star", "வைகாசி விசாகம், முருகனின் பிறந்த நட்சத்திரம்"], "r": ["dm"]},
+{"k": ["October – November", "ஐப்பசி"], "v": ["Kanda Sashti", "கந்த சஷ்டி"], "r": ["dm"]},
+{"k": ["November – December", "கார்த்திகை"], "v": ["The great festival, ten days", "பெருவிழா, பத்து நாள்"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 25 December 2026, except the HR&CE page: it was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். அறநிலையத் துறைப் பக்கத்தை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்; மற்ற ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 25 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["An elephant, not a peacock", "மயில் அல்ல, யானை"], "x": ["Before him stands Airavata, the white elephant. Indra gave it in thanks: with Murugan’s help he had beaten the demon Harikesan.", "எதிரே நிற்பது ஐராவதம். முருகனை வணங்கி அரிகேசன் என்ற அசுரனை வென்ற இந்திரன், நன்றியாகத் தந்த யானை."], "r": ["dm"]},
+{"t": ["Look at his feet", "திருவடியைப் பாருங்கள்"], "x": ["He stands on the round base of a Shiva linga, where the linga itself would be. Father and son are one, is the meaning.", "சிவலிங்கத்தின் ஆவுடையார் மேல், லிங்கம் இருக்க வேண்டிய இடத்தில் நிற்கிறார். தந்தையும் மகனும் ஒன்றே என்பது பொருள்."], "r": ["dm"]},
+{"t": ["Sage, then prince", "ஞானி, பிறகு இளவரசன்"], "x": ["When he is bathed in ash he looks like an old sage. In sandal paste he is young and proud.", "விபூதி அபிஷேகத்தில் பழுத்த ஞானி. சந்தன அபிஷேகத்தில் கம்பீரமான பாலசுப்பிரமணியன்."], "r": ["dm"]},
+{"img": {"src": "photos/g-sm-mould.webp", "w": 547, "h": 448, "alt": ["Two small bronze figures, a dancing Ganesha and Krishna with his flute, on a marble floor; behind them lie rough clay moulds", "பளிங்குத் தரையில் இரண்டு சிறிய வெண்கலச் சிலைகள்: நடமாடும் விநாயகர், குழலூதும் கண்ணன்; பின்னால் களிமண் அச்சுகள்"], "cap": ["Finished bronzes, and clay moulds behind them.", "முடிந்த சிலைகள்; பின்னால் களிமண் அச்சுகள்."], "by": "Rainer Halama", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Panchaloha-Lost-wax_casting-Swamimalai-WUS-03150.jpg", "crop": 1}, "t": ["The village of bronze", "வெண்கலச் சிற்பிகளின் ஊர்"], "x": ["Some 1,200 people here work in metal. An icon is first made in wax, then covered with fine Kaveri mud. The wax is melted out, and the metal poured in. A Nataraja 28 feet tall went from here to Delhi for the G20 summit of 2023.", "உலோகச் சிற்பம் செய்வோர் இங்கே சுமார் 1,200 பேர். முதலில் மெழுகில் உருவம்; அதன் மேல் காவிரி வண்டல். மெழுகை உருக்கி வெளியேற்றி உலோகத்தை ஊற்றுவர். 2023 ஜி20 மாநாட்டுக்காக இங்கிருந்து தில்லி சென்றது 28 அடி நடராஜர்."], "r": ["brz", "wtown"]}
+],
+"verse":{"ta": "பாதி மதிநதி போது மணிசடை\nநாத ரருளிய குமரேசா\nபாகு கனிமொழி மாது குறமகள்\nபாதம் வருடிய மணவாளா", "en": "Kumara, gift of the Lord who wears the half moon, the river and flowers in his hair. Bridegroom, who gently pressed the feet of the hill-tribe girl with words sweet as syrup and fruit.", "by": ["Arunagirinathar, Thiruppugazh 228, sung for Swamimalai. The first lines. Translated for this guide.", "அருணகிரிநாதர், திருப்புகழ் 228, சுவாமிமலைப் பாடல், முதல் வரிகள்."], "r": ["pm"]},
+"stories":[
+{"img": {"src": "photos/g-sm-om.webp", "w": 864, "h": 504, "alt": ["Painted figures under a blue arch at night: Shiva sits with the child Murugan on his lap, and sages and gods stand on either side", "இரவில், நீல வளைவின் கீழ் வண்ணச் சுதைச் சிற்பங்கள்: மடியில் குழந்தை முருகனுடன் சிவன்; இருபுறமும் முனிவர்களும் தேவர்களும்"], "cap": ["Father and son, in painted figures at the temple.", "தந்தையும் மகனும்: கோயிலில் உள்ள சுதைச் சிற்பம்."], "by": "Muralikrishna m", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Swaminathan_Temple_-_Swamimalai_(1).jpg", "crop": 1}, "g": "legend", "k": "trad", "t": ["Brahma in prison", "சிறையில் பிரம்மா"], "x": ["Murugan asked Brahma the meaning of Om. The maker of the world did not know it, and the boy locked him up. Shiva came to have him set free. Do you know the meaning yourself? asked Shiva. The son whispered it in his father’s ear, and so became Swaminathan, the lord’s own teacher.", "‘ஓம் என்பதன் பொருள் என்ன?’ என்று பிரம்மாவைக் கேட்டான் முருகன். உலகைப் படைத்தவருக்கே தெரியவில்லை; சிறையில் அடைத்தான். விடுவிக்க வந்தார் சிவன். ‘உனக்குத் தெரியுமா?’ என்று கேட்க, தந்தையின் காதில் சொன்னான் மகன். சுவாமிக்கே நாதன்: சுவாமிநாதன்."], "r": ["dm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["The Ganesha who gave sight", "கண் கொடுத்த விநாயகர்"], "x": ["By the flagpole sits Netra Vinayakar. A blind man from the Kongu country, people say, prayed to him and saw.", "கொடிமரத்தருகே நேத்திர விநாயகர். கொங்கு நாட்டிலிருந்து வந்த பார்வையற்ற ஒருவர் வழிபட்டுக் கண் பெற்றார் என்பர்."], "r": ["tm", "wt"], "go": []},
+{"g": "history", "k": "diff", "t": ["Where is Eragam?", "ஏரகம் எது?"], "x": ["An old poem of the Sangam books praises Murugan’s home at Eragam. A medieval commentator thought it was in the hill country, in what is now Kerala. Arunagirinathar sang of it as Swamimalai, and so do people today. There is an old Murugan temple at Erakaram near Kumbakonam too.", "முருகனின் வீடான ஏரகத்தைப் பாடுகிறது சங்க நூலான திருமுருகாற்றுப்படை. அது மலைநாட்டில் உள்ளது என்றார் நச்சினார்க்கினியர். சுவாமிமலை என்றே பாடினார் அருணகிரிநாதர்; இன்று மக்களும் அப்படியே. கும்பகோணம் அருகே ஏரகரத்திலும் ஒரு பழைய முருகன் கோயில் உண்டு."], "r": ["pmt", "wt"], "go": []},
+{"g": "legend", "k": "trad", "t": ["One temple, laid over the land", "ஊர்களே சன்னதிகளாக"], "x": ["Shiva of Thiruvidaimarudur, east of Kumbakonam, has a temple as wide as the country, tradition says, and whole villages are its shrines. Murugan’s is here. The planets are at Suryanar Kovil, Dakshinamurti at Alangudi, Nataraja at Chidambaram.", "கும்பகோணத்துக்குக் கிழக்கே திருவிடைமருதூர் சிவனுக்கு இந்த நாடே கோயில், ஊர்களே சன்னதிகள் என்கிறது மரபு. முருகன் சன்னதி இங்கே. நவக்கிரகங்கள் சூரியனார் கோயிலில், தட்சிணாமூர்த்தி ஆலங்குடியில், நடராஜர் சிதம்பரத்தில்."], "r": ["wta"], "go": ["suriyanar", "alangudi"]},
+{"g": "history", "k": "rec", "t": ["Sixty years without a chariot", "அறுபது ஆண்டுக்குப் பின் தேர்"], "x": ["On 25 November 2015 his chariot rolled through the streets again, after about sixty years.", "சுமார் அறுபது ஆண்டுகளுக்குப் பிறகு 2015 நவம்பர் 25 அன்று மீண்டும் வீதியில் ஓடியது தேர்."], "r": ["wt"], "go": []}
+],
+"links":[
+{"id": "padai", "n": ["Six houses of Murugan", "அறுபடை வீடு"], "c": "padai"},
+{"id": "tale", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["darasuram", "Where the elephant Airavata turned white again.", "ஐராவதம் மீண்டும் வெண்மை பெற்ற இடம்.", "5"], ["suriyanar", "The planets of the great temple laid over the land.", "ஊர்களே சன்னதிகளான கோயிலின் நவக்கிரகங்கள்.", "20"], ["alangudi", "Its Dakshinamurti, the silent teacher.", "அதன் தட்சிணாமூர்த்தி; மௌன குரு.", "21"]], "r": ["wta", "tmd", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["kumbeswarar", "The pot of nectar.", "அமுதக் குடம்.", "6"], ["thingalur", "The temple of the Moon.", "சந்திரன் தலம்.", "24"], ["thanjavur", "The Big Temple.", "பெரிய கோயில்.", "33.5"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["From Thanjavur to Kumbakonam", "தஞ்சையிலிருந்து கும்பகோணம் வரை"], "km": 47, "mode": "driving", "x": ["One way, through the rice country of the Kaveri: the Moon, Murugan and the stone chariot.", "ஒரு வழி; காவிரியின் நெல் வயல்கள் வழியே சந்திரன், முருகன், கல் தேர்."], "r": ["osm"], "s": [["thanjavur", 0], ["thingalur", 15], ["swamimalai", 24], ["darasuram", 5], ["kumbeswarar", 3]]},
+{"n": ["Half a day round Kumbakonam", "கும்பகோணத்தைச் சுற்றி அரை நாள்"], "km": 27, "mode": "driving", "x": ["Murugan on his built hill, the stone chariot of Darasuram, and Rahu. Start at Swamimalai: it opens the earliest.", "கட்டிய மலையில் முருகன், தாராசுரத்தின் கல் தேர், ராகு. சுவாமிமலையில் தொடங்குங்கள்; முதலில் திறப்பது அதுவே."], "r": ["osm"], "s": [["kumbeswarar", 0], ["swamimalai", 6], ["darasuram", 5], ["thirunageswaram", 9], ["kumbeswarar", 7]]}
+],
+"reach":{"rail": {"x": ["Swamimalai has a small station on the main line, about 2 km from the temple. Kumbakonam (KMU), the big one, is 8.7 km away by road.", "முதன்மைப் பாதையில் சுவாமிமலைக்குச் சிறு நிலையம்; கோயில் சுமார் 2 கி.மீ. பெரிய நிலையமான கும்பகோணம் (KMU) சாலை வழி 8.7 கி.மீ."], "r": ["osm", "dm"], "line": "main"}, "bus": {"x": ["There are many buses from Kumbakonam.", "கும்பகோணத்திலிருந்து நிறையப் பேருந்துகள் உண்டு."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Kumbakonam", "கும்பகோணம்", 7, "Kumbakonam, Tamil Nadu"], ["Thanjavur", "தஞ்சாவூர்", 33, "Thanjavur, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 42, "Mayiladuthurai, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 72, "Chidambaram, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 89, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 270, "Chennai, Tamil Nadu"]]}, "air": {"x": ["Tiruchirappalli airport is about 87 km by road.", "திருச்சி விமான நிலையம் சாலை வழி சுமார் 87 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["How a bronze is cast", "வெண்கலச் சிலை வார்ப்பது எப்படி"], "u": "https://www.youtube.com/watch?v=2Pd604dwKew"},
+{"k": "watch", "t": ["The temple, on Sun TV", "கோயில், சன் டிவியில்"], "u": "https://www.youtube.com/watch?v=tR5abrMte7c"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/சுவாமிமலை_சுவாமிநாதசுவாமி_கோயில்"}
+],
+"refs":{
+"dm": ["Swaminatha Swamy Temple, Swamimalai, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=720", "press"],
+"tm": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari, vol. 3, Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_3/003-033", "book"],
+"wp": ["Swaminatha Swamy Temple, Wikipedia", "https://en.wikipedia.org/wiki/Swaminatha_Swamy_Temple", "ency"],
+"wt": ["Swaminatha Swamy Temple, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/சுவாமிமலை_சுவாமிநாதசுவாமி_கோயில்", "ency"],
+"hr": ["Swaminatha Swamy Temple, HR&CE Department", "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=18002&action=pooja_info", "gov"],
+"dtl": ["Booking for darshans at major shrines online soon, says Sekarbabu, DT Next, 5 June 2025", "https://www.dtnext.in/news/tamilnadu/booking-for-darshans-at-major-shrines-online-soon-says-sekarbabu-836082", "news"],
+"brz": ["Swamimalai Bronze Icons, Wikipedia", "https://en.wikipedia.org/wiki/Swamimalai_Bronze_Icons", "ency"],
+"wtown": ["Swamimalai, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/சுவாமிமலை", "ency"],
+"pm": ["Arunagirinathar, Thiruppugazh, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0180.html", "book"],
+"pmt": ["Thirumurugatruppadai with its old commentary, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0493.html", "book"],
+"wta": ["Apatsahayesvarar Temple, Alangudi, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/ஆலங்குடி_ஆபத்சகாயேசுவரர்_கோயில்", "ency"],
+"tmd": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari, vol. 3, Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_3/004-033", "book"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/10.95698/79.32605", "map"]
+}
+}

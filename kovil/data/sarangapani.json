@@ -1,0 +1,77 @@
+{
+"id":"sarangapani",
+"checked":"2026-12-25",
+"plan":"kumbeswarar",
+"view":{"src": "photos/g-sp-hall.webp", "w": 960, "h": 789, "alt": ["Looking through a stone doorway down a long, dim hall between two rows of carved pillars", "கல் வாயில் வழியே தெரியும் நீண்ட மண்டபம்; இருபுறமும் சிற்பத் தூண்களின் வரிசை"], "cap": ["The long hall inside the great gate.", "கோபுர வாயிலுக்கு உள்ளே நீண்ட மண்டபம்."], "by": "Rainer Halama", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kumbakonam-Sarangapani_Temple-WUS03065.jpg", "crop": 1},
+"gate":[10.95905, 79.37764],
+"lead":["Vishnu came down from heaven in a chariot to marry a sage’s daughter, and the chariot is still here, with wheels and horses of stone. In it he lies half risen, as if about to answer you.", "ஒரு முனிவரின் மகளை மணக்க வைகுண்டத்திலிருந்து தேரில் வந்தார் பெருமாள். அந்தத் தேர் இன்றும் இங்கே: சக்கரமும் குதிரையும் கல்லில். உள்ளே, உங்களுக்குப் பதில் சொல்ல எழுபவர் போலப் பாதி எழுந்த நிலையில் பள்ளிகொண்டிருக்கிறார்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Sarangapani, lying down and facing east. The Alvars called him Aravamudan, the nectar no one has enough of.", "சாரங்கபாணி, கிழக்கு நோக்கிப் பள்ளிகொண்டவர். ஆழ்வார்கள் அழைத்த பெயர் ஆராவமுதன்."], "r": ["dm", "tm"]},
+{"k": ["Goddess", "தாயார்"], "v": ["Komalavalli, the sage’s daughter", "கோமளவல்லி, முனிவரின் மகள்"], "r": ["dm"]},
+{"k": ["Old name", "பழைய பெயர்"], "v": ["Thirukudanthai", "திருக்குடந்தை"], "r": ["dm"]},
+{"k": ["Tank", "தீர்த்தம்"], "v": ["Potramarai, the golden lotus, behind the temple", "கோயிலுக்குப் பின்னே பொற்றாமரைக் குளம்"], "r": ["wt", "tm"]},
+{"k": ["Divya Desam", "திவ்ய தேசம்"], "v": ["The 12th of the 108, sung by seven Alvars", "108-இல் 12-ஆவது; பாடிய ஆழ்வார்கள் எழுவர்"], "r": ["dm"]},
+{"k": ["The stone chariot", "கல் தேர்"], "v": ["Later Chola work, most likely of Vikrama Chola’s time, the early 12th century", "பிற்காலச் சோழர் பணி; பெரும்பாலும் விக்கிரம சோழன் காலம், 12-ஆம் நூற்றாண்டின் தொடக்கம்"], "r": ["sb"]},
+{"k": ["East tower", "கிழக்குக் கோபுரம்"], "v": ["Eleven storeys, about 46 metres", "பதினொரு நிலை, சுமார் 46 மீட்டர்"], "r": ["sb"]}
+],
+"tips":[
+{"t": ["The goddess first", "முதலில் தாயார்"], "x": ["This is where she was born, and he lives in his wife’s house. So people greet Komalavalli before him.", "இது அவர் பிறந்த வீடு; பெருமாள் வீட்டோடு மாப்பிள்ளை. அதனால் கோமளவல்லியை வணங்கிய பிறகே பெருமாளைத் தரிசிப்பர்."], "r": ["dm"]},
+{"t": ["Which door is open?", "எந்த வாசல் திறந்திருக்கும்?"], "x": ["His shrine has two side doors, and only one is open at a time: the north door from Thai to Aani (mid January to mid July), the south door from Aadi to Margazhi.", "சன்னதிக்கு இரண்டு வாசல்கள்; ஒரு சமயம் ஒன்று மட்டுமே திறந்திருக்கும். தை முதல் ஆனி வரை உத்தராயண வாசல், ஆடி முதல் மார்கழி வரை தட்சிணாயன வாசல்."], "r": ["dm", "sb"]},
+{"img": {"src": "photos/g-sp-horses.webp", "w": 771, "h": 960, "alt": ["Two painted wooden horses with bells and bright harness, beside a heap of thick coir rope", "மணிகளும் வண்ணச் சேணமும் பூண்ட இரண்டு மரக் குதிரைகள்; அருகே தடித்த தேர்க்கயிறு"], "cap": ["The horses and the rope of the festival car, waiting for the next year.", "அடுத்த தேரோட்டத்துக்குக் காத்திருக்கும் தேர்க் குதிரைகளும் வடமும்."], "by": "Rainer Halama", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kumbakonam-Sarangapani_Temple-WUS03063.jpg", "crop": 1}, "t": ["The horses wait", "காத்திருக்கும் குதிரைகள்"], "x": ["The wooden temple car is the third largest in Tamil Nadu. It runs twice a year. In between, its painted horses and ropes lie in a corner.", "தமிழ்நாட்டின் மூன்றாவது பெரிய தேர் இது. ஓடுவது ஆண்டுக்கு இருமுறை; அதுவரை வண்ணக் குதிரைகளும் வடமும் ஒரு மூலையில் காத்திருக்கும்."], "r": ["wt", "wp"]},
+{"t": ["Read the tower", "கோபுரத்தைப் படியுங்கள்"], "x": ["On its first storey are dancers in the poses of Bharata’s Natya Sastra, with labels cut beside them.", "முதல் நிலையில் பரதரின் நாட்டிய சாத்திரம் சொல்லும் கரணங்கள்; அருகே பெயரும் பொறித்திருக்கும்."], "r": ["sb"]}
+],
+"festlead":["Chithirai brings the great festival, when the car is pulled through the streets.", "சித்திரையில் பெருவிழா; தேர் வீதிகளில் ஓடும்."],
+"festr":["dm", "wt"],
+"year":[
+{"k": ["January", "தை"], "v": ["Sankranti festival, when the north door is opened", "சங்கரமண உற்சவம்; உத்தராயண வாசல் திறக்கும் நாள்"], "r": ["dm", "sb"]},
+{"k": ["January – February", "தை"], "v": ["Ratha Saptami, with the temple car", "ரத சப்தமி, தேரோட்டம்"], "r": ["wp"]},
+{"k": ["February – March", "மாசி"], "v": ["Float festival on Masi Magam", "மாசி மகத் தெப்பம்"], "r": ["dm"]},
+{"k": ["April – May", "சித்திரை"], "v": ["The great festival, with the chariot", "பெருவிழா, தேரோட்டம்"], "r": ["dm", "wp"]},
+{"k": ["May – June", "வைகாசி"], "v": ["Vasantha, the spring festival", "வசந்த உற்சவம்"], "r": ["dm"]},
+{"k": ["December – January", "மார்கழி"], "v": ["Vaikunta Ekadasi", "வைகுண்ட ஏகாதசி"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 25 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 25 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["The shrine is a chariot", "கருவறையே தேர்"], "x": ["Wheels stand along the sides, and stone horses and elephants pull. Thirumangai Alvar’s poem for this god is itself built in the shape of a chariot.", "பக்கங்களில் சக்கரங்கள்; இழுத்துச் செல்லும் கல் குதிரைகள், யானைகள். இந்தப் பெருமாளுக்குத் திருமங்கையாழ்வார் பாடிய திருவெழுகூற்றிருக்கையும் தேர் வடிவில் அமைந்த பாட்டு."], "r": ["sb", "tm", "dm"]},
+{"t": ["No Gate of Heaven", "சொர்க்கவாசல் இல்லை"], "x": ["Most Divya Desams have one. This god came here straight from heaven, so to pass his own door is enough.", "திவ்ய தேசங்களில் பெரும்பாலும் சொர்க்கவாசல் உண்டு. இவர் நேரே வைகுண்டத்திலிருந்து வந்தவர்; இவர் வாசலைக் கடந்தாலே போதும் என்பர்."], "r": ["dm"]},
+{"t": ["A bow, not a deer", "வில்லா, மானா?"], "x": ["Sarnga is Vishnu’s bow, and he is Sarngapani, the one with the bow in his hand. Saranga is a deer, and the one who holds a deer is Shiva. The easier word won.", "சார்ங்கம் என்பது திருமாலின் வில்; அதை ஏந்தியவர் சார்ங்கபாணி. சாரங்கம் என்றால் மான்; மானை ஏந்தியவர் சிவன்! சொல்ல எளிது என்பதால் சாரங்கபாணியே நிலைத்துவிட்டது."], "r": ["wt"]},
+{"t": ["Kummayam", "கும்மாயம்"], "x": ["The sweet made for him is green gram cooked with jaggery and ghee.", "பயத்தம்பருப்பு, வெல்லம், நெய் சேர்த்துச் செய்யும் நைவேத்தியம் இவருக்கே உரியது."], "r": ["dm"]}
+],
+"verse":{"ta": "ஆரா அமுதே! அடியேன் உடலம் நின்பால் அன்பாயே,\nநீராய் அலைந்து கரைய உருக்குகின்ற நெடுமாலே!\nசீரார் செந்நெல் கவரி வீசும் செழுநீர்த் திருக்குடந்தை,\nஏரார் கோலம் திகழக் கிடந்தாய்! கண்டேன் எம்மானே.", "en": "O nectar one never has enough of! For love of you my body turns to water, sways and melts. In Kudanthai of rich waters, where the red paddy waves like fly-whisks, you lie in all your beauty. I have seen you, my Lord.", "by": ["Nammalvar, Thiruvaimozhi 5.8.1. Translated for this guide.", "நம்மாழ்வார், திருவாய்மொழி 5.8.1."], "r": ["pm"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The kick, and the wedding", "ஒரு உதையும் ஒரு திருமணமும்"], "x": ["To test his patience the sage Bhrigu kicked Vishnu on the chest. He let it pass. Lakshmi, who lives there, did not: she left him and came down to this lotus tank. In his next birth the sage found her there as a little girl on a lotus, and brought her up. Vishnu came in his chariot, and they were married.", "பொறுமையைச் சோதிக்கத் திருமாலின் மார்பில் உதைத்தார் பிருகு முனிவர். பெருமாள் பொறுத்துக்கொண்டார்; அந்த மார்பில் வாழும் திருமகள் பொறுக்கவில்லை. பிரிந்து இந்தத் தாமரைக் குளத்துக்கு வந்தாள். மறுபிறவியில் ஹேம முனிவராகப் பிறந்த பிருகு, குளத்தில் தாமரை மேல் குழந்தையாக அவளைக் கண்டெடுத்து வளர்த்தார். தேரில் வந்து மணந்தார் பெருமாள்."], "r": ["dm", "sb"], "go": []},
+{"g": "legend", "k": "trad", "t": ["Get up and talk to me", "எழுந்திருந்து பேசு"], "x": ["Thirumazhisai Alvar found the Lord fast asleep. Do your feet ache from measuring the worlds, he sang, or your body from lifting up the earth? Get up and speak! The Lord began to rise at once. That is how he lies here to this day.", "திருமழிசையாழ்வார் வந்தபோது பெருமாள் நல்ல உறக்கம். ‘நடந்த கால்கள் நொந்தவோ? பூமியை இடந்த மேனி குலுங்கவோ? எழுந்திருந்து பேசு’ என்று பாடினார். உடனே எழ முயன்றார் பெருமாள். இன்றும் அதே கோலம்: உத்தான சயனம்."], "r": ["dm", "tm", "pmt"], "go": []},
+{"g": "history", "k": "trad", "t": ["Ten songs, then four thousand", "பத்துப் பாட்டு, பிறகு நாலாயிரம்"], "x": ["Nathamuni heard a pilgrim here sing ten verses that ended: these ten out of a thousand. Where are the rest? No one knew. He went to Nammalvar’s birthplace and came back with four thousand songs of all the Alvars. He died at Gangaikonda Cholapuram.", "‘ஆயிரத்துள் இப்பத்தும்’ என்று முடியும் பத்துப் பாடல்களை ஒரு யாத்திரிகர் இங்கே பாடக் கேட்டார் நாதமுனிகள். மீதி எங்கே? யாருக்கும் தெரியவில்லை. நம்மாழ்வார் பிறந்த ஊருக்கே போய், ஆழ்வார்கள் அனைவரின் நாலாயிரம் பாடல்களையும் தேடிக் கொண்டுவந்தார். அவர் மறைந்த இடம் கங்கைகொண்ட சோழபுரம்."], "r": ["tm", "sbg"], "go": ["gangaikonda"]},
+{"g": "legend", "k": "trad", "t": ["The Lord as a son", "மகனாக வந்த பெருமாள்"], "x": ["Lakshmi Narayanasami, who built the tower, had no children. He died on a Deepavali day. Next morning, they say, the Lord was found in wet clothes: he had done the last rites himself. He does them again every Deepavali at noon, and no one may watch.", "இந்தக் கோபுரத்தைக் கட்டிய லட்சுமி நாராயணசாமிக்குப் பிள்ளை இல்லை. ஒரு தீபாவளியன்று மறைந்தார். மறுநாள் பெருமாள் ஈர வேட்டியுடன் இருந்தாராம்: மகனாக நின்று கடைசிக் காரியங்களைச் செய்திருந்தார். இன்றும் தீபாவளி உச்சிவேளையில் அவருக்குத் திதி கொடுக்கிறார்; அதை யாரும் பார்க்க முடியாது."], "r": ["dm"], "go": []},
+{"g": "history", "k": "rec", "t": ["The town’s name, in stone", "கல்லில் ஊரின் பெயர்"], "x": ["An inscription here of 1385, from the time of Viruppanna of Vijayanagara, is the first known to call the town Kumbakonam. Before that it was Kudanthai or Kudamukku.", "விசயநகர அரசர் விருப்பண்ண உடையார் காலத்து 1385-ஆம் ஆண்டுக் கல்வெட்டு இங்கே உள்ளது. கும்பகோணம் என்ற பெயர் முதன்முதலில் வருவது அதில்தான். அதற்கு முன் குடந்தை, குடமூக்கு."], "r": ["wt"], "go": []}
+],
+"links":[
+{"id": "town", "n": ["In town", "ஊருக்குள்"], "p": [["kumbeswarar", "The pot of nectar that gave the town its name.", "ஊருக்குப் பெயர் தந்த அமுதக் குடம்.", "0.5"]], "r": ["osm"]},
+{"id": "tale", "n": ["Chariots of stone", "கல் தேர்கள்"], "p": [["melakadambur", "The older one. A scholar thinks this shrine was modelled on it.", "இதற்கு முந்தையது. அதையே மாதிரியாகக் கொண்டு இது அமைந்தது என்பது ஓர் அறிஞரின் கருத்து.", "40"], ["darasuram", "Its front hall is a chariot too, drawn by horses.", "அங்கே முன் மண்டபம் தேர்; இழுப்பவை குதிரைகள்.", "3.5"]], "r": ["sb", "osm"]},
+{"id": "divya", "n": ["Divya Desams", "திவ்ய தேசங்கள்"], "c": "divya"}
+],
+"trips":[
+{"n": ["Kumbakonam on foot", "நடந்தே கும்பகோணம்"], "km": 1.8, "mode": "walking", "x": ["Four temples and the great tank, one way. Look at the pillars of Ramaswamy temple, and at the walls of Nageswaran, older than the Big Temple of Thanjavur.", "நான்கு கோயில்கள், கடைசியில் மகாமகக் குளம்; ஒரு வழி. இராமசாமி கோயிலில் தூண்களையும், தஞ்சைப் பெரிய கோயிலுக்கும் முந்தைய நாகேஸ்வரனில் சுவர்ச் சிற்பங்களையும் பாருங்கள்."], "r": ["osm", "tm"], "s": [[["Kumbeswarar temple", "கும்பேஸ்வரர் கோயில்", 10.95881, 79.3728], 0], [["Ramaswamy temple", "இராமசாமி கோயில்", 10.95696, 79.37369], 0.4], ["sarangapani", 0.5], [["Nageswaran temple", "நாகேஸ்வரன் கோயில்", 10.9587, 79.378], 0.3], [["Mahamaham tank", "மகாமகக் குளம்", 10.9557, 79.3819], 0.6]]},
+{"n": ["Half a day round Kumbakonam", "கும்பகோணத்தைச் சுற்றி அரை நாள்"], "km": 27, "mode": "driving", "x": ["Murugan on his built hill, the stone chariot of Darasuram, and Rahu. Start at Swamimalai: it opens the earliest.", "கட்டிய மலையில் முருகன், தாராசுரத்தின் கல் தேர், ராகு. சுவாமிமலையில் தொடங்குங்கள்; முதலில் திறப்பது அதுவே."], "r": ["osm"], "s": [["kumbeswarar", 0], ["swamimalai", 6], ["darasuram", 5], ["thirunageswaram", 9], ["kumbeswarar", 7]]}
+],
+"reach":{"rail": {"x": ["Kumbakonam (KMU) is on the main line from Chennai Egmore to Tiruchirappalli. The temple is about 1.8 km away on foot.", "சென்னை எழும்பூர் – திருச்சி முதன்மைப் பாதையில் கும்பகோணம் (KMU). கோயில் நடந்து சுமார் 1.8 கி.மீ."], "r": ["osm", "stn"], "line": "main"}, "bus": {"x": ["The bus stand is about 1.5 km away. From there, since October 2026, a state bus makes a day tour of 14 Divya Desams on Saturdays and Sundays. This is one of them.", "பேருந்து நிலையம் சுமார் 1.5 கி.மீ. அங்கிருந்து 2026 அக்டோபர் முதல் சனி, ஞாயிறுகளில் 14 திவ்ய தேசங்களுக்கு ஒரு நாள் அரசுச் சுற்றுலாப் பேருந்து. இக்கோயிலும் அதில் ஒன்று."], "r": ["osm", "dtb"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Mayiladuthurai", "மயிலாடுதுறை", 36, "Mayiladuthurai, Tamil Nadu"], ["Thanjavur", "தஞ்சாவூர்", 38, "Thanjavur, Tamil Nadu"], ["Thiruvarur", "திருவாரூர்", 41, "Thiruvarur, Tamil Nadu"], ["Karaikal", "காரைக்கால்", 56, "Karaikal, Puducherry"], ["Chidambaram", "சிதம்பரம்", 68, "Chidambaram, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 93, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 265, "Chennai, Tamil Nadu"]]}, "air": {"x": ["Tiruchirappalli airport is about 92 km by road.", "திருச்சி விமான நிலையம் சாலை வழி சுமார் 92 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["The chariot festival, behind the scenes", "தேரோட்டத்தின் பின்னணி"], "u": "https://www.youtube.com/watch?v=tjOh3-QFFbo"},
+{"k": "watch", "t": ["The Chithirai chariot", "சித்திரைத் தேர்"], "u": "https://www.youtube.com/watch?v=PVNVZssI77Q"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/கும்பகோணம்_சாரங்கபாணி_சுவாமி_கோயில்"}
+],
+"refs":{
+"dm": ["Sarangapani Temple, Kumbakonam, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=644", "press"],
+"tm": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari, vol. 3, Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_3/002-033", "book"],
+"wt": ["Sarangapani Temple, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/கும்பகோணம்_சாரங்கபாணி_சுவாமி_கோயில்", "ency"],
+"sb": ["S. R. Balasubrahmanyam, Later Chola Temples", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212024.html", "study"],
+"wp": ["Sarangapani Temple, Wikipedia", "https://en.wikipedia.org/wiki/Sarangapani_Temple", "ency"],
+"pm": ["Nammalvar, Thiruvaimozhi, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0008_01.html", "book"],
+"pmt": ["Thirumazhisai Alvar, Thiruchanda Viruttam, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0005_02.html", "book"],
+"sbg": ["S. R. Balasubrahmanyam, Middle Chola Temples", "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc211879.html", "study"],
+"dtb": ["TNSTC launches one-day tour to 14 Srivaishnava Divya Desam temples, DT Next, 4 October 2026", "https://www.dtnext.in/news/tamilnadu/tnstc-launches-one-day-tour-to-14-srivaishnava-divya-desam-temples", "news"],
+"stn": ["Kumbakonam railway station, Wikipedia", "https://en.wikipedia.org/wiki/Kumbakonam_railway_station", "ency"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/10.95906/79.37635", "map"]
+}
+}

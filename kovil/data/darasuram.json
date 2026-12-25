@@ -1,0 +1,71 @@
+{
+"id":"darasuram",
+"checked":"2026-12-25",
+"plan":true,
+"view":{"src": "photos/g-ds-dusk.webp", "w": 960, "h": 541, "alt": ["The stone tower and the long side of the temple in the last light, with one lit shrine in the wall", "அந்தி ஒளியில் கல் விமானமும் கோயிலின் நீண்ட பக்கமும்; சுவரில் விளக்கெரியும் ஒரு சன்னதி"], "cap": ["The tower at dusk.", "அந்தியில் விமானம்."], "by": "Shajinss", "lic": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Airavatesvara_Temple_TN_(49608).jpg"},
+"gate":[10.94841, 79.35805],
+"lead":["The smallest of the three great Chola temples, and the one to look at from close by. Horses of stone pull its hall, the steps at the altar ring when they are tapped, and some of the figures are only an inch high.", "மூன்று சோழப் பெருங்கோயில்களில் சிறியது; அருகில் நின்று பார்க்க வேண்டியது. மண்டபத்தை இழுக்கும் கல் குதிரைகள், தட்டினால் இசைக்கும் படிகள், ஓர் அங்குல உயரத்தில்கூடச் சிற்பங்கள்."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Airavateswarar, the lord Indra’s elephant prayed to", "ஐராவதேஸ்வரர்; இந்திரனின் யானை வழிபட்டவர்"], "r": ["tm", "wp"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Periya Nayaki, in a temple of her own to the north", "பெரியநாயகி, வடக்கே தனிக் கோயிலில்"], "r": ["wp", "tm"]},
+{"k": ["Built by", "கட்டியவர்"], "v": ["Rajaraja Chola II, king from 1146 to 1173", "இரண்டாம் இராசராச சோழன் (1146–1173)"], "r": ["sb"]},
+{"k": ["Old name", "பழைய பெயர்"], "v": ["Rajarajeswaram, worn down in time to Rarasuram and Darasuram", "இராசராசேச்சரம்; அதுவே ராராசுரம், தாராசுரம் ஆயிற்று"], "r": ["tm"]},
+{"k": ["Tower", "விமானம்"], "v": ["25.2 metres, five storeys, over the sanctum", "கருவறை மேல் ஐந்து நிலை, 25.2 மீட்டர்"], "r": ["sb"]},
+{"k": ["World Heritage", "உலகப் பாரம்பரியம்"], "v": ["Since 2004, with Thanjavur and Gangaikonda Cholapuram", "தஞ்சை, கங்கைகொண்ட சோழபுரத்துடன் 2004 முதல்"], "r": ["wp"]},
+{"k": ["Looked after by", "பாதுகாப்பு"], "v": ["The Archaeological Survey of India. Worship goes on.", "இந்தியத் தொல்லியல் துறை. வழிபாடும் நடக்கிறது."], "r": ["dtd", "asi"]}
+],
+"puja":["09:00", "12:00", "17:00", "19:30"],
+"pujar":["hr"],
+"tips":[
+{"t": ["Consecration ahead", "குடமுழுக்கு வருகிறது"], "x": ["Since June 2026 the temple is being made ready for its first consecration since 2004. The plan was for the month of Thai, mid January to mid February 2027. Ask before a long journey.", "2004-க்குப் பின் முதல் குடமுழுக்குக்கு 2026 ஜூன் முதல் ஏற்பாடுகள் நடக்கின்றன. தை மாதத்தில் (2027 ஜனவரி நடு – பிப்ரவரி நடு) நடத்தத் திட்டம். தொலைவிலிருந்து வருவோர் கேட்டுவிட்டுக் கிளம்புங்கள்."], "r": ["dtd"]},
+{"t": ["Bend down", "குனிந்து பாருங்கள்"], "x": ["The best of it is low down. All round the foot of the shrine run small scenes from the lives of the 63 saints, each with its caption in stone. On the north wall look for the crocodile giving a child back to his mother.", "சிறந்தவை கீழேதான் உள்ளன. கருவறையின் அடியைச் சுற்றி அறுபத்து மூவர் வாழ்க்கைக் காட்சிகள்; ஒவ்வொன்றுக்கும் கல்லில் தலைப்பு. வடக்குச் சுவரில், விழுங்கிய குழந்தையைத் தாயிடம் திருப்பித் தரும் முதலையைத் தேடுங்கள்."], "r": ["sb", "sbp"]},
+{"t": ["Go next door too", "பக்கத்துக் கோயிலுக்கும்"], "x": ["The goddess has her own temple, a hundred steps to the north. Many visitors miss it.", "அம்மன் கோயில் தனியே, வடக்கே நூறு அடி தூரத்தில். பலர் பார்க்காமலே போய்விடுகின்றனர்."], "r": ["tm"]}
+],
+"festlead":["We found no source for a great yearly festival here. The next great day is the consecration, planned for early 2027.", "ஆண்டுப் பெருவிழா குறித்த ஆதாரம் கிடைக்கவில்லை. அடுத்த பெருநாள், 2027 தொடக்கத்தில் திட்டமிட்டுள்ள குடமுழுக்கு."],
+"festr":["dtd"],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 25 December 2026, except the HR&CE page: it was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். அறநிலையத் துறைப் பக்கத்தை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்; மற்ற ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 25 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["A hall on wheels", "சக்கரம் பூண்ட மண்டபம்"], "x": ["The front hall is a chariot: wheels with hub and spokes, and horses straining to pull it. It carries the king’s own title, Rajagambhira. The famous sun chariot of Konark came nearly a hundred years later.", "முன் மண்டபமே ஒரு தேர்: குடமும் ஆரமும் கொண்ட சக்கரம், இழுத்துப் பாயும் குதிரைகள். மன்னரின் பட்டப் பெயரே அதன் பெயர்: இராசகம்பீரன் திருமண்டபம். புகழ்பெற்ற கோனார்க் சூரியன் தேர் வந்தது இதற்குச் சுமார் நூறு ஆண்டுகள் கழித்து."], "r": ["sb"]},
+{"img": {"src": "photos/g-ds-steps.webp", "w": 960, "h": 640, "alt": ["A tall carved stone altar with a small pillared porch built against it", "சிற்பங்கள் நிறைந்த உயர்ந்த கல் பலிபீடம்; அதை ஒட்டிச் சிறிய தூண் மண்டபம்"], "cap": ["The altar outside the hall.", "மண்டபத்துக்கு வெளியே உள்ள பலிபீடம்."], "by": "Richard Mortel", "lic": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:12th_century_Airavatesvara_Temple_at_Darasuram,_dedicated_to_Shiva,_built_by_the_Chola_king_Rajaraja_II_Tamil_Nadu_India_(5).jpg"}, "t": ["Steps that sing", "இசைக்கும் படிகள்"], "x": ["The small carved steps at the altar outside the hall give out musical notes.", "மண்டபத்துக்கு வெளியே பலிபீடத்தின் சிறு படிகள் இசை ஒலி எழுப்பும்."], "r": ["sb", "wp"]},
+{"t": ["Bull or elephant?", "காளையா, யானையா?"], "x": ["Two bodies share one head. Hide one side and you see a bull, hide the other and you see an elephant.", "இரண்டு உடல், ஒரே தலை. ஒரு பக்கத்தை மறைத்தால் காளை; மறு பக்கத்தை மறைத்தால் யானை."], "r": ["tm", "wt"]},
+{"t": ["From an inch to a cubit", "அங்குலம் முதல் முழம் வரை"], "x": ["The pillars are full of tiny scenes, and Ganesha dances on one no bigger than your palm. In a niche stands Shiva as half a woman, with three faces.", "தூண்கள் முழுதும் சின்னஞ்சிறு காட்சிகள்; உள்ளங்கை அளவில் ஆடும் விநாயகர். மாடத்தில் மூன்று முகம் கொண்ட அர்த்தநாரி."], "r": ["tm", "wt"]},
+{"t": ["108 singers", "108 ஓதுவார்கள்"], "x": ["On the south wall of the court are the 108 men who sang the Thevaram hymns, each with his name.", "பிராகாரத்தின் தெற்குச் சுவரில் தேவாரம் ஓதிய 108 பேரின் உருவங்கள், ஒவ்வொருவர் பெயருடன்."], "r": ["sb"]}
+],
+"verse":{"ta": "ஒருமருங்குடைய மூலநாயகியொ\nடொற்றை வெள்ளைவிடை யூர்திமேல்\nஇருமருங்குமறை தொழவெழுந்தருளி\nயிராசராசபுரி யீசரே.", "en": "With the first Mother, who owns one half of him, he came riding on his one white bull, the Vedas bowing on either side: the Lord of Rajarajapuri.", "by": ["Ottakuttar, poet of this king’s court, Takkayagapparani 778. Translated for this guide.", "ஒட்டக்கூத்தர், இம்மன்னரின் அவைப்புலவர், தக்கயாகப்பரணி 778."], "r": ["pm", "tm"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The elephant who lost his white", "வெண்மை இழந்த யானை"], "x": ["Airavata, Indra’s white elephant, lost his colour through a curse of the sage Durvasa. He came here and prayed to Shiva, and turned white again. You can meet him once more at Swamimalai, where he stands before Murugan.", "துர்வாச முனிவரின் சாபத்தால் நிறம் இழந்தது இந்திரனின் வெள்ளை யானை ஐராவதம். இங்கே சிவனை வழிபட்டு மீண்டும் வெண்மை பெற்றது. சுவாமிமலையில் முருகன் முன் நிற்பதும் அதே யானை."], "r": ["tm", "dms"], "go": ["swamimalai"]},
+{"g": "legend", "k": "trad", "t": ["Death is cooled", "எரிச்சல் தணிந்த எமன்"], "x": ["A sage’s anger set Yama, the god of death, burning from within. He went from temple to temple. Here Shiva struck the ground with his trident, and Yama bathed in the water that sprang up and was cool again.", "முனிவரின் கோபத்தால் எமனுக்கு உடலெல்லாம் எரிச்சல். தலம் தலமாக அலைந்து இங்கே வந்தார். சிவன் சூலத்தால் குத்தியதும் ஊற்று எழுந்தது; அதில் நீராடிக் குளிர்ந்தார் எமன்."], "r": ["tm"], "go": []},
+{"g": "history", "k": "rec", "t": ["The poet and the chisel", "கவிஞரும் உளியும்"], "x": ["Sekkizhar told the lives of the 63 saints in verse, at the court of this king’s father. The son had them cut in stone. The hymn that names all 63 was first sung at Thiruvarur.", "அறுபத்து மூவர் வரலாற்றைக் கவிதையில் சொன்னார் சேக்கிழார்; இம்மன்னரின் தந்தையின் அவைப்புலவர் அவர். மகன் அதையே கல்லில் செதுக்க வைத்தார். அறுபத்து மூவர் பெயரையும் சொல்லும் பதிகம் முதலில் ஒலித்தது திருவாரூரில்."], "r": ["sb", "sbt"], "go": ["thiruvarur"]},
+{"g": "history", "k": "rec", "t": ["A guardian taken in war", "போரில் கொண்டுவந்த காவலர்"], "x": ["A stone doorkeeper stood here with a line cut on his base: brought by the king after he burned Kalyanapuram. That was the Chalukya capital, sacked about a century before this temple was built. He now stands in the Thanjavur Art Gallery.", "இங்கே நின்ற ஒரு துவாரபாலகரின் பீடத்தில் ‘கல்யாணபுரம் எறிந்து கொண்டுவந்த துவாரபாலகர்’ என்று எழுதியுள்ளது. சாளுக்கியத் தலைநகர் அது; அந்த வெற்றி இக்கோயிலுக்கு ஒரு நூற்றாண்டு முந்தையது. இப்போது அவர் தஞ்சைக் கலைக்கூடத்தில்."], "r": ["sb"], "go": []},
+{"g": "history", "k": "rec", "t": ["Cosmos", "காஸ்மோஸ்"], "x": ["The astronomer Carl Sagan came here for his television series Cosmos, shown in 1980. In its tenth part he tells of Shiva as lord of the universe.", "1980-இல் வெளிவந்த ‘காஸ்மோஸ்’ தொலைக்காட்சித் தொடருக்காக இங்கே வந்தார் வானியலாளர் கார்ல் சேகன். அதன் பத்தாம் பகுதியில், பிரபஞ்சத்தின் இறைவனாகச் சிவனைப் பற்றிப் பேசுகிறார்."], "r": ["wp"], "go": []}
+],
+"links":[
+{"id": "chola", "n": ["Chola temples", "சோழர் கோயில்கள்"], "c": "chola"},
+{"id": "tale", "n": ["Chariots of stone", "கல் தேர்கள்"], "p": [["sarangapani", "A shrine built as a chariot, not far off in time or place.", "கருவறையே தேர்; காலத்தாலும் இடத்தாலும் அருகில்.", "3.5"], ["melakadambur", "Fifty years older, and the first of them.", "ஐம்பது ஆண்டு மூத்தது; இவற்றுள் முதலாவது.", "42.5"], ["chidambaram", "The Dance Hall there is drawn by horses too.", "அங்கே நிருத்த சபையையும் குதிரைகள் இழுக்கின்றன.", "70"]], "r": ["sb", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["kumbeswarar", "The pot of nectar.", "அமுதக் குடம்.", "3"], ["swamimalai", "Murugan, his father’s teacher.", "தகப்பன்சாமி முருகன்.", "5"], ["thirunageswaram", "The temple of Rahu.", "ராகு தலம்.", "9.5"], ["alangudi", "The temple of Jupiter.", "குரு தலம்.", "18.5"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["The three great Chola temples", "மூன்று சோழப் பெருங்கோயில்கள்"], "km": 71, "mode": "driving", "x": ["One way, from father to son to great-great-grandson. All three are on UNESCO’s World Heritage list. From the last it is 39 km to Chidambaram.", "ஒரு வழி. மூன்றும் யுனெஸ்கோ உலகப் பாரம்பரியச் சின்னங்கள். கடைசிக் கோயிலிலிருந்து சிதம்பரம் 39 கி.மீ."], "r": ["osm", "wp"], "s": [["thanjavur", 0], ["darasuram", 36], ["gangaikonda", 35]]},
+{"n": ["Half a day round Kumbakonam", "கும்பகோணத்தைச் சுற்றி அரை நாள்"], "km": 27, "mode": "driving", "x": ["Murugan on his built hill, the stone chariot of Darasuram, and Rahu. Start at Swamimalai: it opens the earliest.", "கட்டிய மலையில் முருகன், தாராசுரத்தின் கல் தேர், ராகு. சுவாமிமலையில் தொடங்குங்கள்; முதலில் திறப்பது அதுவே."], "r": ["osm"], "s": [["kumbeswarar", 0], ["swamimalai", 6], ["darasuram", 5], ["thirunageswaram", 9], ["kumbeswarar", 7]]}
+],
+"reach":{"rail": {"x": ["Darasuram has a halt on the main line, about 600 metres from the old gate on foot. Kumbakonam (KMU), the big station, is 5.7 km away by road.", "முதன்மைப் பாதையில் தாராசுரம் ரயில் நிறுத்தம்; பழைய வாயில் நடந்து சுமார் 600 மீட்டர். பெரிய நிலையமான கும்பகோணம் (KMU) சாலை வழி 5.7 கி.மீ."], "r": ["osm"], "line": "main"}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Kumbakonam", "கும்பகோணம்", 4, "Kumbakonam, Tamil Nadu"], ["Thanjavur", "தஞ்சாவூர்", 35, "Thanjavur, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 39, "Mayiladuthurai, Tamil Nadu"], ["Thiruvarur", "திருவாரூர்", 43, "Thiruvarur, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 71, "Chidambaram, Tamil Nadu"], ["Tiruchirappalli", "திருச்சிராப்பள்ளி", 90, "Tiruchirappalli, Tamil Nadu"], ["Chennai", "சென்னை", 270, "Chennai, Tamil Nadu"]]}, "air": {"x": ["Tiruchirappalli airport is about 89 km by road.", "திருச்சி விமான நிலையம் சாலை வழி சுமார் 89 கி.மீ."], "r": ["osm"]}},
+"more":[
+{"k": "watch", "t": ["The sculptures, a film", "சிற்பங்கள், ஒரு படம்"], "u": "https://www.youtube.com/watch?v=SnT4JvZCrz4"},
+{"k": "watch", "t": ["The architecture, a film", "கட்டடக்கலை, ஒரு படம்"], "u": "https://www.youtube.com/watch?v=Vov2Xz7D6i8"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/ஐராவதேசுவரர்_கோயில்"}
+],
+"refs":{
+"tm": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari, vol. 3, Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_3/004-033", "book"],
+"wp": ["Airavatesvara Temple, Wikipedia", "https://en.wikipedia.org/wiki/Airavatesvara_Temple", "ency"],
+"wt": ["Airavatesvara Temple, Tamil Wikipedia", "https://ta.wikipedia.org/wiki/ஐராவதேசுவரர்_கோயில்", "ency"],
+"sb": ["S. R. Balasubrahmanyam, Later Chola Temples", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212035.html", "study"],
+"sbp": ["S. R. Balasubrahmanyam, Later Chola Temples: the scenes on the walls", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212036.html", "study"],
+"hr": ["Airavateswarar Temple, HR&CE Department", "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=14052&action=pooja_info", "gov"],
+"asi": ["Great Living Chola Temples, Archaeological Survey of India", "https://asi.nic.in/pages/WorldHeritageCholaTemples", "gov"],
+"dtd": ["After 22-year gap, consecration prep for Airavatesvara temple begins, DT Next, 18 June 2026", "https://www.dtnext.in/news/tamilnadu/after-22-year-gap-consecration-prep-for-airavatesvara-temple-begins", "news"],
+"pm": ["Ottakuttar, Takkayagapparani with the old commentary, Project Madurai", "https://projectmadurai.org/pm_etexts/pdf/pm1038.pdf", "book"],
+"dms": ["Swaminatha Swamy Temple, Swamimalai, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=720", "press"],
+"sbt": ["S. R. Balasubrahmanyam, Early Chola Temples", "https://www.wisdomlib.org/south-asia/book/early-chola-temples/d/doc210313.html", "study"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/10.9484/79.35655", "map"]
+}
+}
