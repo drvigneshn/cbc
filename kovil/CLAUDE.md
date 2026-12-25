@@ -1,7 +1,8 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. The 16 temples of Chidambaram and Sirkazhi have full guides; the other 42 are short entries.
+It grows area by area. The 28 temples of Chidambaram and Sirkazhi, and of Kumbakonam and Thanjavur, have full guides; the
+other 30 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -48,6 +49,10 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
   the temple's custom gives (Vadalur, Melakadambur, Thirunallar).
 - `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
   in `index.html` (`seven`, `moon`, `nandi`). One in a guide at the most, and only where the temple is known for it.
+- On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
+  moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
+- `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
+  put in, as at Suryanar Kovil. Leave it out if the station is on neither.
 - `links` are groups of connected temples: `town`, a story trail, a circuit (`c`), those tied by a story, those nearby.
   The first group that is not `town` is open. Each temple says in a few words what ties it.
 - `go` on a story leads to another temple. The text of the story must say why.
@@ -58,7 +63,8 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `srcnote` says on what day the pages were read, and which could only be read through web search.
 - Healing is told as what people believe, never as a promise.
 - A label on a town map is `[x, y, name, anchor, dx, dy, dot]`: `x` and `y` in metres, `dx` and `dy` already in the drawing's
-  own units. Look at it in both languages: Tamil names are longer and cover the streets first.
+  own units. An eighth item is the id of the temple that the label stands for, when it goes by another name there. Look at
+  the map in both languages: Tamil names are longer and cover the streets first.
 
 ### The diary
 A visitor's own notes and photos. They are kept in the browser (IndexedDB `kovil-thunai`, stores `visits` and `photos`) and
@@ -124,8 +130,9 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 
 ## Still to do
 - The Wikipedia articles, for the guides and for every short entry, were opened and read in full on 24 and 25 December
-  2026. So was every other page the 15 newer guides rest on, except those of the HR&CE Department. The guide to Chidambaram
-  itself is older: its other sources were read through web search summaries. Open them and correct the texts.
+  2026. So was every other page the 27 newer guides rest on, except those of the HR&CE Department and the few that a guide
+  names in its `srcnote`. The guide to Chidambaram itself is older: its other sources were read through web search
+  summaries. Open them and correct the texts.
 - Opening hours: the HR&CE Department's site refuses automated visits, so its hours were read through web search. Open
   each page and compare. Twelve temples have no official source yet: thillai-kali, ilamaiyakkinar, thirunaraiyur,
   melakadambur, srimushnam, sirkazhi, thiruppunkur, keezhaperumpallam, suriyanar, kanjanur, avudaiyarkoil, kudumiyanmalai.
@@ -139,8 +146,7 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-Kumbakonam and Thanjavur, Tiruchirappalli, Chennai with Kanchipuram and Tiruvannamalai, Madurai with Palani, Rameswaram
-and the far south, Coimbatore.
+Tiruchirappalli, Chennai with Kanchipuram and Tiruvannamalai, Madurai with Palani, Rameswaram and the far south, Coimbatore.
 
 Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,
 the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdomlib.org (inscriptions), Project Madurai

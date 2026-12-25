@@ -91,7 +91,7 @@ One of each. Before adding a look, use one of these.
 | `.bar`, `.nav` | the places of the app: on a phone in the bar at the bottom, from 740 px in the title bar. The same words, the same order |
 | `.bar.do`, `.btns.wide` | what to do at a temple: on a phone in the bar, from 740 px under the name. The main one is a `.btn`, the others are `.tab`, a drawing over a word |
 | `.row` in `.list` | one temple, everywhere the same. `.row` alone is a temple; the loading rows are `.skr` |
-| `.facts` | name and value, one to a line |
+| `.facts` | name and value, one to a line. With `.week` the names are the days of the week, and today carries a `.tag` |
 | `.state`, `.inw`, `.day`, `.why` | the hours: open or not, the hours in words, the day drawn, the sources |
 | `.shot` | a photo with its credit |
 | `.ref` | the number of a source |

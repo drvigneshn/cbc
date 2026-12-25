@@ -2,6 +2,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const U = process.env.KOVIL, part = process.argv[2], T = JSON.parse(fs.readFileSync(__dirname + '/../../data/temples.json', 'utf8')), G = JSON.parse(fs.readFileSync(__dirname + '/../../data/chidambaram.json', 'utf8'));
+// a temple that is still a short entry, in a circuit drawn as one line; none is left once every temple has its guide
+const bare = T.temples.filter(t => !t.guide).map(t => t.id), RING = T.circuits.find(c => c.path?.length > 1 && c.st.some(s => bare.includes(s[0]))), SHORT = RING?.st.map(s => s[0]).find(i => bare.includes(i));
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 (async () => {
@@ -72,7 +74,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     for (const t of T.temples) { await p.evaluate(h => { location.hash = h; }, t.id); await p.waitForFunction(x => document.querySelector('#page h1')?.textContent.replace('\u00a0', ' ') === x, t.n[L]);
       const k = await p.$eval('#page h1', e => broken(e.firstChild)); if (k.length) bad.push(k[0]); }
     // the names in lists, in trips and along the railway
-    for (const u of ['list', 'today', 'suriyanar', 'chidambaram']) { await p.evaluate(h => { location.hash = h; }, u); await p.waitForSelector(u === 'list' ? '#rows .row' : u === 'today' ? '#near .row' : u === 'chidambaram' ? '#town svg' : '#page .con .row'); if (u === 'list') await p.selectOption('#from', 'Chennai'); await p.waitForTimeout(120);
+    for (const u of ['list', 'today', SHORT, 'chidambaram'].filter(Boolean)) { await p.evaluate(h => { location.hash = h; }, u); await p.waitForSelector(u === 'list' ? '#rows .row' : u === 'today' ? '#near .row' : u === 'chidambaram' ? '#town svg' : '#page .con .row'); if (u === 'list') await p.selectOption('#from', 'Chennai'); await p.waitForTimeout(120);
       bad.push(...await p.evaluate(() => [...document.querySelectorAll('.row .n,.rail a,.rail b,.rail .me')].filter(e => e.getClientRects().length).flatMap(e => [...e.childNodes].filter(t => t.nodeType === 3).flatMap(broken)))); }
     // the name on the card of the map
     await p.evaluate(() => { location.hash = 'map'; }); await p.waitForSelector('#smap svg .pin');
@@ -107,7 +109,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     const y = q => p.evaluate(q => Math.round(document.querySelector(q).getBoundingClientRect().top), q);
     await p.fill('#q', 'palani'); await p.waitForFunction(() => document.querySelectorAll('#rows .row').length < 9); ok(await p.isHidden('#chips') && await y('#rows .row') - await y('.find') < 180, 'a result is in sight while typing'); await p.fill('#q', ''); await p.waitForSelector('#chips', { state: 'visible' });
     const a = await y('#chips'); await p.click('#chips [data-c=graha]'); await p.waitForTimeout(150); ok(await y('#chips') === a && await p.locator('#circ h2').innerText() === 'Nine planets' && await y('#circ') > a, 'a circuit opens below its chip and nothing jumps');
-    await p.evaluate(() => { location.hash = 'suriyanar'; }); await p.click('#page a[href="#circuit-graha"]'); await p.waitForSelector('.peek.circ', { state: 'visible' }); await p.waitForTimeout(150); ok(await p.locator('#smap .ln path').count() === 1 && await p.evaluate(() => document.activeElement.matches('.peek.circ')), 'a link to a circuit opens it on the map, the focus on its card');
+    await p.evaluate(h => { location.hash = h; }, SHORT || 'circuit-graha'); if (SHORT) await p.click(`#page a[href="#circuit-${RING.id}"]`); await p.waitForSelector('.peek.circ', { state: 'visible' }); await p.waitForTimeout(150); ok(await p.locator('#smap .ln path').count() === 1 && await p.evaluate(() => document.activeElement.matches('.peek.circ')), 'a link to a circuit opens it on the map, the focus on its card');
     await p.context().close();
   }
   console.log('floor ' + part, n - bad, 'passed', bad, 'failed'); await b.close(); process.exit(bad ? 1 : 0);
