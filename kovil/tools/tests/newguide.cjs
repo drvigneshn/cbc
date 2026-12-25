@@ -8,9 +8,9 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 // the smallest guide allowed: no bronze, curtain, walk, plan, verse, stories, trips or checks
 const M = T.temples.filter(t => !t.guide).pop(), ME = [M.m[0], M.m[1], 250, 1, M.id];
 const mini = { id: M.id, checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], puja: ['05:00'], pujar: ['b'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
-  reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: [...G.reach.rail.line.slice(0, 3), ME] }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
+  reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: [...T.rail.line.slice(0, 3), ME] }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
   stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', 'palani'] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
-const T2 = JSON.parse(JSON.stringify(T)); Object.assign(T2.temples.find(t => t.id === M.id), { guide: 1, o: { h: [['hr', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
+const T2 = JSON.parse(JSON.stringify(T)); (T2.ties.palani ??= []).push(M.id); Object.assign(T2.temples.find(t => t.id === M.id), { guide: 1, o: { h: [['hr', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
 (async () => {
   const b = await chromium.launch();
   const mk = async (o = {}) => {

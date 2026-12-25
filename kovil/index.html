@@ -462,6 +462,12 @@ p.been{margin:var(--s2) 0 0}
 .open .cl,.open .cr{transform:scaleX(.13)}
 .vil{opacity:0;transition:opacity 1.2s .5s}
 .open .vil{opacity:1}
+.sc{transform-box:fill-box;transform-origin:left;transition:transform 1.1s cubic-bezier(.65,0,.25,1) calc((6 - var(--i))*.18s)}
+.open .sc{transform:translateX(calc(var(--i)*9px)) scaleX(.036);transition-delay:calc(var(--i)*.4s)}
+.mo{transform:translate(180px,215px) scale(.07);opacity:0;transition:transform 1.8s cubic-bezier(.3,.6,.3,1),opacity .3s}
+.open .mo{transform:none;opacity:1}
+.nd{transition:transform 1.8s cubic-bezier(.65,0,.25,1)}
+.open .nd{transform:translate(96px,10px)}
 .fl{animation:fl 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
 
@@ -487,8 +493,10 @@ p.been{margin:var(--s2) 0 0}
 .plan .me{fill:var(--link);stroke:var(--bg);stroke-width:2.5}
 .town{margin-bottom:var(--s4)}
 .stops{list-style:none;margin:0;padding:0}
-.stops li>button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);align-items:center;width:100%;min-height:46px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font-weight:700;text-align:start;line-height:1.35}
-.stops li>button i{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--soft);font-size:var(--t2);font-style:normal}
+.stops li>:is(button,h3){display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);align-items:center;width:100%;min-height:46px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font-size:var(--t3);font-weight:700;text-align:start;line-height:1.35}
+.stops.all{columns:2 24rem;column-gap:44px;margin:var(--s4) 0}
+.stops.all li{break-inside:avoid}
+.stops li i{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--soft);font-size:var(--t2);font-style:normal}
 .stops li>button[aria-expanded=true] i{background:var(--wall);color:#fff}
 .stops div{padding:0 0 var(--s3) calc(2rem + var(--s3))}
 .stops div p{margin:0}
@@ -530,6 +538,7 @@ p.been{margin:var(--s2) 0 0}
 .rail .km{order:2;font-size:var(--t2);color:var(--mute);font-weight:600;white-space:nowrap}
 .rail .me{font-size:var(--t4);font-weight:800}
 .rail a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.rail .me a{font-weight:800}
 .trip .rail{font-size:var(--t2)}.trip .km{font-size:var(--t1)}
 table{border-collapse:collapse;width:100%;margin:var(--s2) 0 10px}
 th,td{text-align:start;padding:9px 8px 9px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.35}
@@ -674,7 +683,7 @@ const W={
  trad:['Tradition','மரபு'],rec:['On record','சான்று உண்டு'],diff:['Accounts differ','கருத்து வேறுபாடு'],
  prev:['Back','முந்தைய'],nxt:['Next stop','அடுத்த இடம்'],again:['Start again','மீண்டும் தொடங்கு'],
  train:['By train','ரயிலில்'],bus:['By bus','பேருந்தில்'],bycar:['By car','காரில்'],air:['By air','விமானத்தில்'],
- stn:['Station','ரயில் நிலையம்'],bst:['Bus stand','பேருந்து நிலையம்'],
+ mapof:['Map, drawn to scale','அளவுப்படி வரைந்த வரைபடம்'],
  route:['Open route in Google Maps','கூகுள் மேப்ஸில் வழி'],total:['{n} km in all','மொத்தம் {n} கி.மீ.'],km:['{n} km','{n} கி.மீ.'],inside:['inside','உள்ளே'],
  more:['More to watch and read','மேலும் பார்க்க, படிக்க'],allsrc:['Show all {n} sources','{n} ஆதாரங்களையும் காட்டு'],festday:['Festival today, so the hours may differ.','இன்று திருவிழா; நேரம் மாறலாம்.'],gm:['Open directions in Google Maps','கூகுள் மேப்ஸில் வழி'],
  opensrc:['Open source','ஆதாரத்தைத் திற'],close:['Close','மூடு'],source:['Source','ஆதாரம்'],
@@ -783,8 +792,10 @@ const wait=n=>`<div aria-hidden="true">${`<div class="skr"><span class="th sk"><
 
 let DATA,GEO,GUIDE,PLAN,T={};
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-/* A full guide is data/<id>.json. "plan":true in it adds data/<id>-plan.json, the scale drawings. */
-const kept={},load=id=>kept[id]??=get(`data/${id}.json`).then(async g=>[g,g.plan?await get(`data/${id}-plan.json`):null]).catch(e=>{delete kept[id];throw e});
+/* A full guide is data/<id>.json. "plan":true in it adds data/<id>-plan.json, the scale drawings; "plan":"<id>" shares the town map of another temple. */
+const kept={},load=id=>kept[id]??=get(`data/${id}.json`).then(async g=>[g,g.plan?await get(`data/${g.plan===true?id:g.plan}-plan.json`):null]).catch(e=>{delete kept[id];throw e});
+// a guide opened once is there without a signal, its photos too (the service worker keeps what is fetched)
+const keepPhotos=G=>navigator.serviceWorker?.controller&&!navigator.connection?.saveData&&setTimeout(()=>(function img(v){for(const q of Object.values(v))if(q&&typeof q==='object'){q.src&&fetch(q.src).catch(()=>{});img(q)}})(G),3e3);
 
 const cv=document.createElement('canvas').getContext('2d');
 /* How wide a line a name needs, in ems: its longest word, or more if it takes that much to fit three lines. */
@@ -940,6 +951,7 @@ const partOf=t=>{const C=DATA.circuits.filter(c=>!c.star&&c.st.some(s=>s[0]===t.
 const readOn=t=>`<p class="up">${t.wiki?`<a class="more" href="${esc(wp(t.wiki))}"${OUT}>${I.read}${w('wiki')}</a>`:''}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.n[L])}"${OUT}>${I.watch}${w('yt')}</a></p>`;
 const srcList=t=>`<h2 class="t3 up">${w('sources')}</h2>
   <ul class="refs nn">${t.src.map(q=>q==='wiki'?[[t.wiki].flat()[0]+', Wikipedia',wp([t.wiki].flat()[0]),'ency']:q).map(q=>`<li><div><a href="${esc(q[1])}"${OUT}>${esc(q[0])}</a><span>${X(TYPE[q[2]])}</span></div></li>`).join('')}</ul>`;
+const nearMap=t=>{const near=nearest(t).map(n=>n.o.id),m=stateMap($('#pmap'),{pick:i=>i&&i!==t.id&&(location.hash=i)});m.show({hot:[t.id,...near],fit:[t.id,...near],anim:false});m.select(t.id)};
 const linkWith=(t,g)=>{const p=(g.links||[]).flatMap(l=>l.p||[]).find(p=>p[0]===t.id),st=(g.stories||[]).filter(s=>(s.go||[]).includes(t.id)),me=T[g.id];
  return p||st.length?`<h2 class="t5 up">${w('link',X(me.m))}</h2>${p?`<p>${esc(x([p[1],p[2]]))}</p>`:''}
   <div class="chips">${st.map(s=>`<a class="chip go" href="#${g.id}-stories">${gop()}${X(s.t)}</a>`).join('')||`<a class="chip go" href="#${g.id}">${gop()}${X(me.n)}</a>`}</div>`:''};
@@ -964,9 +976,9 @@ function shortPage(t){
   <h2>${w('nearby')}</h2><p class="mute small">${w('straight')}</p>
   ${t.img?`<div class="con"><ul class="list">${rows}</ul><div class="map" id="pmap"></div></div>`:`<ul class="list cols">${rows}</ul>`}
  </div></section>`;
- const m=stateMap($('#pmap'),{pick:i=>i&&i!==t.id&&(location.hash=i)});m.show({hot:[t.id,...near.map(n=>n.o.id)],fit:[t.id,...near.map(n=>n.o.id)],anim:false});m.select(t.id);tick();
+ nearMap(t);tick();
  // full guides that mention this temple
- Promise.allSettled(DATA.temples.filter(q=>q.guide).map(q=>load(q.id))).then(R=>{const b=$('#tie');if(cur!==t.id||!b)return;
+ Promise.allSettled((DATA.ties[t.id]||[]).map(load)).then(R=>{const b=$('#tie');if(cur!==t.id||!b)return;
   b.innerHTML=R.flatMap(r=>r.value?[linkWith(t,r.value[0])]:[]).join('')})}
 
 /* ---------- the full guide, in three parts ---------- */
@@ -977,7 +989,10 @@ const HAS={acts:'acts',secret:'rahas',walk:'walk',verse:'verse',stories:'stories
 const GROUND={acts:'gold read',secret:'dark',verse:'verse'};
 const partFor=s=>Object.keys(PARTS).find(k=>k===s||PARTS[k].includes(s))||'before';
 const inPart=k=>PARTS[k].filter(s=>!HAS[s]||GUIDE[HAS[s]]);
-const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${media(f.m)}</div>`).join('')}</div>`;
+// the next three of the days worked out beforehand for something that comes round, such as Pradosham
+const next3=D=>{const A=D.filter(d=>gap(ist().d,d)>=0).slice(0,3);return A.length?`<p class="times">${w('next')}: ${A.map(d=>`<span class="ib">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</span>`).join(', ')}</p>`:''};
+const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${f.d?next3(f.d):''}${media(f.m)}</div>`).join('')}</div>`;
+const facts=A=>A.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('');
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
   <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
 const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span>${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
@@ -990,20 +1005,20 @@ const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos
 // the inside of each section
 const PART={
  glance:(t,G)=>`<h2>${w('glance')}</h2><div${G.view?' class="gl"':''}>${shot(G.view)}
-  <dl class="facts">${G.facts.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('')}${officeOf(t)}</dl></div>`,
- when:(t,G)=>`<h2>${w('when')}</h2><div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
-  <h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>
+  <dl class="facts">${facts(G.facts)}${officeOf(t)}</dl></div>`,
+ when:(t,G,E=coming(t))=>`<h2>${w('when')}</h2><div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
+  ${G.puja?`<h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>`:''}
   ${blocks(G.tips)}
-  <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${dates(coming(t))}<p class="mute small">${X(G.festnote)}</p>`,
- reach:(t,{reach:R,gate})=>`<h2>${w('reach')}</h2><div class="cols2">
-  <div><h3>${w('train')}</h3><p>${cite(R.rail.x,R.rail.r)}</p>
-   <div class="scroll"><table><thead><tr>${R.rail.h.map(h=>`<th>${X(h)}</th>`).join('')}</tr></thead><tbody>${R.rail.t.map(r=>`<tr><td>${X(r[1])}<br><span class="mute small">${r[0]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
-   <p class="small">${cite(R.rail.n,R.rail.tr)}</p>${media(R.rail.m)}</div>
-  <div><ol class="rail">${R.rail.line.map(s=>`<li class="${s[3]?'hot':''}"><span class="km">${w('km',s[2])}</span><span class="${s[4]===t.id?'me':''}">${s[4]&&s[4]!==t.id?`<a href="#${s[4]}">${esc(s[L])}</a>`:esc(s[L])}</span></li>`).join('')}</ol></div>
-  <div>${PLAN?.town?'<div class="town" id="town"></div>':''}<h3>${w('bus')}</h3><p>${cite(R.bus.x,R.bus.r)}</p></div>
-  <div><h3>${w('bycar')}</h3><p>${cite(R.car.x,R.car.r)}</p>
-   <div class="bars">${R.car.d.map(d=>`<a href="${esc(gmap(gate,'driving',[],d[3]))}"${OUT}>${esc(d[L])}</a><div style="width:${(d[2]/Math.max(...R.car.d.map(e=>e[2]))*100).toFixed(1)}%">${w('km',d[2])}</div>`).join('')}</div>
-   <h3 class="up">${w('air')}</h3><p>${cite(R.air.x,R.air.r)}</p></div></div>
+  <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${E.length?dates(E):''}${G.year?`<dl class="facts year">${facts(G.year)}</dl>`:''}${G.festnote?`<p class="mute small">${X(G.festnote)}</p>`:''}`,
+ reach:(t,{reach:{rail:Q,bus,car,air},gate},line=Q.line==='main'?DATA.rail.line:Q.line,far=Math.max(...car.d.map(d=>d[2])))=>`<h2>${w('reach')}</h2><div class="cols2">
+  <div><h3>${w('train')}</h3><p>${cite(Q.x,Q.r)}</p>
+   ${Q.t?`<div class="scroll"><table><thead><tr>${Q.h.map(h=>`<th>${X(h)}</th>`).join('')}</tr></thead><tbody>${Q.t.map(r=>`<tr><td>${X(r[1])}<br><span class="mute small">${r[0]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>`:''}
+   <p class="small">${cite(Q.n||DATA.rail.n,Q.tr)}</p>${media(DATA.rail.m)}</div>
+  ${line?`<div><ol class="rail">${line.map(s=>{const here=s[4]===t.id||t.stn[0].startsWith(s[0]);return`<li class="${s[3]||here?'hot':''}"><span class="km">${w('km',s[2])}</span><span class="${here?'me':''}">${s[4]&&s[4]!==t.id?`<a href="#${s[4]}">${esc(s[L])}</a>`:esc(s[L])}</span></li>`}).join('')}</ol></div>`:''}
+  ${PLAN?.town||bus?`<div>${PLAN?.town?'<div class="town" id="town"></div>':''}${bus?`<h3>${w('bus')}</h3><p>${cite(bus.x,bus.r)}</p>`:''}</div>`:''}
+  <div><h3>${w('bycar')}</h3><p>${cite(car.x,car.r)}</p>
+   <div class="bars">${car.d.map(d=>`<a href="${esc(gmap(gate,'driving',[],d[3]))}"${OUT}>${esc(d[L])}</a><div style="width:${(d[2]/far*100).toFixed(1)}%">${w('km',d[2])}</div>`).join('')}</div>
+   ${air?`<h3 class="up">${w('air')}</h3><p>${cite(air.x,air.r)}</p>`:''}</div></div>
   <h3 class="up">${w('gm')}</h3><div class="btns"><a class="btn" href="${esc(gmap(gate))}"${OUT}>${w('car')}</a><a class="btn line" href="${esc(gmap(gate,'transit'))}"${OUT}>${w('transit')}</a><a class="btn line" href="${esc(gmap(gate,'walking'))}"${OUT}>${w('foot')}</a></div>`,
  trips:(t,G)=>`<h2>${w('trips')}</h2><div class="trips scroll">${G.trips.map(r=>trip(t,r)).join('')}</div>`,
  acts:(t,G)=>`<div class="h"><h2>${X(G.acts.t)}</h2><p>${cite(G.acts.x,G.acts.r)}</p></div>
@@ -1013,10 +1028,10 @@ const PART={
  special:(t,G)=>`<h2>${w('special')}</h2>${blocks(G.special)}`,
  secret:(t,G)=>`<div class="two"><div><h2>${X(G.rahas.t)}</h2><p>${cite(G.rahas.x,G.rahas.r)}</p>
   <div class="btns"><button class="btn" type="button" id="cu" aria-pressed="false">${X(G.rahas.b)}</button></div><p class="small note">${X(G.rahas.n)}</p></div>
-  <button class="stage" type="button" id="stage" aria-label="${X(G.rahas.b)}">${curtain()}</button></div>`,
- walk:(t,G)=>`<h2>${X(G.walk.t)}</h2><p>${X(G.walk.x)}</p>
-  <div class="walk"><div id="plan"></div><div><div class="step2"><button class="btn line" type="button" id="wp">${w('prev')}</button><button class="btn" type="button" id="wn">${w('nxt')}</button></div>
-  <ol class="stops" id="stops"></ol>${media(G.walk.m)}</div></div>`,
+  <button class="stage" type="button" id="stage" aria-label="${X(G.rahas.b)}">${(SCENE[G.rahas.k]||curtain)()}</button></div>`,
+ // a walk drawn on the plan, or where there is no plan the order of worship as a list
+ walk:(t,{walk:K})=>`<h2>${X(K.t)}</h2><p>${cite(K.x,K.r)}</p>`+(K.path?`<div class="walk"><div id="plan"></div><div><div class="step2"><button class="btn line" type="button" id="wp">${w('prev')}</button><button class="btn" type="button" id="wn">${w('nxt')}</button></div>
+  <ol class="stops" id="stops"></ol>${media(K.m)}</div></div>`:`<ol class="stops all">${K.s.map((s,i)=>`<li><h3><i>${i+1}</i><span>${X(s.n)}</span></h3><div>${shot(s.img)}<p>${cite(s.x,s.r)}</p></div></li>`).join('')}</ol>${media(K.m)}`),
  verse:(t,{verse:v})=>`<blockquote><p class="t" lang="ta">${esc(v.ta)}</p><p lang="en">${esc(v.en)}</p><p class="small">${X(v.by)}</p>${media(v.m)}</blockquote>`,
  stories:(t,G)=>`<h2>${w('stories')}</h2><div class="cols2">${['legend','history'].map(g=>[g,G.stories.filter(s=>s.g===g)]).filter(a=>a[1].length).map(([g,A])=>`<div><h3>${w(g==='legend'?'legends':g)}</h3>${A.map(story).join('')}</div>`).join('')}</div>`,
  linked:(t,G)=>`<h2>${w('linked')}</h2><div class="chips scroll" id="lc">${G.links.map(l=>`<button class="chip" type="button" data-l="${l.id}">${X(l.n)}</button>`).join('')}</div>
@@ -1024,15 +1039,15 @@ const PART={
  checks:(t,G)=>`<h2>${w('checks')}</h2>`+G.checks.map(c=>`<div class="chk"><div class="v ${c.k}">${X(c.v)}</div><p class="c">${X(c.c)}</p><p>${cite(c.x,c.r)}</p></div>`).join(''),
  sources:(t,G)=>{const N=Object.keys(NUM);return`<h2>${w('sources')}</h2><p class="mute">${X(G.srcnote).replace('{n}',N.length)}</p>
   <details${innerWidth>=740?' open':''}><summary class="chip">${w('allsrc',N.length)}</summary><ol class="refs">${N.map(k=>`<li><b>${NUM[k]}</b><div><a href="${esc(G.refs[k][1])}"${OUT}>${esc(G.refs[k][0])}</a><span>${X(TYPE[G.refs[k][2]])}</span></div></li>`).join('')}</ol></details>
-  <h3 class="up">${w('more')}</h3>${media(G.more)}`}
+  ${G.more.length?`<h3 class="up">${w('more')}</h3>${media(G.more)}`:''}`}
 };
 // what a section needs once it is on the page
-const START={acts,secret:theCurtain,walk:theWalk,linked:theLinks,reach:t=>PLAN?.town&&theTown(t)};
+const START={acts,secret:theCurtain,walk:()=>GUIDE.walk.path&&theWalk(),linked:theLinks,reach:t=>PLAN?.town&&theTown(t)};
 const coming=t=>DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);
-function fullPage(t,sec){const G=GUIDE,pic=G.acts?`<img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">`:shot(G.photo,1);NUM={};
+function fullPage(t,sec){const G=GUIDE,face=G.photo||t.img,pic=G.acts?`<img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">`:face?shot(face,1):'<div class="map" id="pmap"></div>';NUM={};
  // the numbers follow the order in which the sources first appear, part after part
  const R=G.reach,r=A=>(A||[]).map(f=>f.r);
- [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),R.rail.r,R.rail.tr,R.bus.r,R.car.r,R.air.r,...r(G.trips),...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo.r,G.rahas?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
+ [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),...r(G.year),R.rail.r,R.rail.tr,R.bus?.r,R.car.r,R.air?.r,...r(G.trips),G.walk?.r,...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo?.r,G.rahas?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
  document.title=x(t.n)+' | Kovil Thunai';actBar(t,G.gate);
  $('#page').innerHTML=`<div class="hero gold${G.acts?' cut':''}"><div class="view">${pic}</div>
   <div class="txt">${backTo()}${nameOf(t)}<p class="alt">${other(t.n)}</p>
@@ -1040,11 +1055,11 @@ function fullPage(t,sec){const G=GUIDE,pic=G.acts?`<img src="${esc(G.photo.src)}
  <nav class="secnav" aria-label="${esc(x(t.n))}"><div class="parts">${Object.keys(PARTS).map(k=>`<a href="#${t.id}-${k}" data-k="${k}">${w(k)}</a>`).join('')}</div><div class="jump scroll"></div></nav>
  ${Object.keys(PARTS).map(k=>`<div class="part" data-part="${k}" hidden></div>`).join('')}`;
  fullPage.y={};$('.parts').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();turn(t,a.dataset.k)}};
- part(t,partFor(sec));tick()}
+ if(!face)nearMap(t);part(t,partFor(sec));tick();keepPhotos(G)}
 // shows one part, and builds it the first time. The curtain, the walk and the stories stay as they were left.
 function part(t,k){const b=$(`.part[data-part=${k}]`),S=inPart(k),j=$('.jump');fullPage.k=k;$$('.part').forEach(q=>q.hidden=q!==b);
  $$('.parts a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
- j.innerHTML=S.length>2?S.filter(s=>s!=='verse').map(s=>`<a class="chip" href="#${t.id}-${s}" data-s="${s}">${s==='acts'?X(GUIDE.acts.t):NAV[s]?X(NAV[s]):w(s)}</a>`).join(''):'';j.hidden=!j.innerHTML;j.scrollLeft=0;
+ j.innerHTML=S.length>2?S.filter(s=>s!=='verse').map(s=>`<a class="chip" href="#${t.id}-${s}" data-s="${s}">${X(s==='acts'?GUIDE.acts.t:GUIDE[HAS[s]]?.nav||NAV[s]||W[s])}</a>`).join(''):'';j.hidden=!j.innerHTML;j.scrollLeft=0;
  if(!b.firstChild){let n=0;b.innerHTML=S.map(s=>{const g=GROUND[s];n=g?0:n+1;return`<section class="sec ${g||(n%2?'':'tint')}" id="s-${s}"><div class="wrap">${PART[s](t,GUIDE)}</div></section>`}).join('');S.forEach(s=>START[s]?.(t))}
  spy(b);edges($('#page'))}
 // a part opens at its top, or where it was left; the one you are in, pressed again, goes to its top
@@ -1057,6 +1072,19 @@ function curtain(){const leaf=(a,b,r)=>`<g transform="translate(${a} ${b}) rotat
  const fold=(s,c,d)=>Array.from({length:7},(_,i)=>`<rect x="${s+i*15.500}" y="56" width="16" height="206" fill="${i%2?c:d}"/>`).join('');
  const lamp=a=>`<g transform="translate(${a} 0)"><path d="M0 0V150" stroke="#d99a08" stroke-width="1.500"/><path d="M-13 150h26c0 9-6 14-13 14s-13-5-13-14z" fill="#f6b912"/><path class="fl" d="M0 128c6 9 7 14 0 21-7-7-6-12 0-21z" fill="#ffe9a8"/></g>`;
  return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#3a0f07"/><rect x="82" y="50" width="236" height="214" fill="#0d0302"/><ellipse cx="200" cy="160" rx="96" ry="92" fill="#4a1708" opacity=".7"/><ellipse cx="200" cy="160" rx="58" ry="62" fill="#7a2c10" opacity=".6"/><g class="vil" fill="#f6b912">${v}</g><g class="cl"><rect x="86" y="56" width="117" height="206" fill="#b02a18"/>${fold(86,'#211d1c','#0f0d0c')}</g><g class="cr"><rect x="197" y="56" width="117" height="206" fill="#b02a18"/>${fold(205.500,'#211d1c','#0f0d0c')}</g><path d="M64 270V44h272v226h-18V62H82v208z" fill="#f6b912"/><path d="M64 44C64 14 136 30 200 6c64 24 136 8 136 38z" fill="#f6b912"/><path d="M92 38c18-14 70-6 108-20 38 14 90 6 108 20z" fill="#b02a18"/><rect x="50" y="266" width="300" height="24" fill="#f6b912"/><path d="M50 274h300M50 282h300" stroke="#b02a18" stroke-width="2"/>${lamp(30)}${lamp(370)}</svg>`}
+// the other small drawings a guide can ask for in rahas.k
+const SCENE={
+ // Vadalur: the seven curtains in the order and the colours of Vallalar's own poem, then the flame
+ seven(){const C=['#16110f','#28508f','#2c7a43','#a8261a','#f0b41c','#f6efe9'],cloth=c=>`<rect x="82" y="56" width="236" height="210" fill="${c}"/>${Array.from({length:7},(_,j)=>`<rect x="${92+j*32}" y="56" width="11" height="210" fill="#000" opacity=".13"/>`).join('')}`,mixed=Array.from({length:12},(_,j)=>`<rect x="${82+j*19.500}" y="56" width="21.500" height="210" fill="${C[j%6]}"/>`).join('');
+  return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#3a0f07"/><rect x="82" y="50" width="236" height="214" fill="#1b0905"/><g><circle cx="200" cy="158" r="96" fill="#7a2c10" opacity=".55"/><circle cx="200" cy="156" r="66" fill="#c9780f" opacity=".5"/><ellipse cx="200" cy="154" rx="34" ry="52" fill="#fff3d0" opacity=".28" stroke="#fff3d0" stroke-width="2"/><path d="M176 212h48c-4 14-14 20-24 20s-20-6-24-20z" fill="#d99a08"/><g class="fl"><path d="M200 116c20 32 25 52 0 90-25-38-20-58 0-90z" fill="#f6b912"/><path d="M200 146c10 20 13 34 0 56-13-22-10-36 0-56z" fill="#fff8e6"/></g></g>${[6,5,4,3,2,1,0].map(i=>`<g class="sc" style="--i:${i}">${i<6?cloth(C[i]):mixed}</g>`).join('')}<path d="M64 270V44h272v226h-18V62H82v208z" fill="#f4e6df"/><path d="M52 44 200 6l148 38z" fill="#f6b912"/><path d="M200 6v38M126 25v19M274 25v19" stroke="#b02a18" stroke-width="2"/><rect x="50" y="266" width="300" height="24" fill="#f4e6df"/><path d="M50 274h300M50 282h300" stroke="#b02a18" stroke-width="2"/></svg>`},
+ // Thirukkadaiyur: a night without a moon, until the goddess throws her earring into the sky
+ moon(){const tower=(a,n,h)=>Array.from({length:n},(_,j)=>{const q=(n-j)*9+12;return`<path d="M${a-q} ${236-j*h}h${2*q}l-5 ${-h+3}H${a-q+5}z"/>`}).join('')+`<path d="M${a-16} ${236-n*h}h32l-4-9h-24z"/>`,town=`${tower(104,7,17)}<path d="M150 236v-36h150v36z"/>${tower(196,3,15)}`;
+  return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#06191c"/><rect class="vil" width="400" height="290" fill="#11484d"/><g fill="#fff3ec">${[[40,40],[92,86],[130,28],[196,58],[232,24],[352,120],[372,44],[30,130],[330,30],[168,104]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.500"/>`).join('')}</g><circle cx="290" cy="82" r="38" fill="none" stroke="#2f949b" stroke-dasharray="2 6"/><g class="vil"><circle cx="290" cy="82" r="78" fill="#fff3d0" opacity=".12"/><circle cx="290" cy="82" r="56" fill="#fff3d0" opacity=".18"/></g><g fill="#3a1209">${town}</g><g class="vil" fill="#a8482c">${town}</g><rect y="236" width="400" height="54" fill="#0b2f33"/><rect y="236" width="400" height="5" fill="#b02a18"/><g class="vil" stroke="#fff3d0" stroke-width="4" stroke-linecap="round"><path d="M262 254h56M272 264h36M266 274h48M280 283h20"/></g><path d="M194 236v-13a6 6 0 0 1 12 0v13z" fill="#f6b912"/><g class="mo"><circle cx="290" cy="82" r="38" fill="#fff3d0"/><circle cx="278" cy="72" r="7" fill="#e9d6a4"/><circle cx="300" cy="92" r="10" fill="#e9d6a4"/><circle cx="302" cy="66" r="4" fill="#e9d6a4"/></g></svg>`},
+ // Thiruppunkur: Nandi, seen from behind, sits in the line of sight, then moves aside
+ nandi(){return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#3a0f07"/><path d="M0 290 120 196h160l120 94z" fill="#5a1a0c"/><rect x="96" y="34" width="208" height="170" fill="#7a2c10"/><rect x="122" y="54" width="156" height="150" fill="#3a0f07"/><rect x="146" y="72" width="108" height="132" fill="#1b0905"/><path d="M84 40c4-24 74-10 116-34 42 24 112 10 116 34z" fill="#f6b912"/><path d="M96 34v170M304 34v170" stroke="#f6b912" stroke-width="8"/><circle cx="200" cy="136" r="56" fill="#c9780f" opacity=".4"/><g class="vil"><path d="M172 176h56l96 114H76z" fill="#f6b912" opacity=".26"/></g><path d="M172 176h56v-8h-9v-34c0-26-38-26-38 0v34h-9z" fill="#0d0302"/><path d="M185 128h30M185 134h30M185 140h30" stroke="#fff3ec" stroke-width="2.500"/><circle cx="200" cy="134" r="2.500" fill="#b02a18"/><g fill="#f6b912"><path class="fl" d="M160 150c5 8 6 12 0 18-6-6-5-10 0-18zM240 150c5 8 6 12 0 18-6-6-5-10 0-18z"/></g>
+  <g class="nd"><ellipse cx="200" cy="214" rx="58" ry="30" fill="#211d1c"/><path d="M160 214c0-44 18-62 40-62s40 18 40 62z" fill="#2c2624"/><path d="M178 160c-22-6-28-20-24-34 6 14 16 18 30 22zM222 160c22-6 28-20 24-34-6 14-16 18-30 22z" fill="#f4e6df"/><path d="M178 164c-14 2-24-2-30-10 12-4 24-4 32 2zM222 164c14 2 24-2 30-10-12-4-24-4-32 2z" fill="#211d1c"/><path d="M164 196c22 14 50 14 72 0" stroke="#f6b912" stroke-width="5" fill="none"/><circle cx="200" cy="208" r="5" fill="#f6b912"/><path d="M200 216c-3 10 6 14 3 26" stroke="#0d0302" stroke-width="4" fill="none"/></g>
+  <path d="M186 290v-13h28v13z" fill="#f4e6df"/><path d="M186 280c-2-16 4-23 14-23s16 7 14 23z" fill="#a8623a"/><path d="M190 264C178 246 190 232 200 224 210 232 222 246 210 264" fill="none" stroke="#a8623a" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="248" r="8" fill="#120a08"/></svg>`}
+};
 function theCurtain(){const s=$('#stage'),b=$('#cu'),f=()=>{const o=s.classList.toggle('open');b.setAttribute('aria-pressed',o);b.textContent=x(o?GUIDE.rahas.c:GUIDE.rahas.b);s.setAttribute('aria-label',b.textContent)};s.onclick=b.onclick=f}
 
 /* the temple plan, in metres */
@@ -1074,10 +1102,11 @@ function theLinks(t){const m=stateMap($('#lmap'),{pick:i=>i&&i!==t.id&&(location
  const set=(id,anim)=>{const l=GUIDE.links.find(l=>l.id===id),c=l.c&&DATA.circuits.find(c=>c.id===l.c),A=c?c.st.filter(s=>s[0]!==t.id).map(s=>[s[0],'','','',[s[1],s[2]]]):l.p;$$('#lc .chip').forEach(b=>{const on=b.dataset.l===id;b.setAttribute('aria-pressed',on);if(on)centre($('#lc'),b,anim)});
   $('#ll').innerHTML=`${c?`<p>${X(c.x)}</p>`:''}<ul class="list">${A.map(p=>{const q=T[p[0]],k=p[3]==='0'?w('inside'):p[3]?w('km',p[3]):'~'+kms(kmBetween(t.ll,q.ll));return row(q,{st:p[4]?x(p[4])+':':'',km:k,why:p[4]?X(q.s):esc(x([p[1],p[2]]))})}).join('')}</ul>${refs(l.r)}`;
   const ids=[t.id,...A.filter(p=>p[3]!=='0').map(p=>p[0])],inn=i=>i!==t.id&&kmBetween(t.ll,T[i].ll)<.15;m.show({pins:id==='town'?ids:DATA.temples.map(q=>q.id).filter(i=>!inn(i)||ids.includes(i)),hot:ids,star:t.id,steps:c?Object.fromEntries(c.st.map(s=>[s[0],[s[1],s[2]]])):{},fit:ids,anim})};
- $('#lc').onclick=e=>{const b=e.target.closest('[data-l]');b&&set(b.dataset.l,true)};set((GUIDE.links[1]||GUIDE.links[0]).id,false)}
+ $('#lc').onclick=e=>{const b=e.target.closest('[data-l]');b&&set(b.dataset.l,true)};set((GUIDE.links.find(l=>l.id!=='town')||GUIDE.links[0]).id,false)}
 
-function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,str=(a,q)=>[].concat(a).map(p=>`<path class="st" stroke-width="${q}" d="${p}"/>`).join(''),nm=o=>typeof o==='string'?X(T[o].m):X(o);
- $('#town').innerHTML=`<svg class="plan" viewBox="${V.join(' ')}" role="img" aria-label="${esc(w('stn'))}, ${esc(w('bst'))}, ${X(t.n)}">${str(R.c,18)}${str(R.b,34)}${str(R.a,48)}${Q.ponds.map(p=>`<path class="tank" style="cursor:auto" d="${p}"/>`).join('')}<path d="${Q.rail}" fill="none" stroke="var(--mute)" stroke-width="22" stroke-dasharray="60 26"/><path fill="var(--wall)" d="${PLAN.floor}"/>${PLAN.tank?`<path fill="var(--sea)" d="${PLAN.tank.d}"/>`:''}<path d="${Q.walk}" fill="none" stroke="var(--link)" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>${Q.lab.filter(l=>l[6]).map(l=>`<circle cx="${l[0]}" cy="${l[1]}" r="38" fill="var(--gold)" stroke="var(--ongold)" stroke-width="12"/>`).join('')}${Q.lab.map(l=>`<text style="text-anchor:${l[3]};font-weight:700;paint-order:stroke;stroke:var(--out);stroke-width:40px" x="${l[0]+l[4]}" y="${l[1]+l[5]}">${nm(l[2])}</text>`).join('')}</svg>`;
+// The town, or the streets around the temple. Q.view is in metres; every width is given for a view of 2640 m and shrinks with it. A label with a 1 at its end has a dot; the temple you are reading about has a red one.
+function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,z=V[2]/2640,own=GUIDE.plan===true||kmBetween(t.ll,T[GUIDE.plan].ll)<.15,q=n=>(n*z).toFixed(1),str=(a,n)=>[].concat(a).map(p=>`<path class="st" stroke-width="${q(n)}" d="${p}"/>`).join(''),nm=o=>typeof o==='string'?X(T[o].m):X(o),bar=[50,100,200,500].filter(n=>n<V[2]*.28).pop();
+ $('#town').innerHTML=`<svg class="plan" viewBox="${V.join(' ')}" role="img" aria-label="${w('mapof')}: ${Q.lab.map(l=>nm(l[2])).join(', ')}">${str(R.c,18)}${str(R.b,34)}${str(R.a,48)}${(Q.other||[]).map(d=>`<path class="b" style="cursor:auto" d="${d}"/>`).join('')}${Q.ponds.map(p=>`<path class="tank" style="cursor:auto" d="${p}"/>`).join('')}${Q.rail?`<path d="${Q.rail}" fill="none" stroke="var(--mute)" stroke-width="${q(22)}" stroke-dasharray="${q(60)} ${q(26)}"/>`:''}${PLAN.tank?`<path fill="var(--sea)" d="${PLAN.tank.d}"/>`:''}<path fill="var(--wall)" d="${PLAN.floor}"/>${Q.walk&&own?`<path d="${Q.walk}" fill="none" stroke="var(--link)" stroke-width="${q(34)}" stroke-linejoin="round" stroke-linecap="round"/>`:''}${Q.lab.filter(l=>l[6]).map(l=>`<circle cx="${l[0]}" cy="${l[1]}" r="${q(l[2]===t.id?56:38)}" fill="var(--${l[2]===t.id?'wall':'gold'})" stroke="var(--${l[2]===t.id?'bg':'ongold'})" stroke-width="${q(12)}"/>`).join('')}${Q.lab.map(l=>`<text style="text-anchor:${l[3]};font-weight:700;paint-order:stroke;stroke:var(--out);stroke-width:${q(40)}px" x="${l[0]+l[4]}" y="${l[1]+l[5]}">${nm(l[2])}</text>`).join('')}<g transform="translate(${V[0]+V[2]*.03} ${V[1]+V[3]*.965})"><path d="M0 0H${bar}M0 ${q(-24)}V${q(24)}M${bar} ${q(-24)}V${q(24)}" stroke="var(--ink)" stroke-width="${q(10)}" fill="none"/><text x="${bar/2}" y="${q(-40)}">${bar} ${L?'மீ.':'m'}</text></g></svg>`;
  const v=$('#town svg'),ro=new ResizeObserver(()=>v.style.setProperty('--u',V[2]/v.clientWidth||1));ro.observe(v)}
 
 // from 740 px the jumps stand in the bar that stays: the one for the section in view is marked

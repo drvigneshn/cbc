@@ -10,7 +10,7 @@ const deity = keysOf('DEITY'), type = keysOf('TYPE');
 
 const pair = (v, at) => ok(Array.isArray(v) && v.length === 2 && v.every(s => str(s) && s.trim()) && isTa(v[1]) && !isTa(v[0]), `${at}: needs [English, Tamil]`);
 // Every [English, Tamil] pair must have both, the right way round
-const TEXT = new Set('t x n a b c v k by cap alt lead festlead festnote srcnote'.split(' '));
+const TEXT = new Set('t x n a b c v k by cap alt lead nav festlead festnote srcnote'.split(' '));
 function pairs(v, at) {
   if (Array.isArray(v)) {
     if (v.length === 2 && v.every(str) && (isTa(v[0]) || isTa(v[1]))) { ok(v[0].trim() && !isTa(v[0]), `${at}: the first text should be English: ${v[0]}`); ok(isTa(v[1]), `${at}: the second text should be Tamil: ${v[1]}`); }
@@ -36,7 +36,7 @@ for (const t of list.temples) {
   ok(t.ll[0] > 7.9 && t.ll[0] < 14.2 && t.ll[1] > 76 && t.ll[1] < 80.6, `${at}: ${t.ll} is outside the map`);
   ok(t.stn?.length === 4 && t.stn[3] >= 0, `${at}: station should be [English, Tamil, code, km]`);
   (t.f || []).forEach((f, i) => { pair(f.n, `${at}.f${i}`); if (f.x) pair(f.x, `${at}.f${i}.x`); ok(!f.m || f.m.every(m => Number.isInteger(m) && m > 0 && m < 13), `${at}: festival months are numbers from 1 to 12`); ok(f.m || f.x, `${at}: a festival needs its months, or a note on when it comes`); });
-  if (!t.guide) { ok(t.src?.length, `${at}: every short entry needs at least one source in src`);
+  if (t.guide) ok(!t.src, `${at}: a full guide names its sources in its own refs, so src can go`); else { ok(t.src?.length, `${at}: every short entry needs at least one source in src`);
     for (const q of t.src || []) if (q === 'wiki') ok(t.wiki, `${at}: src says wiki, but there is no article`); else ok(q?.length === 3 && /^https:\/\/\S+$/.test(q[1]) && type.has(q[2]), `${at}: a source is [name, https address, type]: ${JSON.stringify(q)}`); }
   if (t.img) { pic(t.img, at); pair(t.img.alt, at + '.img.alt'); ok(existsSync(D + `photos/s/${t.id}.webp`), `${at}: the small list picture photos/s/${t.id}.webp is missing`); }
   ok(![...ids].some(o => o !== t.id && o.startsWith(t.id + '-')), `${at}: another id starts with it, so its links would clash`);
@@ -77,24 +77,35 @@ each(/border-radius:([^;}]+)/g, v => v.split(/\s+/).every(q => CORNERS.includes(
 each(/@media[^{]*?width:([\d.]+)px/g, v => WIDTHS.includes(v), 'px is a new breakpoint: use 740 px, where one column becomes two');
 ok(!/style="[^"]*(font-size|border-radius|margin|padding|color)\s*:/.test(html), 'index.html: a size, a space or a colour is written into the page instead of the styles');
 
-const files = ['data/temples.json', 'data/map.json'];
+// the main railway line, shared by the guides that say "line": "main"
+list.rail.line.forEach((s, i, A) => { pair(s.slice(0, 2), `rail.line ${s[0]}`); ok(!i || s[2] > A[i - 1][2], `rail.line ${s[0]}: the distances go up`); ok(!s[4] || ids.has(s[4]), `rail.line: no temple ${s[4]}`); });
+const files = ['data/temples.json', 'data/map.json'], ties = {}, scenes = new Set([...html.slice(html.indexOf('const SCENE={'), html.indexOf('function theCurtain')).matchAll(/^ (\w+)\(\)\{/gm)].map(m => m[1]));
 for (const t of list.temples.filter(t => t.guide)) {
   const f = `data/${t.id}.json`; if (!existsSync(D + f)) { bad.push(`${f} is missing`); continue; }
   const g = read(f), used = new Set(); files.push(f); pairs(g, t.id); ok(g.id === t.id, `${f}: id is ${g.id}`); day(g.checked, `${f}.checked`);
-  let plan; if (g.plan) { files.push(`data/${t.id}-plan.json`); plan = read(`data/${t.id}-plan.json`); pairs(plan, t.id + '-plan'); }
-  for (const k of ['gate', 'lead', 'photo', 'facts', 'puja', 'pujar', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
+  // "plan": true is this temple's own drawing; a temple's id shares the town map of that temple
+  let plan; if (g.plan) { const q = `data/${g.plan === true ? t.id : g.plan}-plan.json`; if (existsSync(D + q)) { if (!files.includes(q)) files.push(q); plan = read(q); pairs(plan, q); (plan.town?.lab || []).forEach(l => ok(!str(l[2]) || ids.has(l[2]), `${q}: no temple ${l[2]}`)); if (g.plan !== true) ok(plan.town?.lab.some(l => l[2] === t.id) || g.gate + '' === read(`data/${g.plan}.json`).gate + '' || t.id === 'govindaraja', `${f}: ${t.id} is not on the map it shares`); } else bad.push(`${q} is missing`); }
+  for (const k of ['gate', 'lead', 'facts', 'tips', 'festlead', 'srcnote', 'special', 'reach', 'refs', 'more']) ok(g[k], `${f}: "${k}" is missing`);
+  ok(!g.puja === !g.pujar, `${f}: puja times and their source (pujar) go together`); for (const p of g.puja || []) ok(/^([01]\d|2[0-3]):[0-5]\d$/.test(p), `${f}: puja time ${p}`);
+  for (const b of g.tips) if (b.d) b.d.forEach((d, i) => { day(d, `${f}: ${b.t[0]}`); ok(!i || d > b.d[i - 1], `${f}: ${b.t[0]}: dates in order`); });
+  ok(!g.rahas?.k || scenes.has(g.rahas.k), `${f}: no drawing called ${g.rahas?.k}`);
   // sources: each number on the page has one, and none is listed without being used
   const src = (v, at) => { for (const k in v || {}) { const x = v[k]; if (['r', 'pujar', 'festr', 'tr'].includes(k) && Array.isArray(x) && x.every(str)) x.forEach(r => { used.add(r); ok(g.refs[r], `${at}: no source called ${r}`); }); else if (x && typeof x === 'object' && k !== 'refs') src(x, at); } };
   src(g, f); list.events.filter(e => e.t === t.id).forEach(e => src(e, `event ${e.n[0]}`));
   for (const r in g.refs) { const [n, u, k] = g.refs[r]; ok(used.has(r), `${f}: source ${r} is never used`); ok(/^https:\/\//.test(u), `${f}: source ${r} needs an https link`); ok(n && type.has(k), `${f}: source ${r} has unknown type ${k}`); }
   const need = (v, at) => v.forEach((s, i) => ok(s.r?.length, `${f}: ${at} ${i + 1} has no source`));
-  need(g.facts, 'fact'); need(g.special, 'special'); need(g.stories || [], 'story'); need(g.checks || [], 'check');
+  need(g.facts, 'fact'); need(g.year || [], 'festival of the year'); need(g.special, 'special'); need(g.stories || [], 'story'); need(g.checks || [], 'check');
   for (const s of g.stories || []) { ok(['legend', 'history'].includes(s.g) && ['trad', 'rec', 'diff'].includes(s.k), `${f}: story ${s.t[0]} needs g legend|history and k trad|rec|diff`); (s.go || []).forEach(i => ok(ids.has(i), `${f}: story links to ${i}`)); }
   for (const l of g.links || []) { ok(l.c ? circ.has(l.c) : l.p?.length, `${f}: connected group ${l.id}`); (l.p || []).forEach(p => ok(ids.has(p[0]), `${f}: connected temple ${p[0]}`)); }
-  for (const s of g.walk?.s || []) ok(g.walk.path[s.i] && plan && (plan.b[s.b] || s.b === 'tank'), `${f}: walk stop ${s.n[0]}`);
-  for (const s of g.reach.rail.line) ok(!s[4] || ids.has(s[4]), `${f}: line stop ${s[0]}`);
-  (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { files.push(v[k].src); pic(v[k], f); } img(v[k]); } })(g);
+  // a walk is drawn on the plan along its path, or it is a list, the order of worship, with a source
+  for (const s of g.walk?.s || []) ok(g.walk.path ? g.walk.path[s.i] && plan?.b && (plan.b[s.b] || s.b === 'tank') : s.r?.length || g.walk.r?.length, `${f}: walk stop ${s.n[0]}`);
+  const line = g.reach.rail.line; if (line === 'main') ok(list.rail.line.some(s => s[4] === t.id || t.stn[0].startsWith(s[0])), `${f}: its station is not on the main line`); else for (const s of line || []) ok(!s[4] || ids.has(s[4]), `${f}: line stop ${s[0]}`);
+  // the photos of the first guide are there from the start, those of the others once the guide has been opened
+  (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { if (t.id === 'chidambaram') files.push(v[k].src); pic(v[k], f); } img(v[k]); } })(g);
+  const told = new Set([...(g.links || []).flatMap(l => (l.p || []).map(p => p[0])), ...(g.stories || []).flatMap(s => s.go)]); list.temples.forEach(o => { if (!o.guide && told.has(o.id)) (ties[o.id] ??= []).push(t.id); });
 }
+// which full guides mention a temple with a short entry: its page loads only those
+ok(JSON.stringify(Object.entries(list.ties).sort()) === JSON.stringify(Object.entries(ties).sort()), `temples.json: "ties" should be ${JSON.stringify(ties)}`);
 // the large photo of a short entry is kept once it has been seen; the small ones are kept from the start
 list.temples.forEach(t => t.img && files.push(`photos/s/${t.id}.webp`));
 readdirSync(D + 'fonts').filter(f => f.endsWith('.woff2')).forEach(f => files.push('fonts/' + f));
