@@ -146,6 +146,7 @@ Every page has all of these, and `tools/tests/floor.cjs` looks at them.
 - **No photo saved, no signal:** the photo is left out, credit and all.
 - **Nothing written yet:** what the diary is for, and "Add a visit".
 - **Cannot keep a diary here** (a private window, a page inside another page): the diary says so, the rest works.
+- **Can keep it, but not save a copy** (a preview inside another page): it says so and offers no copy.
 - **Cannot be used now:** "Back" at the first stop is dimmed and says so; it is not hidden.
 - **A long row:** the edge that has more fades.
 

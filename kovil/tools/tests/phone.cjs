@@ -70,6 +70,10 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
     ok(await f.locator('#rows .row').count() === 58, 'list works without storage'); ok(await f.locator('#from option[value=me]').count() === 0, 'no location option when framed');
     await f.locator('#lang').click(); ok(await f.locator('#hT').innerText() === 'தமிழ்நாட்டுக் கோயில்கள்', 'language switch without storage');
     await f.locator('#rows .row').first().click(); await f.locator('#page h1').waitFor(); ok(await f.locator('#page a[target]').count() === 0, 'no new-window links when framed');
+    // a frame that lets the diary be kept, but no file be saved: the diary must not promise a copy
+    await p.route('**/frame2.html', r => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0"><iframe sandbox="allow-scripts allow-same-origin" src="${U}index.html#diary" style="border:0;width:390px;height:844px"></iframe>` }));
+    await p.goto(U + 'frame2.html'); const g = p.frameLocator('iframe'); await g.locator('#book [data-do=visit]').first().waitFor();
+    ok((await g.locator('#book').innerText()).includes('no copy can be saved') && await g.locator('#undo, [data-do=copy]').count() === 0, 'a diary inside another page says that no copy can be saved, and offers none');
   }
   console.log(part, n - bad, 'passed', bad, 'failed'); await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('CRASH', part, e.message.slice(0, 500)); process.exit(1); });
