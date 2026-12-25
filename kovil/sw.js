@@ -1,16 +1,17 @@
 // Offline copy of the guide. Change the number whenever any file changes, so installed phones pick up the update.
-const CACHE = 'kovil-v1.7.0';
+const CACHE = 'kovil-v1.8.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
   'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/govindaraja.json', 'data/thillai-kali.json',
   'data/ilamaiyakkinar.json', 'data/anantheeswaran.json', 'data/thirunaraiyur.json', 'data/melakadambur.json',
   'data/srimushnam.json', 'data/vadalur.json', 'data/sirkazhi.json', 'data/vaitheeswaran.json',
   'data/thiruppunkur.json', 'data/thiruvenkadu.json', 'data/keezhaperumpallam.json', 'data/thirukkadaiyur.json',
-  'data/thirunallar.json', 'data/kumbeswarar.json', 'data/sarangapani.json', 'data/darasuram.json',
-  'data/swamimalai.json', 'data/chidambaram-plan.json', 'data/srimushnam-plan.json', 'data/vadalur-plan.json',
-  'data/sirkazhi-plan.json', 'data/vaitheeswaran-plan.json', 'data/thiruvenkadu-plan.json',
-  'data/thirukkadaiyur-plan.json', 'data/thirunallar-plan.json', 'data/kumbeswarar-plan.json',
-  'data/darasuram-plan.json', 'data/swamimalai-plan.json',
+  'data/thirunallar.json', 'data/gangaikonda.json', 'data/kumbeswarar.json', 'data/sarangapani.json',
+  'data/darasuram.json', 'data/swamimalai.json', 'data/thanjavur.json', 'data/chidambaram-plan.json',
+  'data/srimushnam-plan.json', 'data/vadalur-plan.json', 'data/sirkazhi-plan.json', 'data/vaitheeswaran-plan.json',
+  'data/thiruvenkadu-plan.json', 'data/thirukkadaiyur-plan.json', 'data/thirunallar-plan.json',
+  'data/gangaikonda-plan.json', 'data/kumbeswarar-plan.json', 'data/darasuram-plan.json', 'data/swamimalai-plan.json',
+  'data/thanjavur-plan.json',
   'fonts/anek-tamil-la.woff2', 'fonts/anek-tamil-ta.woff2', 'fonts/tiro-tamil-la.woff2', 'fonts/tiro-tamil-ta.woff2',
   'photos/nataraja.webp', 'photos/g-tank.webp', 'photos/g-night.webp', 'photos/g-roof.webp', 'photos/g-dancers.webp',
   'photos/g-mangrove.webp', 'photos/g-north.webp', 'photos/g-morning.webp', 'photos/g-elephant.webp',

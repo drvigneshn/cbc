@@ -28,7 +28,7 @@ at phone, tablet and desktop widths, in both languages. Each one names the page 
 | **What a person writes is theirs.** It stays on the device, and the app says so in plain words. A press that would lose it asks to be repeated. | The diary: one careless Escape would have thrown away a page of notes |
 | **Two columns as soon as they fit.** | The full guide on a tablet held upright was the phone's page, stretched: the plan alone was 990 px tall |
 | **Say how sure we are.** Where sources differ, show the part they share and offer the rest. | Opening hours: for 46 of the 58 temples the sources differ |
-| **Not everyone can stand out.** On the map of the whole state only Chidambaram is drawn large. The other full guides are from five times closer, or inside a circuit. | `#map` with 16 full guides: their large towers were one red lump in the corner, and their names lay on it |
+| **Not everyone can stand out.** On the map of the whole state only Chidambaram is drawn large. The other full guides are from five times closer, or inside a circuit where at most half of the temples have one. | `#map` with 16 full guides: their large towers were one red lump in the corner, and their names lay on it |
 | **The answer fits the first screen.** Name, open or not, the way there, then the rest. The photo takes the height that this leaves. | On a small phone in Tamil "open or not" lay below the first screen for 54 of the 58 temples |
 
 ## Colour
@@ -67,7 +67,8 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
 - No word of a guide is cut at 320 px. The mark of a story goes under its title, and a distance bar under the name of its
   town, where there is no room beside them.
 - Names drawn on maps and plans stay in px. They belong to the drawing. A name that must cover another temple's sign takes
-  the side where it covers least of it.
+  the side where it covers least of it. Beside its pin a name may stand a little higher or lower; above or below it, it
+  slides in from the edge of the map. A long one that finds no room in one line is tried in two.
 - A Tamil ending stays on the line of its number, as in 14-ஆவது: `tie()` sees to it. A long word that would be cut in the
   narrow column of `.facts` is written another way.
 - A line of verse that has to wrap goes on a little further in, so that the poem's own lines can still be counted.

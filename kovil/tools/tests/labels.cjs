@@ -15,7 +15,8 @@ let bad = 0, n = 0, shown = 0;
       await p.waitForTimeout(120);
       const r = await p.evaluate(() => { const m = document.querySelector('#smap svg').getBoundingClientRect(), g = document.querySelector('#smap .g').getAttribute('transform').match(/-?[\d.]+/g).map(Number); return { m: [m.width, m.height], g, l: [...document.querySelectorAll('#smap .lbl')].map(e => { const q = e.getBoundingClientRect(); return [e.textContent, q.left - m.left, q.top - m.top, q.right - m.left, q.bottom - m.top]; }), pn: [...document.querySelectorAll('#smap .pn > g')].map(e => e.getAttribute('transform').match(/-?[\d.]+/g).map(Number)) }; });
       const circ = T.circuits.find(c => c.id === z), hot = circ ? new Set([...circ.st.map(s => s[0]), circ.star].filter(Boolean)) : null;
-      const pins = T.temples.filter(t => !hot || hot.has(t.id)).map(t => ({ t, x: (t.ll[1] - M.lon0) * M.sx * r.g[2] + r.g[0], y: (M.lat1 - t.ll[0]) * M.sy * r.g[2] + r.g[1] })).map(q => { const m = r.pn.slice().sort((u, v) => Math.hypot(u[0] - q.x, u[1] - q.y) - Math.hypot(v[0] - q.x, v[1] - q.y))[0]; return { ...q, k: m && Math.hypot(m[0] - q.x, m[1] - q.y) < 2 ? m[2] : .8 }; });
+      // where two temples share one spot, the bigger pin is the one the eye sees
+      const pins = T.temples.filter(t => !hot || hot.has(t.id)).map(t => ({ t, x: (t.ll[1] - M.lon0) * M.sx * r.g[2] + r.g[0], y: (M.lat1 - t.ll[0]) * M.sy * r.g[2] + r.g[1] })).map(q => ({ ...q, k: Math.max(.8, ...r.pn.filter(m => Math.hypot(m[0] - q.x, m[1] - q.y) < 2).map(m => m[2])) }));
       const d = (q, a) => Math.hypot(Math.max(a[1] - q.x - 7 * q.k, 0, q.x - 7 * q.k - a[3]), Math.max(a[2] - q.y, 0, q.y - 18 * q.k - a[4]));
       for (const a of r.l) {
         n++; shown++; const own = pins.filter(q => a[0].startsWith(q.t.m[L]) || (circ && circ.st.some(s => s[0] === q.t.id && (s[L + 1] || '') === a[0].trim())));
