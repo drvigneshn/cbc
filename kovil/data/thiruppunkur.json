@@ -1,0 +1,65 @@
+{
+"id":"thiruppunkur",
+"checked":"2026-12-25",
+"gate":[11.18832, 79.67807],
+"lead":["Nandanar was a farm labourer, kept out of the temple because of his caste. He stood in the street, and the great stone bull hid the god from him. Shiva told the bull to move. It still lies to one side.", "நந்தனார் ஒரு பண்ணையாள். சாதியைக் காரணம் காட்டிக் கோயிலுக்குள் விடவில்லை. தெருவில் நின்று எட்டிப் பார்த்தார்; பெரிய கல் நந்தி மறைத்தது. ‘விலகு’ என்றார் சிவன். இன்றும் ஒரு பக்கமாகவே கிடக்கிறது அந்த நந்தி."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Sivalokanathar, a small linga of anthill earth", "சிவலோகநாதர், சிறிய புற்று வடிவ லிங்கம்"], "r": ["dm"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Soundaranayaki", "சௌந்தரநாயகி"], "r": ["dm"]},
+{"k": ["Tree", "தல மரம்"], "v": ["Pungam. The village is named after it.", "புங்கம். ஊர்ப் பெயருக்கும் அதுவே காரணம்."], "r": ["dm"]},
+{"k": ["Tanks", "தீர்த்தங்கள்"], "v": ["Rishabha, Devendra and Nandanar", "ரிஷப, தேவேந்திர, நந்தனார் தீர்த்தங்கள்"], "r": ["dm"]},
+{"k": ["Sung by", "பாடியவர்கள்"], "v": ["Sambandar, Appar and Sundarar", "சம்பந்தர், அப்பர், சுந்தரர்"], "r": ["dm"]},
+{"k": ["Thevaram temple", "தேவாரத் தலம்"], "v": ["The 20th on the north bank of the Kaveri", "காவிரி வடகரையில் 20-ஆவது தலம்"], "r": ["dm"]}
+],
+"tips":[
+{"t": ["Stand where he stood", "அவர் நின்ற இடத்தில் நில்லுங்கள்"], "x": ["Nandanar has a small shrine at the east end of the temple street, where the chariot is kept. Look in from there first: you can see the god from the street, as he did.", "சன்னதித் தெருவின் கிழக்குக் கோடியில், தேரடியில் நந்தனாருக்குச் சிறு கோயில். முதலில் அங்கிருந்து பாருங்கள்: அவரைப் போலவே தெருவிலிருந்து சுவாமியைத் தரிசிக்கலாம்."], "r": ["tmb"]},
+{"t": ["Monday, 8.30 at night", "திங்கள் இரவு 8.30"], "x": ["The earthen linga stays under a metal cover. Once a week, at this hour, the cover is taken off and civet is applied.", "புற்று லிங்கம் எப்போதும் கவசத்தில் இருக்கும். வாரம் ஒருமுறை, இந்த நேரத்தில் கவசம் நீக்கிப் புனுகு சாத்துவர்."], "r": ["dm"]}
+],
+"festlead":["Vaikasi brings the great festival, with a procession on every one of its ten days.", "வைகாசியில் பெருவிழா; பத்து நாளும் வீதியுலா."],
+"festr":["dm"],
+"year":[
+{"k": ["May – June", "வைகாசி"], "v": ["The great festival, ten days, at Vaikasi Visakam", "வைகாசி விசாகத்தை ஒட்டிப் பத்து நாள் பிரம்மோற்சவம்"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["First in the street", "தெருவில் முதலிடம்"], "x": ["The man who was not let into the street now stands at the head of it, with a shrine of his own.", "தெருவுக்குள்ளேயே விடப்படாதவருக்கு, அதே தெருவில் இன்று தனிச் சன்னதி."], "r": ["tmb", "wpn"], "img": {"src": "photos/g-tp-nandanar.webp", "w": 848, "h": 900, "alt": ["A small blue-green shrine with a painted dome, Nandanar's name over the door, palms behind it", "வாசலின் மேல் நந்தனார் பெயர் எழுதிய சிறு நீலப் பச்சைச் சன்னதி; மேலே விமானம், பின்னே தென்னை"], "cap": ["Nandanar’s own shrine.", "நந்தனாரின் சன்னதி."], "by": "பா.ஜம்புலிங்கம்", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Tiruppunkur13.jpg"}},
+{"t": ["Doorkeepers who bow", "தலை சாய்த்த காவலர்"], "x": ["Door guardians always stand straight. These two bend their heads: they had just told the god that Nandanar had come.", "துவாரபாலகர்கள் எங்கும் நிமிர்ந்தே நிற்பர். இங்கே தலை சாய்த்து நிற்கின்றனர்: நந்தனார் வந்திருப்பதைச் சுவாமியிடம் சொன்னவர்கள் இவர்கள்."], "r": ["dm"]},
+{"t": ["A bull without a tongue", "நாக்கு இல்லாத நந்தி"], "x": ["Look at its mouth. In other temples you can see the tongue; here there is none. And it lies a little on its side, as if it had moved in a hurry.", "அதன் வாயைப் பாருங்கள்: மற்ற நந்திகளுக்கு நாக்கு இருக்கும், இதற்கு இல்லை. அவசரமாக விலகியதுபோல் சற்று ஒருக்களித்துக் கிடக்கிறது."], "r": ["dm", "tmb"]},
+{"t": ["A dance with drums", "முழவுடன் ஒரு நடனம்"], "x": ["In the great hall Nataraja faces south. At his feet Shiva’s spirits play the pot drum and the five-faced drum.", "மகா மண்டபத்தில் தெற்கு நோக்கி நடராஜர். திருவடியில் பூத கணங்கள் குடமுழாவும் பஞ்சமுக வாத்தியமும் முழக்குகின்றன."], "r": ["tmb"]}
+],
+"rahas":{"k": "nandi", "nav": ["The bull", "நந்தி"], "t": ["Move a little, my child", "சற்றே விலகி இரும் பிள்ளாய்"], "x": ["You are in the street with Nandanar. All he can see is the back of the bull.", "நந்தனாருடன் தெருவில் நிற்கிறீர்கள். கண்ணுக்குத் தெரிவது நந்தியின் முதுகு மட்டுமே."], "b": ["Ask the bull to move", "நந்தியை விலகச் சொல்லுங்கள்"], "c": ["Put the bull back", "நந்தியைத் திரும்ப வையுங்கள்"], "n": ["It moved to the north, and has stayed there. Go and see how far.", "வடக்குப் பக்கம் விலகியது; அங்கேயே இருக்கிறது. எவ்வளவு தூரம் என்று நேரில் பாருங்கள்."], "r": ["tmb", "dm"]},
+"verse":{"ta": "வைய கமுற்றும் மாமழை மறந்து\nவயலில் நீரிலை மாநிலந் தருகோம்\nஉய்யக் கொள்கமற் றெங்களை என்ன\nஒலிகொள் வெண்முகி லாய்ப்பரந் தெங்கும்\nபெய்யும் மாமழைப் பெருவெள்ளந் தவிர்த்துப்\nபெயர்த்தும் பன்னிரு வேலிகொண் டருளுஞ்\nசெய்கை கண்டுநின் றிருவடி அடைந்தேன்\nசெழும்பொ ழிற்றிருப் புன்கூர் உளானே.", "en": "The whole earth had forgotten rain, and there was no water in the fields. “Save us, and we will give you good land,” they said. You spread as loud white clouds and rained on every side. Then you held back the flood, and took twelve velis more. I saw what you did, and came to your feet, Lord of Thiruppunkur among its rich groves.", "by": ["Sundarar, Thevaram 7.55.2. A veli is a measure of land. Translated for this guide.", "சுந்தரர், தேவாரம் 7.55.2. வேலி என்பது நில அளவு."], "r": ["pm"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["Lying there like a hill", "மலைபோல் ஒரு மாடு"], "x": ["Nandanar came singing to the temple street, and was not allowed even there. He stood by the chariot and looked in, but a bull lay across the door like a hill. Will it not move a little, he wept. Shiva heard, and told the bull: move over, child, you are hiding me. It moved, and Nandanar saw him and danced.", "பாடிக்கொண்டே வந்தார் நந்தனார்; தெருவுக்குள்ளேயே விடவில்லை. தேரடியில் நின்று எட்டிப் பார்த்தார்; மலைபோல் ஒரு மாடு வழியை மறைத்துப் படுத்திருந்தது. ‘சற்றே விலகாதா’ என்று உருகினார். ‘சற்றே விலகி இரும் பிள்ளாய், சன்னிதானம் மறைக்கிறது’ என்றார் சிவன். நந்தி விலகியது; நந்தனார் கண்டு களித்து ஆடினார்."], "r": ["dm", "tmb"], "go": []},
+{"g": "legend", "k": "trad", "t": ["He who goes tomorrow", "நாளைப் போவார்"], "x": ["He longed to see Nataraja at Chidambaram. But there was the work, and his master’s leave to get. I will go tomorrow, he said each day, and so he was called Thirunalaippovar. When he did go, he passed through fire at the edge of the town, and became one with the dancer.", "சிதம்பரம் நடராஜரைக் காண ஏங்கினார். வயல் வேலையும் முதலாளியின் அனுமதியும் குறுக்கே நின்றன. ‘நாளை போவேன்’ என்றே தினமும் சொன்னதால் திருநாளைப்போவார். கடைசியில் சென்றபோது தில்லையின் எல்லையில் தீயில் புகுந்து வெளிவந்து, நடராஜருடன் கலந்தார்."], "r": ["dm", "wpn"], "go": ["chidambaram"]},
+{"g": "legend", "k": "trad", "t": ["Twelve for the rain, twelve to stop it", "மழைக்குப் பன்னிரண்டு, நிறுத்தப் பன்னிரண்டு"], "x": ["There was a drought, and the king asked Sundarar for help. Give the temple twelve velis of land, he said, and sang. It rained, and it went on raining. Another twelve velis, said Sundarar, and the rain stopped. His own hymn tells it.", "நாடு வறண்டது. சுந்தரரிடம் வேண்டினான் அரசன். ‘கோயிலுக்குப் பன்னிரண்டு வேலி நிலம் தருவீர்களா?’ என்று கேட்டுப் பாடினார்; மழை கொட்டியது, நிற்கவே இல்லை. ‘இன்னும் பன்னிரண்டு வேலி’ என்றார்; மழை நின்றது. அவர் பாடலே இதைச் சொல்கிறது."], "r": ["tmb", "pm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["A tank dug overnight", "ஒரே இரவில் வெட்டிய குளம்"], "x": ["Nandanar wished to bathe before he looked at the god, and there was no tank. In one night Ganesha had it dug by Shiva’s spirits. He is still called Kulam Vettiya Pillaiyar, the Ganesha who dug the tank.", "தரிசனத்துக்கு முன் நீராட விரும்பினார் நந்தனார்; குளம் இல்லை. பூதகணங்களைக் கொண்டு ஒரே இரவில் குளம் வெட்டினார் பிள்ளையார். இன்றும் அவர் ‘குளம் வெட்டிய பிள்ளையார்’."], "r": ["dm"], "go": []},
+{"g": "history", "k": "rec", "t": ["A story told again and again", "திரும்பத் திரும்பச் சொல்லப்பட்ட கதை"], "x": ["Sundarar named him in the 8th century, and the Periya Puranam told his life in the 12th. In the 19th Gopalakrishna Bharati, himself a Brahmin, wrote a musical play that showed how cruelly he was treated. Nandanar has since become a symbol of protest for Dalit rights.", "8-ஆம் நூற்றாண்டில் சுந்தரர் அவர் பெயரைச் சொன்னார்; 12-இல் பெரியபுராணம் வாழ்க்கையைச் சொன்னது. 19-இல் கோபாலகிருஷ்ண பாரதியின் ‘நந்தனார் சரித்திரம்’ அவர் பட்ட கொடுமைகளைப் பாடியது. தலித் உரிமைப் போராட்டங்களுக்கு இன்று அவர் ஓர் அடையாளம்."], "r": ["wpn"], "go": []}
+],
+"links":[
+{"id": "story", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["chidambaram", "Where Nandanar’s journey ended.", "நந்தனாரின் பயணம் முடிந்த இடம்.", "28"]], "r": ["dm", "osm"]},
+{"id": "stories", "n": ["Story trail", "கதைத் தடம்"], "c": "stories"},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["vaitheeswaran", "Shiva the doctor, and the Mars temple.", "வைத்தியராகச் சிவன்; செவ்வாய்த் தலம்.", "4.5"], ["sirkazhi", "Where the child Sambandar began to sing.", "ஞானசம்பந்தர் பாடத் தொடங்கிய இடம்.", "10.5"], ["melakadambur", "A temple built as a stone chariot.", "கல் தேர் வடிவக் கோயில்.", "23"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["Half a day round Sirkazhi", "சீர்காழியைச் சுற்றி அரை நாள்"], "km": 42, "mode": "driving", "x": ["Vaitheeswaran Koil and Thiruppunkur first: they may shut at 11. Thiruvenkadu is open till noon, Sirkazhi till 1.", "வைத்தீஸ்வரன்கோயிலும் திருப்புன்கூரும் காலை 11 மணிக்கே நடை சாத்தலாம்; முதலில் அங்கே செல்லுங்கள். திருவெண்காடு நண்பகல் வரை, சீர்காழி 1 மணி வரை."], "r": ["osm", "dm", "dmv", "dms", "dmt"], "s": [["sirkazhi", 0], ["vaitheeswaran", 6], ["thiruppunkur", 4], ["thiruvenkadu", 18], ["sirkazhi", 14]]},
+{"n": ["A day from Chidambaram", "சிதம்பரத்திலிருந்து ஒரு நாள்"], "km": 106, "mode": "driving", "x": ["Leave early: most temples shut around noon and open again in the late afternoon.", "அதிகாலையில் கிளம்புங்கள். பெரும்பாலான கோயில்கள் நண்பகலில் மூடி மாலையில்தான் திறக்கும்."], "r": ["osm"], "s": [["chidambaram", 0], ["sirkazhi", 20], ["vaitheeswaran", 6], ["thiruppunkur", 4], ["thiruvenkadu", 18], ["thirukkadaiyur", 15], ["chidambaram", 43]]}
+],
+"reach":{"rail": {"x": ["Vaitheeswaran Koil (VDL) is about 3.3 km away by road.", "வைத்தீஸ்வரன்கோயில் (VDL) நிலையம் சாலை வழி சுமார் 3.3 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["There are many buses from Mayiladuthurai and from Sirkazhi.", "மயிலாடுதுறையிலிருந்தும் சீர்காழியிலிருந்தும் நிறையப் பேருந்துகள் உண்டு."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Sirkazhi", "சீர்காழி", 11, "Sirkazhi, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 12, "Mayiladuthurai, Tamil Nadu"], ["Chidambaram", "சிதம்பரம்", 28, "Chidambaram, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 47, "Kumbakonam, Tamil Nadu"], ["Chennai", "சென்னை", 250, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["A visit to the temple", "கோயில் தரிசனம்"], "u": "https://www.youtube.com/watch?v=fEU2lvnMP2s"},
+{"k": "watch", "t": ["The story of Nandanar", "நந்தனார் கதை"], "u": "https://www.youtube.com/watch?v=mIwy68MCLgg"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/திருப்புன்கூர்_சிவலோகநாதர்_கோயில்"}
+],
+"refs":{
+"dm": ["Sivalokanathar Temple, Thiruppunkur, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=511", "press"],
+"tmb": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari (1961), Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_2/திருப்புன்கூர்_சிவலோகன்", "book"],
+"wpn": ["Nandanar, Wikipedia", "https://en.wikipedia.org/wiki/Nandanar", "ency"],
+"pm": ["Sundarar, seventh Thirumurai, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0211.html", "book"],
+"dmv": ["Vaidyanathaswamy Temple, Vaitheeswaran Koil, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=584", "press"],
+"dms": ["Sattainathar Temple, Sirkazhi, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=495", "press"],
+"dmt": ["Swetharanyeswarar Temple, Thiruvenkadu, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=530", "press"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/11.18832/79.67807", "map"]
+}
+}

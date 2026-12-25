@@ -710,7 +710,9 @@ const SEAS=[[['Bay of Bengal','வங்காள விரிகுடா'],11.
 const DEITY={siva:['Shiva','சிவன்'],vishnu:['Vishnu','பெருமாள்'],murugan:['Murugan','முருகன்'],amman:['Goddess','அம்மன்'],ganesha:['Ganesha','விநாயகர்'],navagraha:['The Sun','சூரியன்'],light:['Jothi, the light','ஜோதி']};
 const TYPE={gov:['Government page','அரசுப் பக்கம்'],court:['Court judgment','நீதிமன்றத் தீர்ப்பு'],news:['News report','செய்தி'],study:['Scholarly work','ஆய்வு நூல்'],museum:['Museum record','அருங்காட்சியகப் பதிவு'],inst:['Institution','நிறுவனப் பக்கம்'],ency:['Encyclopedia','கலைக்களஞ்சியம்'],press:['Newspaper temple directory','நாளிதழ் கோயில் பட்டியல்'],blog:['Blog or guide site','வலைப்பதிவு'],list:['Listing site','பட்டியல் தளம்'],map:['Map measurement','வரைபட அளவீடு'],book:['Book or text','நூல்']};
 let L=(store.get('kt-lang')||((navigator.language||'').startsWith('ta')?'ta':'en'))==='ta'?1:0;
-const x=o=>o==null?'':Array.isArray(o)?(o[L]||o[0]):o, X=o=>esc(x(o));
+// a Tamil ending stays on the line of its number: 14-ஆவது
+const tie=s=>L&&s.replace?s.replace(/(\d-)(?=[\u0B80-\u0BFF])/g,'$1\u2060'):s;
+const x=o=>o==null?'':Array.isArray(o)?tie(o[L]||o[0]):o, X=o=>esc(x(o));
 const w=(k,v)=>{let s=W[k][L];if(v!=null)s=s.replace(/\{\w\}/,v);return s};
 const other=o=>`<span lang="${L?'en':'ta'}">${esc(o[1-L])}</span>`;
 

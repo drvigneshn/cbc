@@ -1,0 +1,78 @@
+{
+"id":"thiruvenkadu",
+"checked":"2026-12-25",
+"plan":true,
+"gate":[11.17514, 79.81064],
+"lead":["Three gods, three tanks, three sacred trees. Aghora, Shiva at his fiercest, is seen only here, striding out with his left foot first. Nataraja has his hall and his Rahasyam, as at Chidambaram.", "மூன்று மூர்த்திகள், மூன்று குளங்கள், மூன்று தல மரங்கள். இடக் கால் முன்வைத்து நடக்கும் அகோர மூர்த்தியை இங்கே மட்டுமே காணலாம். சிதம்பரத்தைப் போலவே நடராஜர் சபையும் ரகசியமும் உண்டு."],
+"facts":[
+{"k": ["Main deity", "மூலவர்"], "v": ["Swetharanyeswarar, lord of the white forest; self-formed", "சுவேதாரண்யேஸ்வரர் (வெண்காட்டு நாதர்), சுயம்பு"], "r": ["dm"]},
+{"k": ["Goddess", "அம்மன்"], "v": ["Brahmavidyambal, who taught Brahma", "பிரம்மவித்யாம்பாள்; பிரம்மனுக்குக் கல்வி தந்தவள்"], "r": ["dm", "wp"]},
+{"k": ["Planet", "கிரகம்"], "v": ["Mercury (Budha), in a shrine of his own", "புதன், தனிச் சன்னதி"], "r": ["dm", "utm"]},
+{"k": ["Tanks", "தீர்த்தங்கள்"], "v": ["Agni, Surya and Chandra: fire, sun, moon", "அக்னி, சூரிய, சந்திர தீர்த்தங்கள்"], "r": ["dm"]},
+{"k": ["Trees", "தல மரங்கள்"], "v": ["Banyan, bilva and konrai", "வடவால், வில்வம், கொன்றை"], "r": ["dm"]},
+{"k": ["Inscriptions", "கல்வெட்டுகள்"], "v": ["About a hundred", "சுமார் நூறு"], "r": ["wp"]},
+{"k": ["Thevaram temple", "தேவாரத் தலம்"], "v": ["The 11th on the north bank of the Kaveri", "காவிரி வடகரையில் 11-ஆவது தலம்"], "r": ["dm"]}
+],
+"puja":["06:00", "08:30", "11:00", "17:30", "19:30", "20:30"],
+"pujar":["hr"],
+"tips":[
+{"t": ["Sunday at midnight", "ஞாயிறு நள்ளிரவு"], "x": ["Every Sunday, about 12 at night, there is a special puja for Aghora.", "ஞாயிறுதோறும் இரவு சுமார் 12 மணிக்கு அகோர மூர்த்திக்குச் சிறப்புப் பூசை."], "r": ["dm"]},
+{"t": ["For Mercury, seventeen", "புதனுக்குப் பதினேழு"], "x": ["Seventeen lamps and seventeen rounds, with green cloth, white flowers and green gram. Musicians and actors come to him, and people who want a clear mind and good speech.", "17 தீபம், 17 சுற்று; பச்சை வஸ்திரம், வெண்மலர், பச்சைப் பயறு. கல்வியும் பேச்சுத் திறமையும் வேண்டுவோரும், இசை, திரைக் கலைஞர்களும் வருவர்."], "r": ["dm"]},
+{"t": ["Find the three tanks", "மூன்று குளங்களையும் காணுங்கள்"], "x": ["Go in by the east: the Fire tank is on the left, then the Sun tank. The Moon tank, the largest, is north of the shrine. On its east bank stands a great banyan, with Rudra’s footprint under it.", "கிழக்கு வாயிலில் நுழைந்தால் இடப்பக்கம் அக்னி குளம்; அடுத்து சூரிய குளம். பெரியது சந்திர குளம், சன்னதிக்கு வடக்கே. அதன் கிழக்குக் கரையில் பெரிய ஆலமரம்; மரத்தடியில் ருத்ர பாதம்."], "r": ["dm", "tmb", "osm"]}
+],
+"festlead":["The Indra festival of Masi lasts 13 days. The Silappathikaram tells of an Indra festival in the port next door, Kaveripoompattinam.", "மாசியில் 13 நாள் இந்திரப் பெருவிழா. அருகிலுள்ள காவிரிப்பூம்பட்டினத்தில் நடந்த இந்திர விழாவைச் சிலப்பதிகாரம் சொல்கிறது."],
+"festr":["dm"],
+"year":[
+{"k": ["February – March", "மாசி"], "v": ["The Indra festival, 13 days", "இந்திரப் பெருவிழா, 13 நாள்"], "r": ["dm"]},
+{"k": ["June – July", "ஆனி"], "v": ["Aani Thirumanjanam: Nataraja is bathed. He is anointed six times a year.", "ஆனித் திருமஞ்சனம். நடராஜருக்கு ஆண்டுக்கு ஆறு அபிஷேகங்கள்."], "r": ["wp", "dm"]},
+{"k": ["July – August", "ஆடி"], "v": ["Pattinathar’s initiation, and Aadi Pooram", "பட்டினத்தார் சிவதீட்சை விழா, ஆடிப்பூரம்"], "r": ["dm"]},
+{"k": ["November – December", "கார்த்திகை"], "v": ["The great anointing of Aghora, on the third Sunday", "மூன்றாம் ஞாயிறு: அகோர மூர்த்திக்கு மகா அபிஷேகம்"], "r": ["dm"]}
+],
+"festnote":["The dates were worked out for this guide from the star and moon calendar. The temple announces the final programme.", "இந்தத் தேதிகள் நட்சத்திரம், திதி கொண்டு இங்கே கணக்கிட்டவை. கோயில் அறிவிப்பே இறுதி."],
+"srcnote":["{n} sources, in the order they appear. Each page was opened and read on 24 December 2026, except the HR&CE page: it was read through web search.", "{n} ஆதாரங்கள், பக்கத்தில் வரும் வரிசையில். அறநிலையத் துறைப் பக்கத்தை மட்டும் இணையத் தேடல் வழியாகப் படித்தோம்; மற்ற ஒவ்வொரு பக்கத்தையும் 2026 டிசம்பர் 24 அன்று திறந்து படித்தோம்."],
+"special":[
+{"t": ["Shiva in full stride", "நடக்கும் சிவன்"], "x": ["Aghora is the 43rd of the 64 forms of Shiva. His left foot is forward, as if he were about to walk out of the shrine. Look for him in the west corridor, facing Kali.", "சிவனின் 64 வடிவங்களில் 43-ஆவது அகோர மூர்த்தி. இடக் கால் முன்வைத்து, சன்னதியை விட்டு நடந்து வருவதுபோல் நிற்கிறார். மேற்குப் பிராகாரத்தில், எதிரே காளி."], "r": ["dm", "tmb"]},
+{"t": ["The first Chidambaram", "ஆதி சிதம்பரம்"], "x": ["Tradition says Shiva danced here before he danced at Chidambaram. As there, Vishnu lies beside Nataraja, a crystal linga is bathed four times a day, and there is a Rahasyam.", "சிதம்பரத்துக்கு முன்பே சிவன் ஆடியது இங்கே என்பது மரபு. அங்குபோலவே நடராஜர் அருகே திருமால், தினமும் நான்கு முறை ஸ்படிக லிங்க அபிஷேகம், ரகசியமும் உண்டு."], "r": ["dm", "wp"]},
+{"t": ["A mother’s hip", "இடுப்பில் ஒரு குழந்தை"], "x": ["In the goddess’s corridor she stands with a child on her hip. The child is Sambandar.", "அம்மன் கோயில் பிராகாரத்தில், இடுப்பில் குழந்தையுடன் நிற்கும் அம்மை. அந்தக் குழந்தை சம்பந்தர்."], "r": ["dm", "wp"]},
+{"t": ["Pattinathar’s teacher", "பட்டினத்தாரின் குரு"], "x": ["The rich merchant of Kaveripoompattinam who gave up everything was initiated here. His teacher was the god of this temple, and he bore the god’s name: Thiruvenkadar.", "செல்வம் அனைத்தையும் துறந்த காவிரிப்பூம்பட்டினத்து வணிகர் பட்டினத்தார் சிவதீட்சை பெற்றது இங்கே. குரு, இக்கோயில் இறைவனே. அவர் பெயரும் திருவெண்காடர்."], "r": ["dm", "pat"]},
+{"t": ["Walls that kept accounts", "கணக்கு எழுதிய சுவர்கள்"], "x": ["The oldest inscription, from the 9th century, is of Aditya Chola’s time. Another lists what the royal family gave, queen Sembiyan Mahadevi among them: copper vessels, jewels, a golden image.", "மிகப் பழைய கல்வெட்டு ஆதித்த சோழன் காலம், 9-ஆம் நூற்றாண்டு. செம்பியன் மாதேவி முதலிய அரச குடும்பத்தார் தந்த செப்புப் பாத்திரங்கள், நகைகள், பொன் திருமேனியைப் பட்டியலிடுகிறது மற்றொன்று."], "r": ["srb"], "img": {"src": "photos/g-tv-wall.webp", "w": 900, "h": 675, "alt": ["A shrine wall covered with lines of old writing, above a band of small carved figures and a base of stone lotus petals", "பழைய எழுத்துகள் நிறைந்த கருவறைச் சுவர்; கீழே சிறு சிற்பங்களின் வரிசை, தாமரை இதழ் வடிவ அடித்தளம்"], "cap": ["A wall covered with inscriptions.", "கல்வெட்டுகள் நிறைந்த சுவர்."], "by": "VasuVR", "lic": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:TK26-30-TVK-Thiruvenkadu_Swetharanyeshwarar_temple_Sculptures_at_back_left.jpg"}}
+],
+"verse":{"ta": "பேயடையா பிரிவெய்தும் பிள்ளையினோ டுள்ளநினை\nவாயினவே வரம்பெறுவர் ஐயுறவேண் டாவொன்றும்\nவேயனதோ ளுமைபங்கன் வெண்காட்டு முக்குளநீர்\nதோய்வினையா ரவர்தம்மைத் தோயாவாந் தீவினையே.", "en": "No spirit will come near them; it will go. They will be given a child, and all that the heart asks: have no doubt of it. No wrong they have done will touch those who bathe in the three tanks of Venkadu, home of him who shares his body with Uma.", "by": ["Thirugnana Sambandar, Thevaram 2.48.2. This is the verse in the story of Meykandar. Translated for this guide.", "திருஞானசம்பந்தர், தேவாரம் 2.48.2. மெய்கண்டார் கதையில் வரும் பாடல் இதுவே."], "r": ["pm", "tmb"]},
+"stories":[
+{"g": "legend", "k": "trad", "t": ["The wounded bull", "காயம்பட்ட நந்தி"], "x": ["A demon won Shiva’s own trident by penance, and used it on Shiva’s bull. The bull came with his wounds and complained. From Shiva’s anger stepped Aghora. One look at him, and the demon fell at his feet. He is still there under Aghora’s foot, and the bull with his scars stands in the hall.", "தவம் செய்து சிவனின் சூலத்தைப் பெற்ற மருத்துவாசுரன், அதையே நந்தி மீது வீசினான். காயத்துடன் வந்து முறையிட்டது நந்தி. சிவனின் கோபத்திலிருந்து தோன்றினார் அகோர மூர்த்தி. பார்த்த மாத்திரத்தில் அசுரன் காலில் விழுந்தான். இன்றும் அவர் காலடியில் அசுரன்; மண்டபத்தில் காயங்களுடன் நந்தி."], "r": ["dm"], "go": []},
+{"g": "legend", "k": "trad", "t": ["Carried in on her hip", "இடுப்பில் தூக்கி வந்தாள்"], "x": ["When Sambandar reached the edge of the village, every grain of sand looked to him like a linga. He was afraid to put his foot down, and called: Amma! The goddess came, lifted him to her hip, and carried him in.", "ஊரின் வட எல்லைக்கு வந்த சம்பந்தருக்கு மணலெல்லாம் சிவலிங்கமாகத் தெரிந்தது. கால் வைக்க அஞ்சி ‘அம்மா’ என்று அழைத்தார். அம்மை வந்து இடுப்பில் தூக்கிக்கொண்டு கோயிலுக்குள் சென்றாள்."], "r": ["dm", "wp"], "go": ["sirkazhi"]},
+{"g": "legend", "k": "trad", "t": ["The verse that gave a son", "மகனைத் தந்த பாடல்"], "x": ["Achyuta Kalappalar had no child. His guru drew a cord through the leaves of the hymns, and they opened at the verse above. He came and bathed in the three tanks. In a dream Shiva told him that no child was meant for him in this life. Then it is for my sins, he wept, that Sambandar’s word has failed. A son was born: Meykandar, who gave Saiva Siddhanta its great book, the Sivagnana Bodham. His shrine is on the bank of the Fire tank.", "அச்சுத களப்பாளருக்குக் குழந்தை இல்லை. குரு தேவார ஏட்டில் கயிறு சாத்திப் பார்த்தார்; வந்தது மேலே உள்ள பாடல். முக்குளத்தில் நீராடி வேண்டினார். ‘இப்பிறவியில் உனக்குப் பிள்ளை இல்லை’ என்றார் கனவில் சிவன். ‘என் வினையால் சம்பந்தர் வாக்குப் பொய்த்ததே’ என்றுதான் வருந்தினார் அவர். பிறந்தார் மெய்கண்டார்; சிவஞான போதம் தந்தவர். அக்னி குளக்கரையில் அவருக்குச் சன்னதி உண்டு."], "r": ["tmb", "wp", "dm"], "go": []},
+{"g": "history", "k": "rec", "t": ["Bronzes with a date", "ஆண்டு தெரிந்த செப்புத் திருமேனிகள்"], "x": ["In the 26th year of Rajaraja Chola, about 1011, a man called Kolakkavan set up a bronze of Shiva with his bull. A year later others gave the goddess who stands with him. The inscriptions are on the walls here, so scholars can date these masterpieces exactly.", "இராசராச சோழனின் 26-ஆம் ஆட்சியாண்டில், சுமார் 1011-இல், ரிஷபவாகன தேவர் திருமேனியை எழுந்தருளுவித்தவர் கோலக்காவன். மறு ஆண்டு தேவியின் திருமேனியைத் தந்தனர் வேறு சிலர். இதைச் சொல்லும் கல்வெட்டுகள் இங்கே இருப்பதால், அவற்றின் ஆண்டு உறுதியாகத் தெரிகிறது."], "r": ["srb", "srbe"], "go": []},
+{"g": "history", "k": "rec", "t": ["Now in the Chennai museum", "இன்று சென்னை அருங்காட்சியகத்தில்"], "x": ["An 11th-century bronze found in this village is half Shiva, half Parvati, and about a metre tall. It is in the bronze gallery of the Government Museum in Chennai.", "இவ்வூரில் கிடைத்த 11-ஆம் நூற்றாண்டு அர்த்தநாரீஸ்வரர் செப்புத் திருமேனி, சுமார் ஒரு மீட்டர் உயரம். சென்னை அரசு அருங்காட்சியகத்தின் செப்புத் திருமேனிக் கூடத்தில் உள்ளது."], "r": ["wp", "srbe"], "go": []},
+{"g": "history", "k": "rec", "t": ["Flowers for Chidambaram", "சிதம்பரத்துக்கு மலர்த் தோட்டம்"], "x": ["In the time of Vikrama Chola a village assembly near here gave land for a flower garden, for the god at Chidambaram. The gift is cut on the stone at Thiruvenkadu.", "விக்கிரம சோழன் காலத்தில், அருகிலுள்ள ஓர் ஊர்ச் சபை சிதம்பரம் இறைவனுக்கு மலர்த் தோட்டம் அமைக்க நிலம் தந்தது. அந்தக் கொடை திருவெண்காட்டுக் கல்லில் பொறிக்கப்பட்டுள்ளது."], "r": ["srbc"], "go": ["chidambaram"]}
+],
+"links":[
+{"id": "graha", "n": ["Nine planets", "நவக்கிரகங்கள்"], "c": "graha"},
+{"id": "story", "n": ["Tied by a story", "கதையால் இணைந்தவை"], "p": [["chidambaram", "He danced here first, tradition says, and then there.", "முதலில் இங்கே, பிறகு அங்கே ஆடினார் என்பது மரபு.", "34"], ["sirkazhi", "The home of the child on her hip.", "அம்மை இடுப்பில் ஏந்திய குழந்தையின் ஊர்.", "14"]], "r": ["wp", "dm", "osm"]},
+{"id": "near", "n": ["Nearby", "அருகே"], "p": [["keezhaperumpallam", "The temple of Ketu.", "கேது தலம்.", "6.5"], ["vaitheeswaran", "Shiva the doctor, and the Mars temple.", "வைத்தியராகச் சிவன்; செவ்வாய்த் தலம்.", "14"], ["thirukkadaiyur", "Abirami, and Shiva who stopped death.", "அபிராமி; காலனை உதைத்த சிவன்.", "15"]], "r": ["osm"]}
+],
+"trips":[
+{"n": ["Four planets in a day", "ஒரே நாளில் நான்கு கிரகத் தலங்கள்"], "km": 92, "mode": "driving", "x": ["Mars, Mercury, Ketu and Saturn, with Abirami on the way. The town of Mayiladuthurai says that all nine can be seen in one day.", "செவ்வாய், புதன், கேது, சனி; வழியில் அபிராமி. ஒன்பதையுமே ஒரே நாளில் பார்க்கலாம் என்கிறது மயிலாடுதுறை நகராட்சி."], "r": ["osm", "utm"], "s": [["vaitheeswaran", 0], ["thiruvenkadu", 14], ["keezhaperumpallam", 7], ["thirukkadaiyur", 11], ["thirunallar", 22], ["vaitheeswaran", 38]]},
+{"n": ["Down the coast", "கடலோரமாகத் தெற்கே"], "km": 61, "mode": "driving", "x": ["One way, ending near Karaikal. The Danish fort at Tharangambadi was built in 1620; its museum is shut on Fridays.", "ஒரு வழிப் பயணம்; காரைக்கால் அருகே முடியும். தரங்கம்பாடியில் 1620-இல் கட்டிய டேனியர் கோட்டை; அதன் அருங்காட்சியகத்துக்கு வெள்ளிக்கிழமை விடுமுறை."], "r": ["osm", "mv"], "s": [["sirkazhi", 0], ["thiruvenkadu", 14], [["Poompuhar", "பூம்புகார்", 11.1441, 79.8551], 8], ["keezhaperumpallam", 4], ["thirukkadaiyur", 11], [["Tharangambadi fort", "தரங்கம்பாடி கோட்டை", 11.0247, 79.8556], 8], ["thirunallar", 16]]}
+],
+"reach":{"rail": {"x": ["Sirkazhi (SY) is about 15 km away by road, on the main line.", "முதன்மைப் பாதையில் உள்ள சீர்காழி (SY) நிலையம் சாலை வழி சுமார் 15 கி.மீ."], "r": ["osm"], "line": "main"}, "bus": {"x": ["On the road from Sirkazhi to Poompuhar.", "சீர்காழியிலிருந்து பூம்புகார் செல்லும் வழியில் உள்ளது."], "r": ["dm"]}, "car": {"x": ["About, by road:", "சாலை வழித் தூரம், சுமார்:"], "r": ["osm"], "d": [["Poompuhar", "பூம்புகார்", 8, "Poompuhar, Tamil Nadu"], ["Sirkazhi", "சீர்காழி", 14, "Sirkazhi, Tamil Nadu"], ["Mayiladuthurai", "மயிலாடுதுறை", 22, "Mayiladuthurai, Tamil Nadu"], ["Karaikal", "காரைக்கால்", 33, "Karaikal, Puducherry"], ["Chidambaram", "சிதம்பரம்", 34, "Chidambaram, Tamil Nadu"], ["Kumbakonam", "கும்பகோணம்", 58, "Kumbakonam, Tamil Nadu"], ["Chennai", "சென்னை", 255, "Chennai, Tamil Nadu"]]}},
+"more":[
+{"k": "watch", "t": ["A visit to the temple", "கோயில் தரிசனம்"], "u": "https://www.youtube.com/watch?v=9wl1g7fgY_Q"},
+{"k": "watch", "t": ["Its story", "தல வரலாறு"], "u": "https://www.youtube.com/watch?v=4K62W_77xNU"},
+{"k": "read", "t": ["The temple on Tamil Wikipedia", "தமிழ் விக்கிப்பீடியாவில் இக்கோயில்"], "u": "https://ta.wikipedia.org/wiki/திருவெண்காடு_சுவேதாரண்யேசுவரர்_கோயில்"}
+],
+"refs":{
+"dm": ["Swetharanyeswarar Temple, Thiruvenkadu, Dinamalar temple pages (in Tamil)", "https://temple.dinamalar.com/New.php?id=530", "press"],
+"wp": ["Swetharanyeswarar Temple, Wikipedia", "https://en.wikipedia.org/wiki/Swetharanyeswarar_Temple", "ency"],
+"utm": ["Places of interest, Mayiladuthurai Municipality", "https://www.tnurbantree.tn.gov.in/mayiladuthurai/places-of-interest/", "gov"],
+"hr": ["Swetharanyeswarar Temple, Thiruvenkadu, HR&CE Department", "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=18027&action=pooja_info", "gov"],
+"tmb": ["T. M. Bhaskara Thondaiman, Vengadam to Kumari (1961), Tamil Wikisource", "https://ta.wikisource.org/wiki/வேங்கடம்_முதல்_குமரி_வரை_2/வெண்காடு_மேவிய_விகிர்தன்", "book"],
+"srb": ["S. R. Balasubrahmanyam, Later Chola Temples", "https://www.wisdomlib.org/hinduism/book/later-chola-temples/d/doc212141.html", "study"],
+"pm": ["Sambandar, second Thirumurai, Project Madurai", "https://projectmadurai.org/pm_etexts/utf8/pmuni0157.html", "book"],
+"srbe": ["S. R. Balasubrahmanyam, Early Chola Temples", "https://www.wisdomlib.org/hinduism/book/early-chola-temples/d/doc210386.html", "study"],
+"srbc": ["S. R. Balasubrahmanyam, Later Chola Temples", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212016.html", "study"],
+"pat": ["Pattinathar, Wikipedia", "https://en.wikipedia.org/wiki/Pattinathar", "ency"],
+"mv": ["Places of interest, Mayiladuthurai District", "https://mayiladuthurai.nic.in/place-of-interest/", "gov"],
+"osm": ["Measured on OpenStreetMap and Overture Maps data, December 2026", "https://www.openstreetmap.org/#map=16/11.17514/79.81064", "map"]
+}
+}
