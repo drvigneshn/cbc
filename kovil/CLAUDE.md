@@ -1,9 +1,9 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. 41 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
-Tiruchirappalli, of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani,
-Srikalahasti). The other 17 are short entries.
+It grows area by area. 45 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
+Tiruchirappalli, of Madurai, of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu,
+Tiruttani, Srikalahasti). The other 13 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -52,10 +52,12 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
   the temple's custom gives (Vadalur, Melakadambur, Thirunallar), or for what to look for on the way in (Thiruvalangadu,
   Srikalahasti).
 - `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
-  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`, `athi`). One in a
-  guide at the most, and only where the temple is known for it. The drawing of Athi Varadar wears no mark on the forehead:
-  the two schools differ on it. The drawing of the air shows lamps, not the sanctum. Whoever has asked the phone for less
-  motion sees the last picture at once, so it must tell the story by itself.
+  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`, `athi`, `legs`,
+  `leaf`, `doors`, `fruit`). One in a guide at the most, and only where the temple is known for it. `dance` and `legs` share
+  the dancer in `SIVA`. The drawing of Athi Varadar wears no mark on the forehead: the two schools differ on it. The drawing
+  of the air shows lamps, not the sanctum, and behind the doors of Azhagar Kovil are steps and lamps, for there is no image.
+  Whoever has asked the phone for less motion sees the last picture at once, so it must tell the story by itself. In the
+  styles `--i` says when a part appears, `--w` when one goes, `--t` how long a move takes.
 - On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
   moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
 - `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
@@ -68,9 +70,11 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `verse`: `by` names the poet, the work and the number of the verse, and ends with "Translated for this guide." in English.
 - `events`: `d` is the day. With `d2` it is a span of days, or, one day apart and joined by "/", two days of which the temple
   decides one: the app then says "today or tomorrow", "in 5 or 6 days". With `on`, a list, it comes on each of those days
-  and not between them; `d` is the first of them and `d2` the last. `big` is for the great ones. Dates worked out here and
-  not announced by the temple are named as such in `festnote`. `year` holds what comes every year, the small feasts
-  together in one row, "Also kept".
+  and not between them; `d` is the first of them and `d2` the last. `big` is 1 for the great ones and 2 for a day that the
+  whole state knows (Azhagar in the Vaigai): of several on one day the front page names the greater, then the one of the
+  better-known temple (`rk`). An event shows its sources only if it has a line of text, `x`. Dates worked out here and not
+  announced by the temple are named as such in `festnote`. `year` holds what comes every year, the small feasts together
+  in one row, "Also kept".
 - `srcnote` says on what day the pages were read, and which could only be read through web search.
 - Healing is told as what people believe, never as a promise.
 - A label on a town map is `[x, y, name, anchor, dx, dy, dot]`: `x` and `y` in metres, `dx` and `dy` already in the drawing's
@@ -149,7 +153,7 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 
 ## Still to do
 - The Wikipedia articles, for the guides and for every short entry, were opened and read in full between 24 and 26 December
-  2026. So was every other page the 40 newer guides rest on, except those of the HR&CE Department and the few that a guide
+  2026. So was every other page the 44 newer guides rest on, except those of the HR&CE Department and the few that a guide
   names in its `srcnote`. The guide to Chidambaram itself is older: its other sources were read through web search
   summaries. Open them and correct the texts.
 - Opening hours: the HR&CE Department's site refuses automated visits, so its hours were read through web search. Open
@@ -165,8 +169,8 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-Madurai with Palani, Rameswaram and the far south, Coimbatore. Good temples of Chennai and Kanchipuram that the app does
-not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at
+Palani with Pillaiyarpatti, Srivilliputhur, Avudaiyarkoil and Kudumiyanmalai; Rameswaram and the far south; Coimbatore.
+Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at
 Thiruvanmiyur, Thiruvottiyur.
 
 Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,

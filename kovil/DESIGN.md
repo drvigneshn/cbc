@@ -111,9 +111,10 @@ One breakpoint, **740 px**: below it one column, from it two, so that the smalle
 
 **Places.** Today is where the app opens. Every place keeps its own scroll position; pressed again, it goes to its top.
 "Back" on a temple's page names the place it goes to.
-- **Today:** the festival of the day on turmeric (of several, the one that began last; on other days the next one), the date
-  with the day's planet and its temple, where from, five temples (the open ones within 50 km first), the next four
-  festivals, a story that changes every day.
+- **Today:** the festival of the day on turmeric (of several, the one that began last; of those that begin together, the
+  greater one, then the one of the better-known temple; on other days the next one), the date with the day's planet and its
+  temple, where from, five temples (the open ones within 50 km first), the next four festivals, a story that changes every
+  day.
 - **Map:** on a phone it fills the screen between the title and the bar, and one finger moves it. A circuit brings a card
   with its name, its list and its route. A temple that is tapped brings its own card in the same spot.
 - **List:** how many are open, search, where from and which month, the circuits, then the list. While something is typed
@@ -138,7 +139,7 @@ sight:
 
 A part opens at its top, or where it was left; pressed again, it goes to its top. "Back" leaves the guide, however many
 parts were opened. The jumps to the sections of a part scroll away on a phone; from 740 px they stand beside the parts, and
-the one in view is marked. White and tint take turns; red, turmeric and black grounds are for the verse, the bronze and the
+the one in view is marked, and none while the reader is above the first. White and tint take turns; red, turmeric and black grounds are for the verse, the bronze and the
 curtain, or the drawing that stands in its place, only. The bronze of Chidambaram rises behind the name without a frame; other guides show a photo there.
 
 A guide shows only what it has: no plan, no verse, no drawing is ever hinted at. A walk without a plan is a numbered
