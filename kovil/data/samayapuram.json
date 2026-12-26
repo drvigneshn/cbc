@@ -2,6 +2,7 @@
 "id":"samayapuram",
 "checked":"2026-12-26",
 "plan":true,
+"view":{"src": "photos/g-sm-view.webp", "w": 927, "h": 594, "alt": ["A small tower covered all over in gold, with goddesses on every tier, glows against a dark blue evening sky", "கருநீல மாலை வானின் முன் ஒளிரும் சிறிய விமானம்; முழுதும் பொன், அடுக்குதோறும் அம்மன் உருவங்கள்"], "cap": ["The golden tower at nightfall.", "மாலை மயங்கும் வேளையில் பொன் விமானம்."], "by": "Thamizhpparithi Maari", "lic": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Temple_tower_of_Samayapuram_Mariamman.jpg", "crop": 1},
 "gate":[10.91845, 78.73906],
 "lead":["Elsewhere people fast for the goddess. Here, for 28 days every year, the goddess fasts for them and for the whole world, and they shower her with flowers. Her image is made of clay and herbs, so no water may touch it.", "மற்ற இடங்களில் அம்மனுக்காக மக்கள் விரதம் இருப்பார்கள். இங்கே ஆண்டுக்கு 28 நாள், மக்களுக்காகவும் உலகுக்காகவும் அம்மனே விரதம் இருக்கிறார்; மக்கள் பூமாரி பொழிகிறார்கள். மண்ணும் மூலிகையும் கொண்ட திருமேனி என்பதால் அதன் மேல் நீர் படுவதில்லை."],
 "facts":[
@@ -11,6 +12,7 @@
 {"k": ["Tree and water", "தல மரம், தீர்த்தம்"], "v": ["Neem; the Mari tank to the west, and the Peruvalai canal", "வேம்பு; மேற்கே மாரி தீர்த்தம், பெருவளை வாய்க்கால்"], "r": ["wt"]},
 {"k": ["The place", "இடம்"], "v": ["Kannanur, or Kannapuram, in older days", "கண்ணனூர், கண்ணபுரம் என்பவை பழைய பெயர்கள்"], "r": ["wt", "dm"]},
 {"k": ["A temple of her own", "தனிக் கோயில்"], "v": ["Since 1706, under the Nayak king Vijayaranga Chokkanatha", "1706 முதல்; விஜயரங்க சொக்கநாத நாயக்கர் காலம்"], "r": ["wt"]},
+{"k": ["Golden tower", "பொன் விமானம்"], "v": ["71 kg of gold, given by devotees over the years. Finished in 2007.", "71 கிலோ பொன்; பக்தர்கள் பல ஆண்டுகளாக அளித்தது. 2007-இல் முடிந்தது."], "r": ["htg"]},
 {"k": ["Gifts", "காணிக்கை"], "v": ["Only Palani takes in more, of all the temples of Tamil Nadu.", "தமிழகக் கோயில்களில் பழனிக்கு அடுத்த வருவாய்."], "r": ["wp"]},
 {"k": ["Pilgrims", "பக்தர்கள்"], "v": ["Many come from Karnataka. In her they see their own Chamundeswari.", "கர்நாடகத்திலிருந்து ஏராளமானோர். இவரில் தங்கள் சாமுண்டீஸ்வரியைக் காண்கிறார்கள்."], "r": ["dm"]}
 ],
@@ -71,6 +73,7 @@
 "hj": ["Pujas at Arulmigu Jambukeswarar Akilandeswari Temple, HR&CE Department", "https://thiruvanaikavaljambukeswarar.hrce.tn.gov.in/hrcehome/index_temple.php?tid=25706&action=pooja_info", "gov"],
 "dtp": ["Tamil Nadu eases mobile phone restrictions at 52 temples, bans photography and selfies, DT Next, 14 October 2026", "https://www.dtnext.in/news/tamilnadu/tamil-nadu-eases-mobile-phone-restrictions-at-52-temples-bans-photography-and-selfies", "news"],
 "dtf": ["Colourful Samayapuram poochorithal grabs attention, DT Next, 10 March 2025", "https://www.dtnext.in/news/tamilnadu/tamil-nadu-colourful-samayapuram-poochorithal-grabs-attention-825726", "news"],
+"htg": ["Gold vimana, highlight for kumbabhishekam at Mariamman Temple, Hinduism Today, 11 February 2007", "https://www.hinduismtoday.com/hpi/2007/02/11/gold-vimana-highlight-for-kumbabhishekam-at-mariamman-temple/", "press"],
 "sh": ["Maa vilakku recipe, Sharmis Passions", "https://www.sharmispassions.com/maa-vilakku-recipe/", "blog"],
 "sbk": ["S. R. Balasubrahmanyam, Later Chola Temples: Kannanur Koppam", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212138.html", "study"],
 "sbh": ["S. R. Balasubrahmanyam, Later Chola Temples: the Hoysalas", "https://www.wisdomlib.org/south-asia/book/later-chola-temples/d/doc212133.html", "study"],
