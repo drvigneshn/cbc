@@ -86,7 +86,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     await p.click('#rows .row[data-id="palani"]'); await p.waitForSelector('#page h1'); ok(await p.evaluate(() => scrollY) === 0, 'temple page opens at the top');
     await p.goBack(); await p.waitForSelector('#rows .row', { state: 'visible' }); await p.waitForTimeout(250); ok(Math.abs(await p.evaluate(() => scrollY) - y) < 5, 'back returns to the same place');
     for (const at of ['2026-12-25T05:00:00Z', '2027-03-05T03:00:00Z', '2027-03-05T20:00:00Z', '2027-04-29T05:00:00Z']) {
-      const d = new Date(Date.parse(at) + 198e5).toISOString().slice(0, 10), E = T.events.filter(e => (e.d2 || e.d) >= d), e = E.filter(e => e.d <= d).at(-1) || E[0], txt = (e.d <= d ? 'Today: ' : 'Next: ') + e.n[0]; // the day in India
+      const d = new Date(Date.parse(at) + 198e5).toISOString().slice(0, 10), E = T.events.filter(e => (e.d2 || e.d) >= d), e = E.filter(e => e.d <= d).at(-1) || E[0], two = !e.on && e.d2 && Date.parse(e.d2) - Date.parse(e.d) === 864e5, txt = (e.d > d ? 'Next: ' : !two ? 'Today: ' : e.d === d ? 'Today or tomorrow: ' : 'Yesterday or today: ') + e.n[0]; // the day in India; of two days the temple decides one
       const q = await mk({ at }); await q.goto(U); await q.waitForSelector('#near .row'); const f = await q.locator('#fest').innerText(); ok(f.includes(txt), `${at}: ${f}`); await q.context().close();
     }
   }

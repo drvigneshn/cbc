@@ -1,8 +1,8 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. The 31 temples of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, and of Tiruchirappalli
-have full guides; the other 27 are short entries.
+It grows area by area. 37 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
+Tiruchirappalli, of Chennai and Kanchipuram. The other 21 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -31,14 +31,16 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
    `img` a photo (see below), `rk` which name wins when the map is crowded, `k` other spellings people type.
 2. **Full guide**: copy `data/thirunallar.json` (`data/chidambaram.json` has more in it than most temples need), change
    `id`, and set `"guide": true` on its line in `temples.json`. Its `src` there is then no longer needed. See below.
-   It needs `puja`, the times of the pujas, and `pujar`, their sources; its hours stay in `temples.json`.
+   It needs `puja`, the times of the pujas, and `pujar`, their sources (leave out both where there is no worship, as at the
+   Shore Temple); its hours stay in `temples.json`.
    Leave out any part the temple does not need (`acts`, `verse`, `rahas`, `walk`, `stories`, `links`, `trips`,
    `checks`, `plan`): that section then simply does not appear.
 3. Festival dates go in `events` in `temples.json`, in date order.
 4. Add new files to `FILES` in `sw.js`, and raise the number in `CACHE` there with **every** change to any file.
    That number is what sends the update to phones.
 5. Run `node tools/check.mjs`, then `node tools/test.cjs`. Words after the second run only some parts: `hours`, `floor`
-   (loading, double text, focus, names, first screen), `guide`, `phone`. Look at the page on a phone width in both languages.
+   (loading, double text, focus, names, first screen), `guide`, `phone`, `maps` (the names on the drawings). Look at the
+   page on a phone width in both languages.
 
 ### Writing a full guide
 Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2 to 6 `special`, 2 to 6 `stories`, 1 to 3
@@ -48,7 +50,8 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that
   the temple's custom gives (Vadalur, Melakadambur, Thirunallar).
 - `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
-  in `index.html` (`seven`, `moon`, `nandi`, `water`). One in a guide at the most, and only where the temple is known for it.
+  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `athi`). One in a guide at the most, and only
+  where the temple is known for it. The drawing of Athi Varadar wears no mark on the forehead: the two schools differ on it.
 - On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
   moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
 - `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
@@ -56,11 +59,14 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `links` are groups of connected temples: `town`, a story trail, a circuit (`c`), those tied by a story, those nearby.
   The first group that is not `town` is open. Each temple says in a few words what ties it.
 - `go` on a story leads to another temple. The text of the story must say why.
+- A stop of a trip is `[temple or [en, ta, latitude, longitude], km from the stop before]`. A third item `[en, ta]` is its
+  name in that trip, for a temple whose name on the map is that of its town (Ekambareswarar inside Kanchipuram).
 - `verse`: `by` names the poet, the work and the number of the verse, and ends with "Translated for this guide." in English.
 - `events`: `d` is the day. With `d2` it is a span of days, or, one day apart and joined by "/", two days of which the temple
-  decides one. With `on`, a list, it comes on each of those days and not between them; `d` is the first of them and `d2`
-  the last. `big` is for the great ones. Dates worked out here and not announced by the temple are named as such in
-  `festnote`. `year` holds what comes every year, the small feasts together in one row, "Also kept".
+  decides one: the app then says "today or tomorrow", "in 5 or 6 days". With `on`, a list, it comes on each of those days
+  and not between them; `d` is the first of them and `d2` the last. `big` is for the great ones. Dates worked out here and
+  not announced by the temple are named as such in `festnote`. `year` holds what comes every year, the small feasts
+  together in one row, "Also kept".
 - `srcnote` says on what day the pages were read, and which could only be read through web search.
 - Healing is told as what people believe, never as a promise.
 - A label on a town map is `[x, y, name, anchor, dx, dy, dot]`: `x` and `y` in metres, `dx` and `dy` already in the drawing's
@@ -115,6 +121,8 @@ Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, m
   the stops of `walk`.
 - Only the owner's own photos, CC0, public domain, CC BY and CC BY-SA. Look at the photo and its page before using it.
   A photo under CC BY-SA stays under that licence after it is cut or resized.
+- Wikimedia turns away programs that fetch its photos without naming someone it can write to. The owner has not agreed to
+  that, so do not fetch photos there by program. The best way to more pictures is the owner's own camera.
 
 Shapes used throughout: text is always `["English", "தமிழ்"]`; `r` lists source keys; `m` lists links to watch or read.
 A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `diff` accounts differ.
@@ -149,11 +157,13 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-Chennai with Kanchipuram and Tiruvannamalai, Madurai with Palani, Rameswaram and the far south, Coimbatore.
+The rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani, Srikalahasti), Madurai with Palani, Rameswaram and the
+far south, Coimbatore. Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta
+Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at Thiruvanmiyur, Thiruvottiyur.
 
 Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,
 the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdomlib.org (inscriptions), Project Madurai
-(hymns), DT Next's reports (trains). The HR&CE Department's site refuses automated visits.
+(hymns), DT Next's reports (trains). The HR&CE Department's site and Tamil Nadu Tourism's refuse automated visits.
 
 ## Credits that must stay
 - Map data © OpenStreetMap contributors and Overture Maps Foundation, under the Open Database License. The files made

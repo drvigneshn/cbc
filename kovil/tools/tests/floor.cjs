@@ -82,11 +82,11 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
     ok(!bad.length, `${w} ${l}: broken names ${bad.slice(0, 4)}`); await p.context().close();
   })));
 
-  // no word of a full guide is cut on the narrowest phone, stories and sources opened
+  // no word of a full guide, or of the bar below it, is cut on the narrowest phone, stories and sources opened
   if (part === 'words') { const J = ['en', 'ta'].flatMap(l => T.temples.filter(t => t.guide).map(t => [l, t.id]));
     await Promise.all([1, 2, 3, 4].map(async () => { for (let j; j = J.shift();) { const [l, i] = j, p = await mk({ w: 320, l, init: broken }), bad = [];
       for (const k of ['before', 'at', 'tales']) { await p.goto(`${U}#${i}-${k}`); await p.waitForSelector(`.parts [aria-current][data-k=${k}]`); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); await p.waitForTimeout(80);
-        bad.push(...await p.evaluate(() => { const W = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), o = []; for (let t; t = W.nextNode();) if (!t.parentElement.closest('svg,script,style') && t.parentElement.offsetParent) o.push(...broken(t)); return o; })); }
+        bad.push(...await p.evaluate(() => [...document.querySelectorAll('main,#do')].flatMap(e => { const W = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), o = []; for (let t; t = W.nextNode();) if (!t.parentElement.closest('svg,script,style') && t.parentElement.offsetParent) o.push(...broken(t)); return o; }))); }
       ok(!bad.length, `320 ${l} ${i}: cut words ${bad.slice(0, 4)}`); await p.context().close(); } })); }
 
   // the answer is on the first screen of a small phone (360 x 640 is what a browser leaves of one), for every temple, in both languages, open or closed
