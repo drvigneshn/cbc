@@ -1018,10 +1018,10 @@ const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when
 const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span style="--w:${longest(x(s.t))}">${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
   <div class="in">${s.img?`<img src="${esc(s.img.src)}" width="${s.img.w}" height="${s.img.h}" alt="${X(s.img.alt)}" loading="lazy">`:''}<p>${cite(s.x,s.r)}</p>${s.img?`<p class="cap">${X(s.img.cap)} ${credit(s.img)}</p>`:''}${media(s.m)}
   ${s.go.length?`<div class="chips">${s.go.map(i=>`<a class="chip go" href="#${i}">${gop()}${X(T[i].m)}</a>`).join('')}</div>`:''}</div></details>`;
-const trip=(t,r)=>{const G=GUIDE,name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,pos=s=>Array.isArray(s)?[s[2],s[3]]:T[s].ll;return`<div class="trip"><h3>${X(r.n)}</h3><p>${cite(r.x,r.r)}</p>
+const trip=(t,r)=>{const name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,S=r.s.map(([s])=>Array.isArray(s)?[s[2],s[3]]:s===t.id?GUIDE.gate:T[s].ll);return`<div class="trip"><h3>${X(r.n)}</h3><p>${cite(r.x,r.r)}</p>
   <ol class="rail">${r.s.map((s,i)=>`<li class="hot"><span class="km">${i?'+'+kms(s[1]):''}</span><span>${Array.isArray(s[0])||s[0]===t.id?`<b>${X(name(s[0]))}</b>`:`<a href="#${s[0]}">${X(name(s[0]))}</a>`}</span></li>`).join('')}</ol>
   <p class="mute small">${w('total',r.km)}</p>
-  <a class="more" href="${esc(gmap(G.gate,r.mode,r.s.slice(1,-1).map(s=>pos(s[0])),G.gate.join(',')))}"${OUT}>${I.go}${w('route')}</a></div>`};
+  <a class="more" href="${esc(gmap(S.at(-1),r.mode,S.slice(1,-1),S[0].join(',')))}"${OUT}>${I.go}${w('route')}</a></div>`};
 // the inside of each section
 const PART={
  glance:(t,G)=>`<h2>${w('glance')}</h2><div${G.view?' class="gl"':''}>${shot(G.view)}
