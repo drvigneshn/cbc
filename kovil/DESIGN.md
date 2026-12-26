@@ -71,6 +71,8 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
   slides in from the edge of the map. A long one that finds no room in one line is tried in two.
 - The letters on a town map and a temple plan are 14 px, 12 at the least on the narrowest phones. A name that would run over
   the edge moves in: `hold()` does both. `tools/tests/maps.cjs` finds a name that is cut, or lies on another or on a dot.
+- A hill on a town map lies under everything else, in a few faint steps of the colour of the buildings, without lines or
+  figures: enough to see why the streets bend, and where the steps go up.
 - A Tamil ending stays on the line of its number, as in 14-ஆவது, and so does a unit, as in 1.5 km: `tie()` sees to it.
   A long word that would be cut in the narrow column of `.facts` is written another way.
 - A line of verse that has to wrap goes on a little further in, so that the poem's own lines can still be counted.
@@ -139,9 +141,10 @@ parts were opened. The jumps to the sections of a part scroll away on a phone; f
 the one in view is marked. White and tint take turns; red, turmeric and black grounds are for the verse, the bronze and the
 curtain, or the drawing that stands in its place, only. The bronze of Chidambaram rises behind the name without a frame; other guides show a photo there.
 
-A guide shows only what it has: no plan, no verse, no drawing is ever hinted at. A walk without a plan is a numbered list,
-the order of worship. A drawing that changes at a press tells one story, needs no words inside it, and stays in the
-colours above. A single trip fills the width of a phone; two or more slide, with the edge of the next in sight.
+A guide shows only what it has: no plan, no verse, no drawing is ever hinted at. A walk without a plan is a numbered
+list, the order of worship. A drawing that changes at a press tells one story, needs no words inside it, and stays in
+the colours above. Its last picture also tells the story standing still, for those who have asked for less motion. A
+single trip fills the width of a phone; two or more slide, with the edge of the next in sight.
 
 ## States
 Every page has all of these, and `tools/tests/floor.cjs` looks at them.

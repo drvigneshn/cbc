@@ -1,5 +1,5 @@
 // Offline copy of the guide. Change the number whenever any file changes, so installed phones pick up the update.
-const CACHE = 'kovil-v1.11.0';
+const CACHE = 'kovil-v1.12.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png',
   'data/temples.json', 'data/map.json', 'data/chidambaram.json', 'data/govindaraja.json', 'data/thillai-kali.json',
@@ -11,7 +11,8 @@ const FILES = [
   'data/swamimalai.json', 'data/alangudi.json', 'data/thingalur.json', 'data/thanjavur.json', 'data/thiruvarur.json',
   'data/srirangam.json', 'data/thiruvanaikaval.json', 'data/samayapuram.json', 'data/ekambareswarar.json',
   'data/kamakshi.json', 'data/varadharaja.json', 'data/mahabalipuram.json', 'data/kapaleeshwarar.json',
-  'data/parthasarathy.json', 'data/chidambaram-plan.json', 'data/srimushnam-plan.json', 'data/vadalur-plan.json',
+  'data/parthasarathy.json', 'data/thiruvalangadu.json', 'data/tiruttani.json', 'data/srikalahasti.json',
+  'data/tiruvannamalai.json', 'data/chidambaram-plan.json', 'data/srimushnam-plan.json', 'data/vadalur-plan.json',
   'data/sirkazhi-plan.json', 'data/vaitheeswaran-plan.json', 'data/thiruvenkadu-plan.json',
   'data/thirukkadaiyur-plan.json', 'data/thirunallar-plan.json', 'data/gangaikonda-plan.json',
   'data/suriyanar-plan.json', 'data/thirunageswaram-plan.json', 'data/kumbeswarar-plan.json',
@@ -19,6 +20,8 @@ const FILES = [
   'data/thiruvarur-plan.json', 'data/srirangam-plan.json', 'data/thiruvanaikaval-plan.json',
   'data/samayapuram-plan.json', 'data/ekambareswarar-plan.json', 'data/varadharaja-plan.json',
   'data/mahabalipuram-plan.json', 'data/kapaleeshwarar-plan.json', 'data/parthasarathy-plan.json',
+  'data/thiruvalangadu-plan.json', 'data/tiruttani-plan.json', 'data/srikalahasti-plan.json',
+  'data/tiruvannamalai-plan.json',
   'fonts/anek-tamil-la.woff2', 'fonts/anek-tamil-ta.woff2', 'fonts/tiro-tamil-la.woff2', 'fonts/tiro-tamil-ta.woff2',
   'photos/nataraja.webp', 'photos/g-tank.webp', 'photos/g-night.webp', 'photos/g-roof.webp', 'photos/g-dancers.webp',
   'photos/g-mangrove.webp', 'photos/g-north.webp', 'photos/g-morning.webp', 'photos/g-elephant.webp',

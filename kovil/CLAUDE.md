@@ -1,8 +1,9 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. 37 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
-Tiruchirappalli, of Chennai and Kanchipuram. The other 21 are short entries.
+It grows area by area. 41 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
+Tiruchirappalli, of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani,
+Srikalahasti). The other 17 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -32,7 +33,7 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 2. **Full guide**: copy `data/thirunallar.json` (`data/chidambaram.json` has more in it than most temples need), change
    `id`, and set `"guide": true` on its line in `temples.json`. Its `src` there is then no longer needed. See below.
    It needs `puja`, the times of the pujas, and `pujar`, their sources (leave out both where there is no worship, as at the
-   Shore Temple); its hours stay in `temples.json`.
+   Shore Temple, and where the sources give no times that agree, as at Srikalahasti); its hours stay in `temples.json`.
    Leave out any part the temple does not need (`acts`, `verse`, `rahas`, `walk`, `stories`, `links`, `trips`,
    `checks`, `plan`): that section then simply does not appear.
 3. Festival dates go in `events` in `temples.json`, in date order.
@@ -48,10 +49,13 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `plan`: `true` for its own drawing, or the name of another temple in the same town, whose town map is then shown
   (the four small temples of Chidambaram use `"plan": "chidambaram"`). Leave it out if the map data has no building there.
 - `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that
-  the temple's custom gives (Vadalur, Melakadambur, Thirunallar).
+  the temple's custom gives (Vadalur, Melakadambur, Thirunallar), or for what to look for on the way in (Thiruvalangadu,
+  Srikalahasti).
 - `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
-  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `athi`). One in a guide at the most, and only
-  where the temple is known for it. The drawing of Athi Varadar wears no mark on the forehead: the two schools differ on it.
+  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`, `athi`). One in a
+  guide at the most, and only where the temple is known for it. The drawing of Athi Varadar wears no mark on the forehead:
+  the two schools differ on it. The drawing of the air shows lamps, not the sanctum. Whoever has asked the phone for less
+  motion sees the last picture at once, so it must tell the story by itself.
 - On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
   moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
 - `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
@@ -73,7 +77,9 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
   own units. An eighth item is the id of the temple that the label stands for, when it goes by another name there. Look at
   the map in both languages: Tamil names are longer and cover the streets first.
 - A town map can also have `walls` (ring walls with people living between them, as at Srirangam and Thiruvanaikaval), `canal`,
-  and a `floor` of its own when it shows the temple with fewer buildings than the plan.
+  a `floor` of its own when it shows the temple with fewer buildings than the plan, and `hill`: outlines of the ground above
+  one height after another, the lowest first, taken from the heights that NASA measured (SRTM). A `-plan.json` with `town` and
+  no `b` is a town map without a plan of the temple (Thiruvalangadu, Tiruttani, Srikalahasti).
 
 ### The diary
 A visitor's own notes and photos. They are kept in the browser (IndexedDB `kovil-thunai`, stores `visits` and `photos`) and
@@ -119,6 +125,8 @@ Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, m
   stay, add `y`, how far down it is, from 1 (top) to 100 (bottom).
 - A full guide can also have `view`, the photo beside the facts, and `img` on any item of `special`, `tips`, `stories` and
   the stops of `walk`.
+- A drawing of our own can stand where a photo would: an SVG in `photos/`, with a `cap` that says what it was drawn from, and
+  without `by`, `lic` and `u` (`tiruvannamalai-faces.svg`, the three outlines of the hill).
 - Only the owner's own photos, CC0, public domain, CC BY and CC BY-SA. Look at the photo and its page before using it.
   A photo under CC BY-SA stays under that licence after it is cut or resized.
 - Wikimedia turns away programs that fetch its photos without naming someone it can write to. The owner has not agreed to
@@ -141,7 +149,7 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
 
 ## Still to do
 - The Wikipedia articles, for the guides and for every short entry, were opened and read in full between 24 and 26 December
-  2026. So was every other page the 30 newer guides rest on, except those of the HR&CE Department and the few that a guide
+  2026. So was every other page the 40 newer guides rest on, except those of the HR&CE Department and the few that a guide
   names in its `srcnote`. The guide to Chidambaram itself is older: its other sources were read through web search
   summaries. Open them and correct the texts.
 - Opening hours: the HR&CE Department's site refuses automated visits, so its hours were read through web search. Open
@@ -157,9 +165,9 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-The rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani, Srikalahasti), Madurai with Palani, Rameswaram and the
-far south, Coimbatore. Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta
-Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at Thiruvanmiyur, Thiruvottiyur.
+Madurai with Palani, Rameswaram and the far south, Coimbatore. Good temples of Chennai and Kanchipuram that the app does
+not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at
+Thiruvanmiyur, Thiruvottiyur.
 
 Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,
 the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdomlib.org (inscriptions), Project Madurai
@@ -168,6 +176,7 @@ the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdo
 ## Credits that must stay
 - Map data © OpenStreetMap contributors and Overture Maps Foundation, under the Open Database License. The files made
   from it (`data/map.json`, `data/*-plan.json`) are offered under the same licence. Coastline: Natural Earth, public domain.
+  Heights of the hills: SRTM, NASA, public domain.
 - Fonts: Anek Tamil and Tiro Tamil, SIL Open Font License (`fonts/OFL.txt`).
 - Photos from Wikimedia Commons: photographer, licence and link are in each `img` record and shown under the photo.
 - `photos/nataraja.webp` (object 39328) and `photos/sambandar.jpg` (object 75960): The Metropolitan Museum of Art, public domain.
