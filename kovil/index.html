@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kovil Thunai</title>
-<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Each temple shows its opening hours, whether it is open now, and the sources for them. The 28 temples in and around Chidambaram, Sirkazhi, Kumbakonam, Thanjavur and Thiruvarur have full guides with festival dates, maps drawn to scale, stories, hymns, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
+<meta name="claude:search" content="A Tamil and English guide to the temples of Tamil Nadu. A map and list of 58 temples can be searched, grouped by area or by traditional circuit, and sorted by distance. Each temple shows its opening hours, whether it is open now, and the sources for them. The 31 temples in and around Chidambaram, Sirkazhi, Kumbakonam, Thanjavur, Thiruvarur and Tiruchirappalli have full guides with festival dates, maps drawn to scale, stories, hymns, connected temples, travel and numbered sources. Red and white temple-wall stripes, turmeric yellow and teal. Also called a temple navigator, temple finder or pilgrimage guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="A free Tamil and English guide to the temples of Tamil Nadu: map, circuits, opening hours, stories, sources and how to get there.">
 <meta name="theme-color" content="#b02a18">
@@ -476,6 +476,10 @@ p.been{margin:var(--s2) 0 0}
 .open .mo{transform:none;opacity:1}
 .nd{transition:transform 1.8s cubic-bezier(.65,0,.25,1)}
 .open .nd{transform:translate(96px,10px)}
+.wi{transform-origin:200px 150px;transition:transform 1.8s cubic-bezier(.65,0,.25,1)}
+.open .wi{transform:scale(5.6)}
+.rp{animation:rp 5s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rp{from{transform:scale(.5);opacity:.9}to{transform:scale(1.1);opacity:0}}
 .fl{animation:fl 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
 
@@ -773,7 +777,7 @@ const sureOf=t=>{const B=DATA.hours.by,H=t.o.h,n=H.length,m=H.filter(q=>q[0]==='
  return`<details class="why"><summary><span>${n===1?w(m?'one1':'one'):w(same?n===2?'same2':'same':n===2?'all2':'alln',n)+(L?' (':', ')+(m===n?w('offall'):m?w('off',m):w('offno'))+(L?')':'')}</span></summary>
   <ul>${H.map(q=>`<li><a href="${esc(q[1])}"${OUT}>${X(B[q[0]][0])}</a><span>${X(TYPE[B[q[0]][1]])}</span>${allSaid(q).map(h=>`<b>${whole(h)}</b>`).join('')}</li>`).join('')}</ul>
   <p class="note mute">${w('checked',esc(fmt(DATA.hours.checked,{day:'numeric',month:'long',year:'numeric'})))}${m?'':' '+w('nooff')}</p></details>`};
-const festNow=t=>{const d=ist().d;return DATA.events.some(e=>e.t===t.id&&e.big&&d>=e.d&&d<=(e.d2||e.d))&&`<p class="note"><b>${w('festday')}</b></p>`};
+const festNow=t=>{const d=ist().d;return DATA.events.some(e=>e.t===t.id&&e.big&&(e.on?e.on.includes(d):d>=e.d&&d<=(e.d2||e.d)))&&`<p class="note"><b>${w('festday')}</b></p>`};
 const hourNotes=t=>{const d=ist().d;return[t.o.x&&X(t.o.x),within(d.slice(5),'12-16','01-14')&&!t.o.vary&&!t.o.h.some(q=>q[3]?.s)&&w('marg')].filter(Boolean).map(n=>`<p class="note">${n}</p>`).join('')};
 const tel=t=>`href="tel:+91${t.o.tel.replace(/^0|\s/g,'')}"`,officeOf=t=>t.o.tel?`<div><dt>${w('office')}</dt><dd><a ${tel(t)}>${t.o.tel}</a></dd></div>`:'';
 // what to do at a temple: on a phone in the bar, from 740 px under the name; to is its gate, if the guide knows it
@@ -928,14 +932,20 @@ function home(){fromMenus();
  M=stateMap($('#smap'),{pick:i=>peek(i,true)});apply(false);edges($('#places'))}
 
 /* ---------- today ---------- */
-const when=e=>`<time datetime="${e.d}"><b>${+e.d.slice(8)}${e.d2?(gap(e.d,e.d2)>1?'–':'/')+ +e.d2.slice(8):''}</b>${MON[L][+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</time>`;
+// the day to go by: the first, or, when a festival comes on separate days (`on`), the next of them
+const day1=e=>e.on?.find(d=>gap(ist().d,d)>=0)||e.d,far=e=>away(day1(e),e.on?0:e.d2);
+const ahead=t=>DATA.events.filter(e=>(!t||e.t===t.id)&&gap(ist().d,e.d2||e.d)>=0).sort((a,b)=>gap(day1(b),day1(a)));
+const join=(d,z)=>gap(d,z)>1?'–':'/',same=(d,z)=>d.slice(5,7)===z.slice(5,7);
+const span2=(d,z,o={day:'numeric',month:'long'})=>same(d,z)?fmt(d,o).replace(/\d+/,m=>m+join(d,z)+ +z.slice(8)):fmt(d,o)+` ${join(d,z)} `+fmt(z,o);
+const when=e=>{const d=day1(e),z=!e.on&&e.d2,mon=d=>MON[L][+d.slice(5,7)-1],in1=z&&same(d,z);
+ return`<time datetime="${d}"><b>${+d.slice(8)}${in1?join(d,z)+ +z.slice(8):''}</b>${mon(d)} ${z&&!in1?`${join(d,z)} ${+z.slice(8)} ${mon(z)} `:''}${(z||d).slice(0,4)}</time>`};
 // five temples: near by, the open ones first; while no town is chosen, the best known
 function near(){const o=origin(),A=DATA.temples.map(t=>({t,on:isOpen(t),d:o?kmBetween(o,t.ll):100-t.rk})),up=a=>+(a.on&&(!o||a.d<=50)),n=A.filter(a=>a.on).length;tick.on=openIds();
  $('#nT').textContent=S.from==='me'?w('nearme'):o?w('near',x(DATA.start.find(s=>s.n[0]===S.from).n)):w(n?'opennow':'opennext');
  $('#near').innerHTML=`<ul class="list">${A.sort((a,b)=>up(b)-up(a)||a.d-b.d).slice(0,5).map(a=>row(a.t,{km:o?kms(a.d):'',bare:1})).join('')}</ul>${n?`<a class="btn line" href="#list" data-do="allopen">${w('allopen',n)}</a>`:''}`}
-// the next festival on turmeric, the four after it below
-function festival(){const n=ist().d,E=DATA.events.filter(e=>gap(n,e.d2||e.d)>=0),e=E.shift(),f=$('#fest');f.hidden=!e;$('#next').innerHTML='';if(!e)return;
- const td=gap(n,e.d)<=0;f.href='#'+e.t+'-when';f.innerHTML=`<div class="wrap"><b>${td?w('today'):w('next')}: ${X(e.n)}</b><span>${X(T[e.t].m)}, ${esc(fmt(e.d,{weekday:gap(n,e.d)<8?'short':undefined,day:'numeric',month:td?'long':'short'}))}${td?'':', '+away(e.d,e.d2)}</span><u>${w('see')}</u></div>`;
+// the next festival on turmeric, or of those going on today the one that began last; four others below
+function festival(){const n=ist().d,A=ahead(),e=A.filter(e=>gap(n,day1(e))<=0).at(-1)||A[0],E=A.filter(a=>a!==e),f=$('#fest');f.hidden=!e;$('#next').innerHTML='';if(!e)return;
+ const d=day1(e),td=gap(n,d)<=0;f.href='#'+e.t+'-when';f.innerHTML=`<div class="wrap"><b>${td?w('today'):w('next')}: ${X(e.n)}</b><span>${X(T[e.t].m)}, ${esc(td&&!e.on&&e.d2?span2(d,e.d2):fmt(d,{weekday:gap(n,d)<8?'short':undefined,day:'numeric',month:td?'long':'short'}))}${td?'':', '+far(e)}</span><u>${w('see')}</u></div>`;
  if(E.length)$('#next').innerHTML=`<h2>${w('nextf')}</h2><ol class="cal">${E.slice(0,4).map(e=>`<li class="${e.big?'big':''}">${when(e)}<div><h3>${X(e.n)}</h3><p><a href="#${e.t}-when">${X(T[e.t].n)}</a></p></div></li>`).join('')}</ol>`}
 // one story a day, from each full guide in turn
 async function tale(){const G=DATA.temples.filter(t=>t.guide),n=utc(ist().d)/864e5,t=G[n%G.length],b=$('#tale');let s;try{const A=(await load(t.id))[0].stories;s=A[Math.floor(n/G.length)%A.length]}catch{}b.hidden=!s;if(!s)return;
@@ -1014,7 +1024,7 @@ const week=W=>{const n=new Date(utc(ist().d)).getUTCDay();return`<dl class="fact
 const blocks=A=>`<div class="grid${pk(A)}">${A.map(f=>`<div>${shot(f.img)}<h3>${X(f.t)}</h3><p>${cite(f.x,f.r)}</p>${f.d?next3(f.d):''}${f.w?week(f.w):''}${media(f.m)}</div>`).join('')}</div>`;
 const facts=A=>A.map(f=>`<div><dt>${X(f.k)}</dt><dd>${cite(f.v,f.r)}</dd></div>`).join('');
 const dates=E=>`<ol class="cal">${E.map(e=>`<li class="${e.big?'big':''}">${when(e)}
-  <div><h3>${X(e.n)} <span class="tag">${away(e.d,e.d2)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
+  <div><h3>${X(e.n)} <span class="tag">${far(e)}</span></h3>${e.x?`<p>${cite(e.x,e.r)}</p>`:''}${media(e.m)}</div></li>`).join('')}</ol>`;
 const story=(s,i)=>`<details class="sto"${i?'':' open'}><summary><span style="--w:${longest(x(s.t))}">${X(s.t)}</span><span class="kind ${s.k}">${w(s.k)}</span></summary>
   <div class="in">${s.img?`<img src="${esc(s.img.src)}" width="${s.img.w}" height="${s.img.h}" alt="${X(s.img.alt)}" loading="lazy">`:''}<p>${cite(s.x,s.r)}</p>${s.img?`<p class="cap">${X(s.img.cap)} ${credit(s.img)}</p>`:''}${media(s.m)}
   ${s.go.length?`<div class="chips">${s.go.map(i=>`<a class="chip go" href="#${i}">${gop()}${X(T[i].m)}</a>`).join('')}</div>`:''}</div></details>`;
@@ -1026,7 +1036,7 @@ const trip=(t,r)=>{const name=s=>Array.isArray(s)?[s[0],s[1]]:T[s].m,S=r.s.map((
 const PART={
  glance:(t,G)=>`<h2>${w('glance')}</h2><div${G.view?' class="gl"':''}>${shot(G.view)}
   <dl class="facts">${facts(G.facts)}${officeOf(t)}</dl></div>`,
- when:(t,G,E=coming(t))=>`<h2>${w('when')}</h2><div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
+ when:(t,G,E=ahead(t))=>`<h2>${w('when')}</h2><div class="hrs">${inWords(t)}${dayBar(t,G.puja)}${hourNotes(t)}${sureOf(t)}</div>
   ${G.puja?`<h3><i class="pd"></i>${w('pujas')}${refs(G.pujar)}</h3><p class="times">${G.puja.map(p=>esc(clock(p))).join(', ')}</p>`:''}
   ${blocks(G.tips)}
   <h3 class="t5 up">${w('fests')}</h3><p>${cite(G.festlead,G.festr)}</p>${E.length?dates(E):''}${G.year?`<dl class="facts year">${facts(G.year)}</dl>`:''}${G.festnote?`<p class="mute small">${X(G.festnote)}</p>`:''}`,
@@ -1063,11 +1073,10 @@ const PART={
 };
 // what a section needs once it is on the page
 const START={acts,secret:theCurtain,walk:()=>GUIDE.walk.path&&theWalk(),linked:theLinks,reach:t=>PLAN?.town&&theTown(t)};
-const coming=t=>DATA.events.filter(e=>e.t===t.id&&gap(ist().d,e.d2||e.d)>=0);
 function fullPage(t,sec){const G=GUIDE,face=G.photo||t.img,pic=G.acts?`<img src="${esc(G.photo.src)}" width="${G.photo.w}" height="${G.photo.h}" alt="${X(G.photo.alt)}">`:face?shot(face,1):'<div class="map" id="pmap"></div>';NUM={};
  // the numbers follow the order in which the sources first appear, part after part
  const R=G.reach,r=A=>(A||[]).map(f=>f.r);
- [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(coming(t)),...r(G.year),R.rail.r,R.rail.tr,R.bus?.r,R.car.r,R.air?.r,...r(G.trips),G.walk?.r,...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo?.r,G.rahas?.r,G.verse?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
+ [...r(G.facts),G.pujar,...r(G.tips),G.festr,...r(ahead(t)),...r(G.year),R.rail.r,R.rail.tr,R.bus?.r,R.car.r,R.air?.r,...r(G.trips),G.walk?.r,...r(G.walk?.s),...r(G.special),G.acts?.r,G.photo?.r,G.rahas?.r,G.verse?.r,...r(G.stories),...r(G.links),...r(G.checks)].forEach(number);
  document.title=x(t.n)+' | Kovil Thunai';actBar(t,G.gate);
  $('#page').innerHTML=`<div class="hero gold${G.acts?' cut':''}"><div class="view">${pic}</div>
   <div class="txt">${backTo()}${nameOf(t)}<p class="alt">${other(t.n)}</p>
@@ -1103,7 +1112,13 @@ const SCENE={
  // Thiruppunkur: Nandi, seen from behind, sits in the line of sight, then moves aside
  nandi(){return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#3a0f07"/><path d="M0 290 120 196h160l120 94z" fill="#5a1a0c"/><rect x="96" y="34" width="208" height="170" fill="#7a2c10"/><rect x="122" y="54" width="156" height="150" fill="#3a0f07"/><rect x="146" y="72" width="108" height="132" fill="#1b0905"/><path d="M84 40c4-24 74-10 116-34 42 24 112 10 116 34z" fill="#f6b912"/><path d="M96 34v170M304 34v170" stroke="#f6b912" stroke-width="8"/><circle cx="200" cy="136" r="56" fill="#c9780f" opacity=".4"/><g class="vil"><path d="M172 176h56l96 114H76z" fill="#f6b912" opacity=".26"/></g><path d="M172 176h56v-8h-9v-34c0-26-38-26-38 0v34h-9z" fill="#0d0302"/><path d="M185 128h30M185 134h30M185 140h30" stroke="#fff3ec" stroke-width="2.500"/><circle cx="200" cy="134" r="2.500" fill="#b02a18"/><g fill="#f6b912"><path class="fl" d="M160 150c5 8 6 12 0 18-6-6-5-10 0-18zM240 150c5 8 6 12 0 18-6-6-5-10 0-18z"/></g>
   <g class="nd"><ellipse cx="200" cy="214" rx="58" ry="30" fill="#211d1c"/><path d="M160 214c0-44 18-62 40-62s40 18 40 62z" fill="#2c2624"/><path d="M178 160c-22-6-28-20-24-34 6 14 16 18 30 22zM222 160c22-6 28-20 24-34-6 14-16 18-30 22z" fill="#f4e6df"/><path d="M178 164c-14 2-24-2-30-10 12-4 24-4 32 2zM222 164c14 2 24-2 30-10-12-4-24-4-32 2z" fill="#211d1c"/><path d="M164 196c22 14 50 14 72 0" stroke="#f6b912" stroke-width="5" fill="none"/><circle cx="200" cy="208" r="5" fill="#f6b912"/><path d="M200 216c-3 10 6 14 3 26" stroke="#0d0302" stroke-width="4" fill="none"/></g>
-  <path d="M186 290v-13h28v13z" fill="#f4e6df"/><path d="M186 280c-2-16 4-23 14-23s16 7 14 23z" fill="#a8623a"/><path d="M190 264C178 246 190 232 200 224 210 232 222 246 210 264" fill="none" stroke="#a8623a" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="248" r="8" fill="#120a08"/></svg>`}
+  <path d="M186 290v-13h28v13z" fill="#f4e6df"/><path d="M186 280c-2-16 4-23 14-23s16 7 14 23z" fill="#a8623a"/><path d="M190 264C178 246 190 232 200 224 210 232 222 246 210 264" fill="none" stroke="#a8623a" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="248" r="8" fill="#120a08"/></svg>`},
+ // Thiruvanaikaval: a stone window with nine holes; step up to the middle one, and there is the linga, standing in the spring
+ water(){const at=[0,1,2,3,4,5,6,7,8].map(i=>[124+i%3*56,74+(i/3|0)*56]),
+   edge=([a,b])=>`<path d="M${a} ${b}h40l-4 4h-32z" fill="#1b0905"/><path d="M${a} ${b}l4 4v32l-4 4z" fill="#3a0f07"/><path d="M${a+40} ${b}v40l-4-4v-32z" fill="#7a2c10"/><path d="M${a} ${b+40}l4-4h32l4 4z" fill="#c2603c"/>`,
+   lamp=a=>`<g transform="translate(${a} 0)"><circle cy="122" r="30" fill="#f6b912" opacity=".14"/><path d="M0 0V132" stroke="#d99a08" stroke-width="1.500"/><path d="M-12 132h24c0 9-6 13-12 13s-12-4-12-13z" fill="#f6b912"/><path class="fl" d="M0 110c6 9 7 14 0 21-7-7-6-12 0-21z" fill="#ffe9a8"/><path d="M-9 212H9M-6 222H6M-8 232H8" stroke="#f6b912" stroke-width="2.500" stroke-linecap="round" opacity=".6"/></g>`;
+  return`<svg viewBox="0 0 400 290" aria-hidden="true"><rect width="400" height="290" fill="#0d0302"/><ellipse cx="200" cy="140" rx="130" ry="116" fill="#4a1708" opacity=".8"/><ellipse cx="200" cy="132" rx="76" ry="84" fill="#7a2c10" opacity=".7"/><rect y="184" width="400" height="106" fill="#0b2f33"/><path d="M172 200h56v26c0 20-56 20-56 0z" fill="#06191c"/>${lamp(128)}${lamp(272)}<g fill="none" stroke="#2f949b" stroke-width="2.500"><ellipse cx="200" cy="201" rx="46" ry="9"/><ellipse class="rp" cx="200" cy="203" rx="100" ry="17"/><ellipse class="rp" style="animation-delay:-2.500s" cx="200" cy="203" rx="100" ry="17"/></g><path d="M168 202V126c0-44 64-44 64 0v76c-14 7-50 7-64 0z" fill="#241814"/><path d="M178 186V130c0-15 5-23 13-27" stroke="#a8623a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/><path d="M180 132h40M180 141h40M180 150h40" stroke="#fff3ec" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="141" r="4.500" fill="#b02a18"/><path d="M170 166c12 13 48 13 60 0" stroke="#f6b912" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 8.200" fill="none"/>
+  <g class="wi"><path fill-rule="evenodd" d="M-10-10h420v310h-420z${at.map(p=>`M${p[0]} ${p[1]}v40h40v-40z`).join('')}" fill="#5a1a0c"/><path d="M0 60h92M0 104h92M0 148h92M0 192h92M0 236h92M308 60h92M308 104h92M308 148h92M308 192h92M308 236h92M46 60v44M20 104v44M66 104v44M46 148v44M20 192v44M66 192v44M354 60v44M334 104v44M380 104v44M354 148v44M334 192v44M380 192v44" stroke="#3a0f07" stroke-width="2"/><path fill-rule="evenodd" d="M104 54h192v192h-192z${at.map(p=>`M${p[0]} ${p[1]}v40h40v-40z`).join('')}" fill="#a8482c"/>${at.map(edge).join('')}<path d="M92 246V48h12v198zM296 246V48h12v198z" fill="#f6b912"/><path d="M76 48c4-26 80-10 124-38 44 28 120 12 124 38z" fill="#f6b912"/><path d="M106 40c20-12 64-5 94-22 30 17 74 10 94 22z" fill="#b02a18"/><rect x="-10" y="246" width="420" height="54" fill="#f4e6df"/><path d="M26 246v54M78 246v54M130 246v54M182 246v54M234 246v54M286 246v54M338 246v54M390 246v54" stroke="#b02a18" stroke-width="26"/><rect x="-10" y="244" width="420" height="6" fill="#f6b912"/></g></svg>`}
 };
 function theCurtain(){const s=$('#stage'),b=$('#cu'),f=()=>{const o=s.classList.toggle('open');b.setAttribute('aria-pressed',o);b.textContent=x(o?GUIDE.rahas.c:GUIDE.rahas.b);s.setAttribute('aria-label',b.textContent)};s.onclick=b.onclick=f}
 
@@ -1124,9 +1139,9 @@ function theLinks(t){const m=stateMap($('#lmap'),{pick:i=>i&&i!==t.id&&(location
   const ids=[t.id,...A.filter(p=>p[3]!=='0').map(p=>p[0])],inn=i=>i!==t.id&&kmBetween(t.ll,T[i].ll)<.15;m.show({pins:id==='town'?ids:DATA.temples.map(q=>q.id).filter(i=>!inn(i)||ids.includes(i)),hot:ids,star:t.id,steps:c?Object.fromEntries(c.st.map(s=>[s[0],[s[1],s[2]]])):{},fit:ids,anim})};
  $('#lc').onclick=e=>{const b=e.target.closest('[data-l]');b&&set(b.dataset.l,true)};set((GUIDE.links.find(l=>l.id!=='town')||GUIDE.links[0]).id,false)}
 
-// The town, or the streets around the temple. Q.view is in metres; every width is given for a view of 2640 m and shrinks with it. A label with a 1 at its end has a dot; the temple you are reading about has a red one.
+// The town, or the streets around the temple. Q.view is in metres; every width is given for a view of 2640 m and shrinks with it. Q.walls and Q.canal are lines; Q.floor stands in for the plan's own when the temple is a town in itself. A label with a 1 at its end has a dot; the temple you are reading about has a red one.
 function theTown(t){const Q=PLAN.town,R=PLAN.roads,V=Q.view,z=V[2]/2640,own=GUIDE.plan===true||kmBetween(t.ll,T[GUIDE.plan].ll)<.15,q=n=>(n*z).toFixed(1),str=(a,n)=>[].concat(a).map(p=>`<path class="st" stroke-width="${q(n)}" d="${p}"/>`).join(''),nm=o=>typeof o==='string'?X(T[o].m):X(o),bar=[50,100,200,500].filter(n=>n<V[2]*.28).pop();
- $('#town').innerHTML=`<svg class="plan" viewBox="${V.join(' ')}" role="img" aria-label="${w('mapof')}: ${Q.lab.map(l=>nm(l[2])).join(', ')}">${str(R.c,18)}${str(R.b,34)}${str(R.a,48)}${(Q.other||[]).map(d=>`<path class="b" style="cursor:auto" d="${d}"/>`).join('')}${Q.ponds.map(p=>`<path class="tank" style="cursor:auto" d="${p}"/>`).join('')}${Q.rail?`<path d="${Q.rail}" fill="none" stroke="var(--mute)" stroke-width="${q(22)}" stroke-dasharray="${q(60)} ${q(26)}"/>`:''}${PLAN.tank?`<path fill="var(--sea)" d="${PLAN.tank.d}"/>`:''}<path fill="var(--wall)" d="${PLAN.floor}"/>${Q.walk&&own?`<path d="${Q.walk}" fill="none" stroke="var(--link)" stroke-width="${q(34)}" stroke-linejoin="round" stroke-linecap="round"/>`:''}${Q.lab.filter(l=>l[6]).map(l=>`<circle cx="${l[0]}" cy="${l[1]}" r="${q((l[7]||l[2])===t.id?56:38)}" fill="var(--${(l[7]||l[2])===t.id?'wall':'gold'})" stroke="var(--${(l[7]||l[2])===t.id?'bg':'ongold'})" stroke-width="${q(12)}"/>`).join('')}${Q.lab.map(l=>`<text style="text-anchor:${l[3]};font-weight:700;paint-order:stroke;stroke:var(--out);stroke-width:${q(40)}px" x="${l[0]+l[4]}" y="${l[1]+l[5]}">${nm(l[2])}</text>`).join('')}<g transform="translate(${V[0]+V[2]*.03} ${V[1]+V[3]*.965})"><path d="M0 0H${bar}M0 ${q(-24)}V${q(24)}M${bar} ${q(-24)}V${q(24)}" stroke="var(--ink)" stroke-width="${q(10)}" fill="none"/><text x="${bar/2}" y="${q(-40)}">${bar} ${L?'மீ.':'m'}</text></g></svg>`;
+ $('#town').innerHTML=`<svg class="plan" viewBox="${V.join(' ')}" role="img" aria-label="${w('mapof')}: ${Q.lab.map(l=>nm(l[2])).join(', ')}">${Q.canal?`<path d="${Q.canal}" fill="none" stroke="var(--sea)" stroke-width="${q(26)}"/>`:''}${str(R.c,18)}${str(R.b,34)}${str(R.a,48)}${Q.walls?`<path d="${Q.walls}" fill="none" stroke="var(--wall)" stroke-width="${q(18)}" stroke-linejoin="round"/>`:''}${(Q.other||[]).map(d=>`<path class="b" style="cursor:auto" d="${d}"/>`).join('')}${Q.ponds.map(p=>`<path class="tank" style="cursor:auto" d="${p}"/>`).join('')}${Q.rail?`<path d="${Q.rail}" fill="none" stroke="var(--mute)" stroke-width="${q(22)}" stroke-dasharray="${q(60)} ${q(26)}"/>`:''}${PLAN.tank?`<path fill="var(--sea)" d="${PLAN.tank.d}"/>`:''}<path fill="var(--wall)" d="${Q.floor??PLAN.floor}"/>${Q.walk&&own?`<path d="${Q.walk}" fill="none" stroke="var(--link)" stroke-width="${q(34)}" stroke-linejoin="round" stroke-linecap="round"/>`:''}${Q.lab.filter(l=>l[6]).map(l=>`<circle cx="${l[0]}" cy="${l[1]}" r="${q((l[7]||l[2])===t.id?56:38)}" fill="var(--${(l[7]||l[2])===t.id?'wall':'gold'})" stroke="var(--${(l[7]||l[2])===t.id?'bg':'ongold'})" stroke-width="${q(12)}"/>`).join('')}${Q.lab.map(l=>`<text style="text-anchor:${l[3]};font-weight:700;paint-order:stroke;stroke:var(--out);stroke-width:${q(40)}px" x="${l[0]+l[4]}" y="${l[1]+l[5]}">${nm(l[2])}</text>`).join('')}<g transform="translate(${V[0]+V[2]*.03} ${V[1]+V[3]*.965})"><path d="M0 0H${bar}M0 ${q(-24)}V${q(24)}M${bar} ${q(-24)}V${q(24)}" stroke="var(--ink)" stroke-width="${q(10)}" fill="none"/><text x="${bar/2}" y="${q(-40)}">${bar} ${L?'மீ.':'m'}</text></g></svg>`;
  const v=$('#town svg'),ro=new ResizeObserver(()=>v.style.setProperty('--u',V[2]/v.clientWidth||1));ro.observe(v)}
 
 // from 740 px the jumps stand in the bar that stays: the one for the section in view is marked
