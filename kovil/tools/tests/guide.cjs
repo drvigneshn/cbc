@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const U = process.env.KOVIL, D = __dirname + '/../../data/';
 const T = JSON.parse(fs.readFileSync(D + 'temples.json', 'utf8'));
-const part = process.argv[2];
+const part = process.argv[2], [share, of] = (process.argv[3] || '1/1').split('/').map(Number); // guide-en 1/2: every other guide page
 let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 (async () => {
@@ -116,7 +116,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 
   if (part.startsWith('guide')) {
     // every full guide, all three parts, at three widths. What a guide has comes from its file.
-    const l = part.slice(-2), L = l === 'ta' ? 1 : 0, ids = T.temples.map(t => t.id), Q = T.temples.filter(t => t.guide).flatMap(t => [360, 768, 1280].map(w => [t, w]));
+    const l = part.slice(-2), L = l === 'ta' ? 1 : 0, ids = T.temples.map(t => t.id), Q = T.temples.filter(t => t.guide).flatMap(t => [360, 768, 1280].map(w => [t, w])).filter((_, i) => i % of === share - 1);
     const HAS = { walk: 'walk', acts: 'acts', secret: 'rahas', verse: 'verse', stories: 'stories', linked: 'links', trips: 'trips', checks: 'checks' }, PARTS = { before: ['glance', 'when', 'reach', 'trips'], at: ['walk', 'special', 'acts', 'secret'], tales: ['verse', 'stories', 'linked', 'checks', 'sources'] };
     const one = async (t, w) => {
       const G = JSON.parse(fs.readFileSync(D + t.id + '.json', 'utf8')), p = await mk({ w, h: 800, l }), tag = `${t.id} ${w}`; await p.goto(U + '#' + t.id); await p.waitForSelector('.parts'); await p.waitForTimeout(200);
@@ -142,7 +142,14 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       if (G.walk && !G.walk.path) { const o = await p.$$eval('#s-walk .stops.all > li', e => e.map(q => q.innerText.replace(/\s+/g, ' '))); ok(o.length === G.walk.s.length && G.walk.s.every((q, i) => o[i].includes(q.n[L].replace(/\s+/g, ' '))), `${tag} the order of worship: ${o.length}`); }
       if (G.walk?.path) {
         for (let i = 0; i < G.walk.s.length; i++) { ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[i].n[L]), `${tag} walk stop ${i}`); ok(await p.locator('#plan .on').count() === (G.walk.s[i].b ? 1 : 0), `${tag} plan highlight ${i}`); await p.click('#wn'); }
-        ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), tag + ' walk wraps'); const s = G.walk.s.slice(2).find(q => q.b); await p.click(`#plan [data-b="${s.b}"]`); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(q => q.b === s.b).n[L]), `${tag} tap ${s.b} on the plan`);
+        ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s[0].n[L]), tag + ' walk wraps'); const s = G.walk.s.slice(2).find(q => q.b);
+        // a building can be a ring: press a point that is on it, not the middle of its outline
+        const at = await p.$eval(`#plan [data-b="${s.b}"]`, e => {
+          e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), on = (x, y) => document.elementFromPoint(x, y) === e;
+          for (const c of [4, 2, 0]) for (let y = r.top + 1; y < r.bottom; y += 2) for (let x = r.left + 1; x < r.right; x += 2) if (on(x, y) && on(x - c, y) && on(x + c, y) && on(x, y - c) && on(x, y + c)) return [x, y];
+          return null;
+        });
+        ok(at, `${tag} no part of ${s.b} can be pressed`); if (at) await p.mouse.click(...at); ok((await p.locator('#stops [aria-expanded=true]').innerText()).includes(G.walk.s.find(q => q.b === s.b).n[L]), `${tag} tap ${s.b} on the plan`);
       }
       const imgs = await p.$$eval('#page img', e => Promise.all(e.map(i => { i.loading = 'eager'; return i.decode().then(() => [i.naturalWidth, i.naturalHeight, +i.getAttribute('width'), +i.getAttribute('height'), i.matches('.th') ? i.getAttribute('alt') === '' : i.alt.length > 9]).catch(() => [0]); }))); // a list picture stands beside its name, so its description is empty on purpose
       imgs.forEach((i, j) => ok(i[0] > 0 && Math.abs(i[0] / i[1] - i[2] / i[3]) < .02 && i[4], `${tag} image ${j} ${i}`));
@@ -153,13 +160,13 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
       await p.context().close();
     };
     await Promise.all([0, 1, 2].map(async () => { while (Q.length) { const [t, w] = Q.shift(); await one(t, w).catch(e => ok(false, `${t.id} ${w} ${e.message.slice(0, 300)}`)); } }));
-    { // a part keeps its place; pressed again it goes to its top; "back" leaves the guide, however many parts were opened
+    if (share === 1) { // a part keeps its place; pressed again it goes to its top; "back" leaves the guide, however many parts were opened
       const p = await mk({ l }); await p.goto(U + '#list'); await p.waitForSelector('#rows .row'); await p.evaluate(() => { location.hash = 'chidambaram'; }); await p.waitForSelector('.parts'); await p.waitForTimeout(100);
       const Y = () => p.evaluate(() => Math.round(scrollY)), to = async k => { await p.evaluate(k => document.querySelector(`.parts [data-k=${k}]`).click(), k); await p.waitForTimeout(80); }, down = async y => { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(80); }, top = await p.evaluate(() => Math.round(document.querySelector('.hero').getBoundingClientRect().bottom + scrollY));
       await down(200); await to('at'); ok(await Y() === 200, 'a part chosen from the top moves nothing'); await down(2500); await to('tales'); ok(Math.abs(await Y() - top) < 3, `a new part opens at its top ${await Y()} ${top}`); await down(top + 600); await to('at'); ok(Math.abs(await Y() - 2500) < 3, `and is found where it was left ${await Y()}`); await to('at'); ok(Math.abs(await Y() - top) < 3, 'pressed again, its top'); const b = await p.evaluate(() => document.querySelector('.parts').getBoundingClientRect().top); ok(Math.abs(b) < 1, 'the parts stay in sight ' + b);
       await p.goBack(); await p.waitForSelector('#rows .row', { state: 'visible' }); ok(await p.evaluate(() => location.hash) === '#list', 'one step back leaves the guide'); await p.context().close();
     }
-    for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'இப்போது திறந்துள்ளது, நண்பகல் 12 மணி வரை' : 'Open now, until 12 noon'], ['2026-12-28T08:00:00Z', L ? 'இப்போது மூடியுள்ளது, மாலை 5 மணிக்குத் திறக்கும்' : 'Closed now, opens at 5 pm'], ['2026-12-28T12:00:00Z', L ? 'இரவு 10 மணி வரை' : 'Open now, until 10 pm'], ['2026-12-28T17:00:00Z', L ? 'நாளை காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens tomorrow at 6 am'], ['2026-12-27T23:00:00Z', L ? 'இப்போது மூடியுள்ளது, காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens at 6 am'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
+    if (share === 1) for (const [at, want] of [['2026-12-28T02:00:00Z', L ? 'இப்போது திறந்துள்ளது, நண்பகல் 12 மணி வரை' : 'Open now, until 12 noon'], ['2026-12-28T08:00:00Z', L ? 'இப்போது மூடியுள்ளது, மாலை 5 மணிக்குத் திறக்கும்' : 'Closed now, opens at 5 pm'], ['2026-12-28T12:00:00Z', L ? 'இரவு 10 மணி வரை' : 'Open now, until 10 pm'], ['2026-12-28T17:00:00Z', L ? 'நாளை காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens tomorrow at 6 am'], ['2026-12-27T23:00:00Z', L ? 'இப்போது மூடியுள்ளது, காலை 6 மணிக்குத் திறக்கும்' : 'Closed now, opens at 6 am'], ['2026-12-24T02:00:00Z', L ? 'திருவிழா' : 'Festival today']]) {
       const q = await mk({ l, at }); await q.goto(U + '#chidambaram'); await q.waitForSelector('.hero .state'); const t = (await q.locator('.hero .hrs').innerText()).replace(/\u00a0/g, ' '); ok(t.includes(want), `${at} -> ${t}`); await q.context().close();
     }
   }

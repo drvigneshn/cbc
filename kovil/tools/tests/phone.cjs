@@ -68,7 +68,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
     await p.route('**/frame.html', r => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0"><iframe sandbox="allow-scripts allow-popups" src="${U}index.html" style="border:0;width:390px;height:844px"></iframe>` }));
     await p.route(u => u.href.startsWith(U) && !u.href.endsWith('frame.html'), async r => { const x = await r.fetch(); await r.fulfill({ response: x, headers: { ...x.headers(), 'access-control-allow-origin': '*' } }); });
     await p.goto(U + 'frame.html'); const f = p.frameLocator('iframe'); await f.locator('#near .row').first().waitFor(); await f.locator('#bar [data-p=list]').click(); await f.locator('#rows .row').first().waitFor();
-    ok(await f.locator('#rows .row').count() === 58, 'list works without storage'); ok(await f.locator('#from option[value=me]').count() === 0, 'no location option when framed');
+    ok(await f.locator('#rows .row').count() === require('../../data/temples.json').temples.length, 'list works without storage'); ok(await f.locator('#from option[value=me]').count() === 0, 'no location option when framed');
     await f.locator('#lang').click(); ok(await f.locator('#hT').innerText() === 'தமிழ்நாட்டுக் கோயில்கள்', 'language switch without storage');
     await f.locator('#rows .row').first().click(); await f.locator('#page h1').waitFor(); ok(await f.locator('#page a[target]').count() === 0, 'no new-window links when framed');
     // a frame that lets the diary be kept, but no file be saved: the diary must not promise a copy

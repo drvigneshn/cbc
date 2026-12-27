@@ -1,10 +1,11 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. 50 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
+It grows area by area. 55 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
 Tiruchirappalli, of Madurai and the country round it (Palani, Srivilliputhur, Pillaiyarpatti, Avudaiyarkoil,
-Kudumiyanmalai), of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani,
-Srikalahasti). The other 8 are short entries.
+Kudumiyanmalai), of Rameswaram and the coast before it (Uthirakosamangai, Thirupullani, Devipattinam, the Kothandaramar
+temple), of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani,
+Srikalahasti). The other 6, in the far south and at Perur, are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -27,7 +28,8 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no accounts, no tra
 | `tools/check.mjs`, `tools/test.cjs` | The checks |
 
 ## Adding or changing a temple
-1. **Short entry**: one line in `temples.json`. `n` name, `m` name on the map, `s` one sentence, `d` deity, `a` area,
+1. **Short entry**: one line in `temples.json`. `n` name, `m` name on the map, `s` one sentence, `d` deity (a key of
+   `DEITY` in `index.html`: `navagraha` is the Sun of Suryanar Kovil, `nine` are all nine planets), `a` area,
    `ll` latitude and longitude, `stn` nearest main station and km, `o` the opening hours, `f` the big festivals, `src` the
    sources (all three below), `wiki` the exact article titles `[English, Tamil]` (one string if there is only an English article),
    `img` a photo (see below), `rk` which name wins when the map is crowded, `k` other spellings people type.
@@ -50,19 +52,19 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - `plan`: `true` for its own drawing, or the name of another temple in the same town, whose town map is then shown
   (the four small temples of Chidambaram use `"plan": "chidambaram"`). Leave it out if the map data has no building there.
 - `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that
-  the temple's custom gives (Vadalur, Melakadambur, Thirunallar), or for what to look for on the way in (Thiruvalangadu,
-  Srikalahasti, Avudaiyarkoil, Kudumiyanmalai). A stop of a drawn walk that is no building has no `b`: a hall on the steps
-  of Palani, the garden of Srivilliputhur.
+  the temple's custom gives (Vadalur, Melakadambur, Thirunallar, Devipattinam), or for what to look for on the way in
+  (Thiruvalangadu, Srikalahasti, Avudaiyarkoil, Kudumiyanmalai, Thirupullani, Kothandaramar). A stop of a drawn walk
+  that is no building has no `b`: a hall on the steps of Palani, the garden of Srivilliputhur.
 - `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in
   `SCENE` in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`,
-  `athi`, `legs`, `leaf`, `doors`, `fruit`, `hills`, `modak`, `parrot`, `rope`, `ragas`). One in a guide at the most,
-  and only where the temple is known for it. `dance` and `legs` share the dancer in `SIVA`. The drawing of Athi
-  Varadar wears no mark on the forehead: the two schools differ on it. The drawing of the air shows lamps, not the
-  sanctum, and behind the doors of Azhagar Kovil are steps and lamps, for there is no image. The king at the music
-  stone of Kudumiyanmalai is nobody's portrait: the stone does not name him. Whoever has asked the phone for less
-  motion sees the last picture at once, so it must tell the story by itself. In the styles `--i` says when a part
-  appears, `--w` when one goes, `--t` how long a move takes, `--x` and `--y` how far it goes, `--ro` how far it turns
-  and `--z` what size it ends at. Never set `--r` on a drawing: that is the corner radius.
+  `athi`, `legs`, `leaf`, `doors`, `fruit`, `hills`, `modak`, `parrot`, `rope`, `ragas`, `tail`, `emerald`, `grass`,
+  `tide`, `crown`). One in a guide at the most, and only where the temple is known for it. `dance`, `legs` and `emerald`
+  share the dancer in `SIVA`. Athi Varadar and Rama wear no mark on the forehead there: the two schools differ on it.
+  The drawing of the air shows lamps, not the sanctum, and behind the doors of Azhagar Kovil are steps and lamps, for
+  there is no image. The king at the music stone of Kudumiyanmalai is nobody's portrait: the stone does not name him.
+  Whoever has asked the phone for less motion sees the last picture at once, so it must tell the story by itself. In the
+  styles `--i` says when a part appears, `--w` when one goes, `--t` how long a move takes, `--x` and `--y` how far it
+  goes, `--ro` how far it turns and `--z` what size it ends at. Never set `--r` on a drawing: that is the corner radius.
 - On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
   moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
 - `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
@@ -89,7 +91,8 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
   a `floor` of its own when it shows the temple with fewer buildings than the plan, and `hill`: outlines of the ground above
   one height after another, the lowest first, taken from the heights that NASA measured (SRTM). A `-plan.json` with `town` and
   no `b` is a town map without a plan of the temple (Thiruvalangadu, Tiruttani, Srikalahasti, Pillaiyarpatti, Avudaiyarkoil,
-  Kudumiyanmalai).
+  Kudumiyanmalai, Thirupullani, Devipattinam, Kothandaramar). It can be as wide as an island: that of the Kothandaramar
+  temple is 27 km wide, the sea is one of its `ponds`, and the bar is 5 km.
 - A plan can have a `hill` too, and `ways`: `[["path"|"rail"|"rope", d], ...]`, the other ways up (Palani). The lines of a plan
   wider than 480 m grow with it, and one wider than 700 m has a bar of 200 m. A `town` without `roads` takes those of the plan.
 
@@ -101,7 +104,7 @@ without a step that carries the old visits over: they exist nowhere else.
 first press "Save a copy" at the old address and then "Bring back a copy" at the new one.
 
 ### Opening hours
-Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, more], ...], "tel", "x", "vary"}`.
+Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, more], ...], "tel", "x", "vary", "on"}`.
 - **One record for each source, with the hours exactly as that source gives them.** Never an average, never a guess.
   `who` is a key of `hours.by` at the top of `temples.json`, which names the source and its kind. `address` is the page read.
 - **How to be sure of them.** First the official page: the temple's own site, its page at the HR&CE Department
@@ -114,8 +117,9 @@ Every temple has them, the full guides too: `"o": {"h": [[who, address, hours, m
   in the hours that only some give. It shows every source with its own hours, and whether it is official.
 - `tel` is the temple office's landline from an official page. `x` is a short note `[en, ta]`, only if needed.
   `vary` is `[from, to]`, dates between which the hours change daily (Srirangam). **Renew those dates every year.**
-- When hours are read again, change `hours.checked`, the date shown beside them. If a visit or a call shows that a
-  source is wrong, take that record out.
+  `on` is the day on which this temple's hours were read, if that was not the day in `hours.checked`.
+- When hours are read again, change `hours.checked`, the date shown beside them, and take out `on`. If a visit or a call
+  shows that a source is wrong, take that record out.
 
 ### Festivals and sources of a short entry
 - `f` is a list of one to three festivals: `{"n": [en, ta], "m": [3, 4], "x": [en, ta]}`. `m` holds the English months
@@ -160,25 +164,27 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   person is the subject of a photo.
 
 ## Still to do
-- The Wikipedia articles, for the guides and for every short entry, were opened and read in full between 24 and 26 December
-  2026. So was every other page the 44 newer guides rest on, except those of the HR&CE Department and the few that a guide
+- The Wikipedia articles, for the guides and for every short entry, were opened and read in full between 24 and 27 December
+  2026. So was every other page the 54 newer guides rest on, except those of the HR&CE Department and the few that a guide
   names in its `srcnote`. The guide to Chidambaram itself is older: its other sources were read through web search
   summaries. Open them and correct the texts.
 - Opening hours: the HR&CE Department's site refuses automated visits, so its hours were read through web search. Open
-  each page and compare. Twelve temples have no official source yet: thillai-kali, ilamaiyakkinar, thirunaraiyur,
-  melakadambur, srimushnam, sirkazhi, thiruppunkur, keezhaperumpallam, suriyanar, kanjanur, avudaiyarkoil, kudumiyanmalai.
+  each page and compare. Fourteen temples have no official source yet: thillai-kali, ilamaiyakkinar, thirunaraiyur,
+  melakadambur, srimushnam, sirkazhi, thiruppunkur, keezhaperumpallam, suriyanar, kanjanur, avudaiyarkoil, kudumiyanmalai,
+  devipattinam, kothandaramar.
   A call to the temple office settles them.
 - The videos were chosen by title and channel, not watched.
 - The Tamil needs a native reader's proofreading.
 - Festival dates from 2027 on were worked out from the star and moon positions. Replace them with the temple's own
   dates when they are announced.
 - Passenger trains came back to the Peralam – Karaikal line in 2026. Ask which of them stop at Thirunallar.
-- Five temples have no photo in the list, for no good free one was found: govindaraja, ilamaiyakkinar, anantheeswaran,
-  thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
+- Eight temples have no photo in the list. For govindaraja, ilamaiyakkinar, anantheeswaran, thiruvalangadu and
+  kudumiyanmalai no good free one was found; for thirupullani, devipattinam and kothandaramar none could be fetched (see
+  Photos). The owner's own would do.
 
 ## Next areas, in this order
-Rameswaram with Uthirakosamangai; the far south (Tirunelveli, Courtallam, Tiruchendur, Suchindram, Kanyakumari); Perur
-by Coimbatore. Thiruvadavur, Thirupunavasal, Kundrakudi, Thirukoshtiyur and Thirumayam are only named in trips so far.
+The far south (Tirunelveli, Courtallam, Tiruchendur, Suchindram, Kanyakumari); Perur by Coimbatore. Thiruvadavur,
+Thirupunavasal, Kundrakudi, Thirukoshtiyur, Thirumayam, Uppur and Sethukarai are only named in trips so far.
 Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam,
 Ulagalantha Perumal; Vadapalani, Marundeeswarar at Thiruvanmiyur, Thiruvottiyur.
 

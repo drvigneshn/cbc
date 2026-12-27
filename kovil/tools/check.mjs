@@ -59,7 +59,7 @@ for (const t of list.temples) {
   }
   for (const season of [0, 1]) for (const d of '0123456') ok(o.h.map(([, , h, v = {}]) => span(season && v.s ? v.s[2] : Object.entries(v.d || {}).find(([k]) => k.includes(d))?.[1] || h, at)).reduce(both).length, `${at}: the sources share no hours on weekday ${d}`);
   ok(!o.tel || /^0\d{2,4} \d{6,8}$/.test(o.tel), `${at}: tel should be the temple office's landline, as in 04144 222552`);
-  if (o.x) pair(o.x, at); if (o.vary) o.vary.forEach(d => day(d, at));
+  if (o.x) pair(o.x, at); if (o.vary) o.vary.forEach(d => day(d, at)); if (o.on) day(o.on, at);
 }
 for (const k in list.hours.by) ok(usedBy.has(k), `hours.by.${k} is never used`);
 for (const c of list.circuits) { pair(c.n, `circuit ${c.id}`); for (const i of [...c.st.map(s => s[0]), ...c.path, ...(c.star ? [c.star] : [])]) ok(ids.has(i), `circuit ${c.id}: no temple ${i}`); }
