@@ -1,9 +1,10 @@
 # Kovil Thunai (கோயில் துணை)
 
 A free Tamil and English guide to the temples of Tamil Nadu, for the owner's own use first.
-It grows area by area. 45 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
-Tiruchirappalli, of Madurai, of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu,
-Tiruttani, Srikalahasti). The other 13 are short entries.
+It grows area by area. 50 temples have full guides: those of Chidambaram and Sirkazhi, of Kumbakonam and Thanjavur, of
+Tiruchirappalli, of Madurai and the country round it (Palani, Srivilliputhur, Pillaiyarpatti, Avudaiyarkoil,
+Kudumiyanmalai), of Chennai and Kanchipuram, and of the rest of the north (Tiruvannamalai, Thiruvalangadu, Tiruttani,
+Srikalahasti). The other 8 are short entries.
 
 This folder is a complete website. It has **nothing to do with Code Blue Companion**: do not bump that app's
 version for changes here, and do not publish this folder on cbc.pediaos.com. That app's offline worker covers the
@@ -50,14 +51,18 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
   (the four small temples of Chidambaram use `"plan": "chidambaram"`). Leave it out if the map data has no building there.
 - `walk` with a plan is the walk drawn on it. Without one it is a numbered list: use it for the order of worship that
   the temple's custom gives (Vadalur, Melakadambur, Thirunallar), or for what to look for on the way in (Thiruvalangadu,
-  Srikalahasti).
-- `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in `SCENE`
-  in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`, `athi`, `legs`,
-  `leaf`, `doors`, `fruit`). One in a guide at the most, and only where the temple is known for it. `dance` and `legs` share
-  the dancer in `SIVA`. The drawing of Athi Varadar wears no mark on the forehead: the two schools differ on it. The drawing
-  of the air shows lamps, not the sanctum, and behind the doors of Azhagar Kovil are steps and lamps, for there is no image.
-  Whoever has asked the phone for less motion sees the last picture at once, so it must tell the story by itself. In the
-  styles `--i` says when a part appears, `--w` when one goes, `--t` how long a move takes.
+  Srikalahasti, Avudaiyarkoil, Kudumiyanmalai). A stop of a drawn walk that is no building has no `b`: a hall on the steps
+  of Palani, the garden of Srivilliputhur.
+- `rahas` is one story that changes when a button is pressed: the curtain, or a drawing named in `k` and kept in
+  `SCENE` in `index.html` (`seven`, `moon`, `nandi`, `water`, `girl`, `flood`, `sea`, `fire`, `dance`, `steps`, `air`,
+  `athi`, `legs`, `leaf`, `doors`, `fruit`, `hills`, `modak`, `parrot`, `rope`, `ragas`). One in a guide at the most,
+  and only where the temple is known for it. `dance` and `legs` share the dancer in `SIVA`. The drawing of Athi
+  Varadar wears no mark on the forehead: the two schools differ on it. The drawing of the air shows lamps, not the
+  sanctum, and behind the doors of Azhagar Kovil are steps and lamps, for there is no image. The king at the music
+  stone of Kudumiyanmalai is nobody's portrait: the stone does not name him. Whoever has asked the phone for less
+  motion sees the last picture at once, so it must tell the story by itself. In the styles `--i` says when a part
+  appears, `--w` when one goes, `--t` how long a move takes, `--x` and `--y` how far it goes, `--ro` how far it turns
+  and `--z` what size it ends at. Never set `--r` on a drawing: that is the corner radius.
 - On a tip, `d` is a list of dates worked out beforehand (Pradosham): the page shows the next three. `w` is an hour that
   moves with the day of the week (Rahu kalam): seven spans, Sunday first. The page marks today.
 - `reach.rail.line` is `"main"` for the stops of the main line, or a list of the same shape with the temple's own station
@@ -83,7 +88,10 @@ Keep to the measure of the ones that are there: 5 to 9 `facts`, 2 to 4 `tips`, 2
 - A town map can also have `walls` (ring walls with people living between them, as at Srirangam and Thiruvanaikaval), `canal`,
   a `floor` of its own when it shows the temple with fewer buildings than the plan, and `hill`: outlines of the ground above
   one height after another, the lowest first, taken from the heights that NASA measured (SRTM). A `-plan.json` with `town` and
-  no `b` is a town map without a plan of the temple (Thiruvalangadu, Tiruttani, Srikalahasti).
+  no `b` is a town map without a plan of the temple (Thiruvalangadu, Tiruttani, Srikalahasti, Pillaiyarpatti, Avudaiyarkoil,
+  Kudumiyanmalai).
+- A plan can have a `hill` too, and `ways`: `[["path"|"rail"|"rope", d], ...]`, the other ways up (Palani). The lines of a plan
+  wider than 480 m grow with it, and one wider than 700 m has a bar of 200 m. A `town` without `roads` takes those of the plan.
 
 ### The diary
 A visitor's own notes and photos. They are kept in the browser (IndexedDB `kovil-thunai`, stores `visits` and `photos`) and
@@ -169,9 +177,10 @@ A story has `g` legend or history, and `k`: `trad` tradition, `rec` on record, `
   thiruvalangadu, kudumiyanmalai. The owner's own would do (see Photos).
 
 ## Next areas, in this order
-Palani with Pillaiyarpatti, Srivilliputhur, Avudaiyarkoil and Kudumiyanmalai; Rameswaram and the far south; Coimbatore.
-Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam, Ulagalantha Perumal; Vadapalani, Marundeeswarar at
-Thiruvanmiyur, Thiruvottiyur.
+Rameswaram with Uthirakosamangai; the far south (Tirunelveli, Courtallam, Tiruchendur, Suchindram, Kanyakumari); Perur
+by Coimbatore. Thiruvadavur, Thirupunavasal, Kundrakudi, Thirukoshtiyur and Thirumayam are only named in trips so far.
+Good temples of Chennai and Kanchipuram that the app does not have yet: Kailasanathar, Vaikunta Perumal, Kumarakottam,
+Ulagalantha Perumal; Vadapalani, Marundeeswarar at Thiruvanmiyur, Thiruvottiyur.
 
 Pages that proved good for this: the Dinamalar temple directory (custom, festivals, legends), Tamil and English Wikipedia,
 the district sites, S. R. Balasubrahmanyam's books on the Chola temples at wisdomlib.org (inscriptions), Project Madurai

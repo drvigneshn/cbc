@@ -72,7 +72,8 @@ Seven steps, in rem, so that the reader's own text size counts. `--t3` (17 px) i
 - The letters on a town map and a temple plan are 14 px, 12 at the least on the narrowest phones. A name that would run over
   the edge moves in: `hold()` does both. `tools/tests/maps.cjs` finds a name that is cut, or lies on another or on a dot.
 - A hill on a town map lies under everything else, in a few faint steps of the colour of the buildings, without lines or
-  figures: enough to see why the streets bend, and where the steps go up.
+  figures: enough to see why the streets bend, and where the steps go up. On the plan of Palani it is the same. There the
+  winch, the rope car and the elephant path are quiet lines, and only the walk has a colour.
 - A Tamil ending stays on the line of its number, as in 14-ஆவது, and so does a unit, as in 1.5 km: `tie()` sees to it.
   A long word that would be cut in the narrow column of `.facts` is written another way.
 - A line of verse that has to wrap goes on a little further in, so that the poem's own lines can still be counted.

@@ -7,10 +7,12 @@ let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 // the smallest guide allowed: no bronze, curtain, walk, plan, verse, stories, trips or checks
 const M = T.temples.filter(t => !t.guide).pop(), ME = [M.m[0], M.m[1], 250, 1, M.id];
+// S: another short entry, which the second guide names in a story; L: a short entry that the guide of Chidambaram names, and what it says there
+const S = T.temples.find(t => !t.guide && t.id !== M.id), L = T.temples.find(t => !t.guide && T.ties[t.id]?.includes('chidambaram')), SAYS = L && G.links.flatMap(l => l.p || []).find(p => p[0] === L.id)[1];
 const mini = { id: M.id, checked: '2026-12-24', gate: [11.236, 79.739], lead: ['Lead', 'முன்னுரை'], photo: { ...G.photo, r: ['a'] }, facts: [{ k: ['K', 'கே'], v: ['V', 'வி'], r: ['a'] }], puja: ['05:00'], pujar: ['b'], tips: [{ t: ['T', 'தி'], x: ['X', 'எக்ஸ்'], r: ['a'] }], festlead: ['F', 'எப்'], festr: ['b'], srcnote: ['{n} sources', '{n} ஆதாரங்கள்'], festnote: ['N', 'என்'], special: [{ t: ['S', 'எஸ்'], x: ['X', 'எக்ஸ்'], r: ['b'] }],
   reach: { rail: { x: ['R', 'ஆர்'], r: ['a'], h: G.reach.rail.h, t: G.reach.rail.t.slice(0, 1), n: ['n', 'என்'], tr: ['a'], line: [...T.rail.line.slice(0, 3), ME] }, bus: { x: ['B', 'பி'], r: ['a'] }, car: { x: ['C', 'சி'], r: ['a'], d: [['Karaikal', 'காரைக்கால்', 38, 'Karaikal']] }, air: { x: ['A', 'ஏ'], r: ['a'] } },
-  stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', 'palani'] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
-const T2 = JSON.parse(JSON.stringify(T)); (T2.ties.palani ??= []).push(M.id); Object.assign(T2.temples.find(t => t.id === M.id), { guide: 1, o: { h: [['hr', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
+  stories: [{ g: 'legend', k: 'trad', t: ['Milk', 'பால்'], x: ['x', 'எக்ஸ்'], r: ['a'], go: ['chidambaram', S.id] }], more: [], refs: { a: ['Source A', 'https://example.org/a', 'gov'], b: ['Source B', 'https://example.org/b', 'blog'] } };
+const T2 = JSON.parse(JSON.stringify(T)); (T2.ties[S.id] ??= []).push(M.id); Object.assign(T2.temples.find(t => t.id === M.id), { guide: 1, o: { h: [['hr', 'https://example.org/h', '03:30-12:00 16:00-23:30']] } });
 (async () => {
   const b = await chromium.launch();
   const mk = async (o = {}) => {
@@ -36,8 +38,8 @@ const T2 = JSON.parse(JSON.stringify(T)); (T2.ties.palani ??= []).push(M.id); Ob
       const day = await p.$eval('.day', d => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll('.op')].every(e => { const q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }); ok(day, 'a 3:30 opening and an 11:30 pm closing stay inside the day bar');
       const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 0, w + ' overflow ' + over);
       await go(p, 'chidambaram-sources'); await p.waitForFunction(n => document.querySelectorAll('.refs li').length === n, Object.keys(G.refs).length); await go(p, 'chidambaram-reach'); await p.waitForSelector('#town svg'); ok(true, 'and back to the full Chidambaram guide');
-      await go(p, 'palani'); await p.waitForSelector('#tie h2'); ok((await p.locator('#tie').innerText()).includes('Its link with ' + M.m[0]), 'a short entry shows a story from the second guide');
-      await go(p, 'kudumiyanmalai'); await p.waitForSelector('#tie h2'); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes('Nataraja was hidden here.'), 'link reads right from the other side: ' + t);
+      await go(p, S.id); await p.waitForSelector('#tie h2'); ok((await p.locator('#tie').innerText()).includes('Its link with ' + M.m[0]), 'a short entry shows a story from the second guide');
+      if (L) { await go(p, L.id); await p.waitForFunction(s => document.querySelector('#page h1')?.innerText.includes(s) && document.querySelector('#tie h2'), L.n[0]); const t = await p.locator('#tie').innerText(); ok(t.includes('Its link with Chidambaram') && t.includes(SAYS), 'link reads right from the other side: ' + t); }
       await p.context().close();
     }
   })(), (async () => {

@@ -99,7 +99,7 @@ for (const t of list.temples.filter(t => t.guide)) {
   for (const s of g.stories || []) { ok(['legend', 'history'].includes(s.g) && ['trad', 'rec', 'diff'].includes(s.k), `${f}: story ${s.t[0]} needs g legend|history and k trad|rec|diff`); (s.go || []).forEach(i => ok(ids.has(i), `${f}: story links to ${i}`)); }
   for (const l of g.links || []) { ok(l.c ? circ.has(l.c) : l.p?.length, `${f}: connected group ${l.id}`); (l.p || []).forEach(p => ok(ids.has(p[0]), `${f}: connected temple ${p[0]}`)); }
   // a walk is drawn on the plan along its path, or it is a list, the order of worship, with a source
-  for (const s of g.walk?.s || []) ok(g.walk.path ? g.walk.path[s.i] && plan?.b && (plan.b[s.b] || s.b === 'tank') : s.r?.length || g.walk.r?.length, `${f}: walk stop ${s.n[0]}`);
+  for (const s of g.walk?.s || []) ok(g.walk.path ? g.walk.path[s.i] && plan?.b && (!s.b || plan.b[s.b] || s.b === 'tank') : s.r?.length || g.walk.r?.length, `${f}: walk stop ${s.n[0]}`);
   const line = g.reach.rail.line; if (line === 'main') ok(list.rail.line.some(s => s[4] === t.id || t.stn[0].startsWith(s[0])), `${f}: its station is not on the main line`); else for (const s of line || []) ok(!s[4] || ids.has(s[4]), `${f}: line stop ${s[0]}`);
   // the photos of the first guide are there from the start, those of the others once the guide has been opened
   (function img(v) { for (const k in v || {}) if (v[k] && typeof v[k] === 'object') { if (v[k].src && v[k].w) { if (t.id === 'chidambaram') files.push(v[k].src); pic(v[k], f); } img(v[k]); } })(g);

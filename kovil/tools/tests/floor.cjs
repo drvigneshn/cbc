@@ -30,7 +30,7 @@ const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
   };
   // the words of a text that a line break cuts in two
   const broken = () => { window.broken = t => [...t.data.matchAll(/[^\s\u2060–-]+/g)].filter(m => { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); return new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top / 8))).size > 1; }).map(m => m[0]); };
-  const PLACE = { '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }, PAGES = [...Object.keys(PLACE), '#thanjavur', '#kudumiyanmalai', '#chidambaram', '#chidambaram-at', '#chidambaram-tales'], ready = u => PLACE[u] || '#page h1';
+  const PLACE = { '': '#near .row', '#list': '#rows .row', '#map': '#smap .pin', '#diary': '#book li' }, PAGES = [...Object.keys(PLACE), '#thanjavur', '#kudumiyanmalai', ...bare.slice(0, 1).map(i => '#' + i), '#chidambaram', '#chidambaram-at', '#chidambaram-tales'], ready = u => PLACE[u] || '#page h1';
 
   if (part === 'shift') await Promise.all([[390, 844, 'en'], [390, 844, 'ta'], [820, 1180, 'en'], [1440, 900, 'en']].map(async ([w, h, l]) => { for (const u of PAGES) {
     const p = await mk({ w, h, l, slow: 400, init: () => { window.SHIFT = 0; new PerformanceObserver(L => L.getEntries().forEach(e => { if (!e.hadRecentInput) window.SHIFT += e.value; })).observe({ type: 'layout-shift', buffered: true }); } });
