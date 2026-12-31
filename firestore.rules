@@ -51,7 +51,14 @@ service cloud.firestore {
       }
 
       allow read:   if isOwner() || isAdmin();
-      allow delete: if isOwner() || isAdmin();
+      // Owner may delete their OWN record only when deleting it grants nothing:
+      // an already-approved FREE record (deleting it still leaves them "free, no doc",
+      // the same standing). A pending / revoked / expired / paid record must NOT be
+      // self-deletable to escape the block or dodge an expiry — that is admin-only.
+      allow delete: if isAdmin()
+        || (isOwner()
+            && resource.data.status == 'approved'
+            && resource.data.plan == 'free');
 
       // Self sign-up: only your own record, only pending + free (cannot self-approve).
       allow create: if isOwner()
